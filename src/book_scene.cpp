@@ -14,29 +14,12 @@ using namespace psyqo::fixed_point_literals;
 using namespace psyqo::trig_literals;
 
 static constexpr uint16_t WIN_JINGLE_FRAMES = 66;
-static constexpr psyqo::Color c_bg = {.r = 12, .g = 10, .b = 18};
-static constexpr psyqo::Color c_white = {.r = 255, .g = 255, .b = 255};
-static constexpr psyqo::Color c_grey = {.r = 150, .g = 150, .b = 150};
-static constexpr psyqo::Color c_amber = {.r = 255, .g = 176, .b = 32};
-static constexpr psyqo::Color c_green = {.r = 96, .g = 255, .b = 112};
-static constexpr psyqo::Color c_red = {.r = 255, .g = 96, .b = 80};
 static constexpr psyqo::Color c_yellow = {.r = 255, .g = 240, .b = 90};
-static constexpr psyqo::Color c_band = {.r = 0, .g = 0, .b = 0};
-static constexpr psyqo::Color c_ink = {.r = 40, .g = 20, .b = 12};
 static constexpr psyqo::Color c_ledBack = {.r = 24, .g = 6, .b = 6};
 static constexpr psyqo::Color c_led = {.r = 255, .g = 48, .b = 32};
 static constexpr psyqo::Color c_ledDim = {.r = 150, .g = 30, .b = 20};
 
-static constexpr char c_keys[4][3] = {{'1', '2', '3'}, {'4', '5', '6'}, {'7', '8', '9'}, {'*', '0', '#'}};
-static constexpr const char* c_keyMeshes[] = {"MODELS/KEY.MB", "MODELS/KEYSEL.MB", "MODELS/KEYLIT.MB"};
-static constexpr const char* c_lampMeshes[] = {"MODELS/LAMP.MB", "MODELS/LAMPLIT.MB"};
-
-// the same seat as the radio mode
-static constexpr psyqo::Vec3 c_eye = {-0.3_ws, -2.0_ws, -1.3_ws};
-static constexpr psyqo::Vec3 c_lookAt = {0.0_ws, -0.2_ws, 0.9_ws};
-static constexpr uint16_t DESK_PROJECTION = 180;
 static constexpr psyqo::FixedPoint<> HANDSET_LIFT = 0.25_ws;
-static constexpr psyqo::FixedPoint<> KEY_TOP = 0.05_ws;
 
 // four rows always: cash and the book, the corp, quota and lines, the number on your handset.
 // Toasts and banners come and go; the book, the shop and the office are panels on demand.
@@ -55,6 +38,7 @@ enum Row : uint8_t {
 static constexpr uint8_t PANEL_ROWS = 8;
 static constexpr uint8_t OVER_ROWS = 13;
 static constexpr uint8_t ROW_COUNT = ROW_OVER + OVER_ROWS;
+static_assert(ROW_COUNT <= MAX_TEXT_ROWS);
 static constexpr int16_t c_rowY[ROW_PANEL] = {12, 28, 44, 208, 192, 98, 114};
 // below the top band, above the toast row
 static constexpr int16_t PANEL_X = 168, PANEL_Y = 64;
@@ -84,33 +68,6 @@ static constexpr const char* c_intro[OVER_ROWS] = {
 	"         press X to start",
 };
 
-static void FormatNumber(char* out, const char* digits, uint8_t count) {
-	uint8_t o = 0;
-	for (uint8_t i = 0; i < BOOK_NUMBER_LENGTH; i++) {
-		if (i == 3) {
-			out[o++] = '-';
-		}
-		out[o++] = i < count ? digits[i] : '_';
-	}
-	out[o] = 0;
-}
-
-static GameObject* Place(const char* name, const char* mesh, const psyqo::Vec3& pos) {
-	auto* object =
-		g_madnightEngine.m_gameObjectManager.CreateGameObject(name, pos, {0, 0, 0}, GameObjectTag::ENVIRONMENT);
-	if (object) {
-		object->SetMesh(mesh);
-	}
-	return object;
-}
-
-static void SetMeshIfChanged(GameObject* object, uint8_t& current, uint8_t wanted, const char* const* meshes) {
-	if (object && current != wanted) {
-		object->SetMesh(meshes[wanted]);
-		current = wanted;
-	}
-}
-
 static void Remove(GameObject*& object) {
 	if (object) {
 		g_madnightEngine.m_gameObjectManager.DestroyGameObject(object);
@@ -119,25 +76,9 @@ static void Remove(GameObject*& object) {
 }
 
 void BookScene::start(StartReason reason) {
-	auto& lighting = Lighting::instance();
-	lighting.SetAmbientColour({.r = 128, .g = 128, .b = 128});
-	Renderer::Instance().SetFogColour(c_bg);
-	Renderer::Instance().StartScene();
-	psyqo::GTE::write<psyqo::GTE::Register::H, psyqo::GTE::Unsafe>(DESK_PROJECTION);
-	Renderer::Instance().SetActiveCamera(&m_camera);
-
-	g_madnightEngine.m_input.setOnEvent([this](auto event) {
-		if (event.type == psyqo::AdvancedPad::Event::ButtonPressed && event.pad == psyqo::AdvancedPad::Pad::Pad1a) {
-			HandleButton(event.button);
-		}
-	});
-
-	if (reason != StartReason::Create) {
+	if (!StartDesk(reason)) {
 		return;
 	}
-
-	m_camera.SetPosition(c_eye);
-	m_camera.LookAt(&c_lookAt);
 
 	for (uint8_t i = 0; i < ROW_COUNT; i++) {
 		int16_t x = 8, y, w = 320;
@@ -224,7 +165,7 @@ void BookScene::CreateDesk(void) {
 	Place("lineboard", "MODELS/LINEBOARD.MB", {0, 0, 0});
 	Place("mug", "MODELS/MUG.MB", {0, 0, 0});
 	m_handset = Place("handset", "MODELS/HANDSET.MB", desk::HANDSET);
-	for (uint8_t i = 0; i < KEYS; i++) {
+	for (uint8_t i = 0; i < KEY_COUNT; i++) {
 		eastl::fixed_string<char, 8> name;
 		name.sprintf("key%u", i);
 		m_keys[i] = Place(name.c_str(), c_keyMeshes[0], desk::KEYS[i]);
@@ -232,7 +173,7 @@ void BookScene::CreateDesk(void) {
 }
 
 void BookScene::UpdateDesk(void) {
-	for (uint8_t i = 0; i < KEYS; i++) {
+	for (uint8_t i = 0; i < KEY_COUNT; i++) {
 		uint8_t row = i / 3, col = i % 3;
 		uint8_t wanted = (row == m_cursorY && col == m_cursorX) ? 1 : 0;
 		if (m_keyFlash && c_keys[row][col] == m_lastKey) {
@@ -901,16 +842,6 @@ void BookScene::OnNoteAnswered(void) {
 	ClearOverlay();
 }
 
-void BookScene::SetRow(uint8_t row, psyqo::Color colour, const char* fmt, ...) {
-	char text[GAMEPLAY_HUD_ELEMENT_MAX_STR_LEN];
-	va_list ap;
-	va_start(ap, fmt);
-	vsnprintf(text, sizeof(text), fmt, ap);
-	va_end(ap);
-	m_rows[row]->SetDisplayText(text);
-	m_rows[row]->SetColour(colour);
-}
-
 void BookScene::DrawBand(int16_t x, int16_t y, int16_t w, int16_t h, psyqo::Color colour, bool semiTrans) {
 	auto& gpu = g_madnightEngine.gpu();
 	auto& fragment = m_bands[gpu.getParity()][m_bandCount++];
@@ -1354,21 +1285,6 @@ void BookScene::UpdateText(void) {
 	}
 	if (m_shop) {
 		UpdateShop();
-	}
-}
-
-void BookScene::DrawKeyDigits(void) {
-	auto& gpu = g_madnightEngine.gpu();
-	psyqo::GTE::writeSafe<psyqo::GTE::PseudoRegister::Rotation>(m_camera.rotationMatrix());
-	psyqo::GTE::writeSafe<psyqo::GTE::PseudoRegister::Translation>(psyqo::Vec3{0, 0, 0});
-	for (uint8_t i = 0; i < KEYS; i++) {
-		psyqo::Vec3 top = desk::KEYS[i];
-		top.y -= KEY_TOP;
-		psyqo::GTE::writeSafe<psyqo::GTE::PseudoRegister::V0>(top - m_camera.pos());
-		psyqo::GTE::Kernels::rtps();
-		psyqo::Vertex screen;
-		psyqo::GTE::read<psyqo::GTE::Register::SXY2>(&screen.packed);
-		m_glyphs.Draw(gpu, c_keys[i / 3][i % 3], screen, c_ink);
 	}
 }
 

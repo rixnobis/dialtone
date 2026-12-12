@@ -1,5 +1,6 @@
 #pragma once
 
+#include "desk_scene.hh"
 #include "key_glyphs.hh"
 #include "save.hh"
 #include "sim.hh"
@@ -15,12 +16,8 @@
 
 class GameObject;
 
-static constexpr uint8_t KEYPAD_COLS = 3;
-static constexpr uint8_t KEYPAD_ROWS = 4;
-static constexpr uint8_t KEY_COUNT = KEYPAD_COLS * KEYPAD_ROWS;
-
 // the desk: phone, radio, upgrades as objects on it, and a text overlay for the numbers
-class PhoneScene final : public psyqo::Scene, public SimListener {
+class PhoneScene final : public DeskScene, public SimListener {
 	void start(StartReason reason) override;
 	void teardown(TearDownReason reason) override;
 	void frame() override;
@@ -34,10 +31,9 @@ class PhoneScene final : public psyqo::Scene, public SimListener {
 
 	void CreateDesk(void);
 	void UpdateDesk(void);
-	void HandleButton(psyqo::AdvancedPad::Button button);
+	void HandleButton(psyqo::AdvancedPad::Button button) override;
 	void UpdateText(void);
 	void UpdateShop(void);
-	void DrawKeyDigits(void);
 	void DrawBand(int16_t y, int16_t h, psyqo::Color colour);
 	void UpdateIntro(void);
 	void UpdateMenu(void);
@@ -47,14 +43,10 @@ class PhoneScene final : public psyqo::Scene, public SimListener {
 	void RemoveDeskUpgrades(void);
 	void TickClock(void);
 	void UpdateLineRow(uint8_t index);
-	void SetRow(uint8_t row, psyqo::Color colour, const char* fmt, ...);
-	void SetMeshIfChanged(GameObject* object, uint8_t& current, uint8_t wanted, const char* const* meshes);
 
 	Sim m_sim;
 	Tones m_tones;
-	Camera m_camera;
 	GameplayHUD m_hud = GameplayHUD("Phone HUD", {.pos = {0, 0}, .size = {320, 240}});
-	TextHUDElement* m_rows[24] = {nullptr};
 
 	GameObject* m_keys[KEY_COUNT] = {nullptr};
 	uint8_t m_keyMesh[KEY_COUNT] = {0};
@@ -73,7 +65,6 @@ class PhoneScene final : public psyqo::Scene, public SimListener {
 	uint8_t m_needleStation = 0xff;
 
 	psyqo::Fragments::SimpleFragment<psyqo::Prim::Rectangle> m_bands[2][4];
-	KeyGlyphs m_glyphs;
 	uint8_t m_bandCount = 0;
 
 	bool BuyShopItem(void);
