@@ -1,6 +1,7 @@
 #pragma once
 
 #include "book_sim.hh"
+#include "desk_scene.hh"
 #include "key_glyphs.hh"
 #include "save.hh"
 #include "musak.hh"
@@ -19,7 +20,7 @@ class GameObject;
 
 // Phone books mode: the same desk and phone, a line board, the phone books you own and the
 // autodialer's box, the book you are working as a panel on the right (TRIANGLE)
-class BookScene final : public psyqo::Scene, public BookListener {
+class BookScene final : public DeskScene, public BookListener {
 	void start(StartReason reason) override;
 	void teardown(TearDownReason reason) override;
 	void frame() override;
@@ -38,13 +39,12 @@ class BookScene final : public psyqo::Scene, public BookListener {
 	bool HoldPickUp(uint8_t line) override;
 	bool HoldTalk(uint8_t line) override;
 
-	static constexpr uint8_t KEYS = 12;
 	static constexpr uint8_t PANEL_ENTRIES = 6;
 	static constexpr uint8_t SHOP_MAX = BookSim::SHOP_ENTRIES + BOOK_COUNT;
 
 	void CreateDesk(void);
 	void UpdateDesk(void);
-	void HandleButton(psyqo::AdvancedPad::Button button);
+	void HandleButton(psyqo::AdvancedPad::Button button) override;
 	void HandleShopButton(psyqo::AdvancedPad::Button button);
 	void HandleMenuButton(psyqo::AdvancedPad::Button button);
 	void HandlePromoButton(psyqo::AdvancedPad::Button button);
@@ -61,7 +61,6 @@ class BookScene final : public psyqo::Scene, public BookListener {
 	void ClearOverlay(void);
 	void ClearPanel(void);
 	void StopTones(void);
-	void DrawKeyDigits(void);
 	void DrawReadout(void);
 	void DrawBand(int16_t x, int16_t y, int16_t w, int16_t h, psyqo::Color colour, bool semiTrans = true);
 	void TickClock(void);
@@ -69,7 +68,6 @@ class BookScene final : public psyqo::Scene, public BookListener {
 	void RequestSave(void) { m_savePending = true; }
 	void Toast(uint16_t ticks, const char* fmt, ...);
 	void Banner(uint16_t ticks, psyqo::Color colour, const char* top, const char* bottom);
-	void SetRow(uint8_t row, psyqo::Color colour, const char* fmt, ...);
 	uint8_t PanelCount(void) const; // entries in the panel's book, plus the note once it is there
 	uint8_t ShopCount(void);		// fills m_shopItems: the fixed items, then the books for sale
 	bool ShopCategoryAffordable(uint8_t cat) const;
@@ -80,12 +78,10 @@ class BookScene final : public psyqo::Scene, public BookListener {
 	BookSim m_sim;
 	Tones m_tones;
 	Musak m_musak;
-	Camera m_camera;
 	GameplayHUD m_hud = GameplayHUD("Books HUD", {.pos = {0, 0}, .size = {320, 240}});
-	TextHUDElement* m_rows[32] = {nullptr};
 
-	GameObject* m_keys[KEYS] = {nullptr};
-	uint8_t m_keyMesh[KEYS] = {0};
+	GameObject* m_keys[KEY_COUNT] = {nullptr};
+	uint8_t m_keyMesh[KEY_COUNT] = {0};
 	GameObject* m_handset = nullptr;
 	bool m_handsetUp = false;
 	GameObject* m_lamps[BOOK_MAX_LINES] = {nullptr};
@@ -98,7 +94,6 @@ class BookScene final : public psyqo::Scene, public BookListener {
 
 	psyqo::Fragments::SimpleFragment<psyqo::Prim::Rectangle> m_bands[2][8];
 	uint8_t m_bandCount = 0;
-	KeyGlyphs m_glyphs;
 
 	uint8_t m_cursorX = 0, m_cursorY = 0;
 	char m_lastKey = 0;

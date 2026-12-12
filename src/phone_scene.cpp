@@ -13,28 +13,7 @@
 using namespace psyqo::fixed_point_literals;
 using namespace psyqo::trig_literals;
 
-static constexpr psyqo::Color c_bg = {.r = 12, .g = 10, .b = 18};
-static constexpr psyqo::Color c_white = {.r = 255, .g = 255, .b = 255};
-static constexpr psyqo::Color c_grey = {.r = 150, .g = 150, .b = 150};
-static constexpr psyqo::Color c_amber = {.r = 255, .g = 176, .b = 32};
-static constexpr psyqo::Color c_green = {.r = 96, .g = 255, .b = 112};
-static constexpr psyqo::Color c_red = {.r = 255, .g = 96, .b = 80};
-static constexpr psyqo::Color c_band = {.r = 0, .g = 0, .b = 0};
-
-static constexpr char c_keys[KEYPAD_ROWS][KEYPAD_COLS] = {
-	{'1', '2', '3'}, {'4', '5', '6'}, {'7', '8', '9'}, {'*', '0', '#'}};
-
-static constexpr const char* c_keyMeshes[] = {"MODELS/KEY.MB", "MODELS/KEYSEL.MB", "MODELS/KEYLIT.MB"};
-static constexpr const char* c_lampMeshes[] = {"MODELS/LAMP.MB", "MODELS/LAMPLIT.MB"};
-
-// seated at the desk, looking down at the phone and the radio
-static constexpr psyqo::Vec3 c_eye = {-0.3_ws, -2.0_ws, -1.3_ws};
-static constexpr psyqo::Vec3 c_lookAt = {0.0_ws, -0.2_ws, 0.9_ws};
-// the engine projects at H = 120 (about 106 degrees across); a desk wants a narrower lens.
-// Its visibility check still assumes 120, which only errs towards drawing more
-static constexpr uint16_t DESK_PROJECTION = 180;
 static constexpr psyqo::FixedPoint<> HANDSET_LIFT = 0.25_ws;
-static constexpr psyqo::FixedPoint<> KEY_TOP = 0.05_ws; // cap height in tools/build_desk.py
 
 static constexpr uint8_t SHOP_ENTRIES = 1 + uint8_t(Stat::Count);
 
@@ -53,6 +32,7 @@ enum TextRow : uint8_t {
 };
 static constexpr uint8_t INTRO_ROWS = 13;
 static constexpr uint8_t ROW_COUNT = ROW_INTRO + INTRO_ROWS;
+static_assert(ROW_COUNT <= MAX_TEXT_ROWS);
 // rows stay within lines 12-224: TVs and emulators that crop overscan hide the top and bottom 8.
 // The toast row moves up above line 2 once there is one
 static constexpr int16_t c_rowY[ROW_INTRO] = {12, 28, 44, 208, 192, 192, 98, 114};
@@ -62,7 +42,6 @@ static constexpr uint8_t SHOP_FIRST_ROW = ROW_INTRO + 3;
 static constexpr int16_t SHOP_BAND_Y = 58, SHOP_BAND_H = 116;
 
 static constexpr int16_t TOP_BAND_H = 64, BANNER_Y = 92, BANNER_H = 42;
-static constexpr psyqo::Color c_ink = {.r = 40, .g = 20, .b = 12};
 static constexpr uint16_t WIN_BANNER_TICKS = 150;
 // the card has the pad bus to itself while it writes (about 3 s in Redux), so the autosave waits for
 // the break between contests once it is due
@@ -87,18 +66,6 @@ static constexpr const char* c_intro[INTRO_ROWS] = {
 	"         press X to start",
 };
 
-static void FormatNumber(char* out, const char* digits, uint8_t count) {
-	// 555-0188 with blanks for what is not dialed yet
-	uint8_t o = 0;
-	for (uint8_t i = 0; i < NUMBER_LENGTH; i++) {
-		if (i == 3) {
-			out[o++] = '-';
-		}
-		out[o++] = i < count ? digits[i] : '_';
-	}
-	out[o] = 0;
-}
-
 // "x1.21" for small factors, "x4096", then "x1.23e7"
 static void FormatFactor(char* out, const BigNum& factor) {
 	*out++ = 'x';
@@ -120,35 +87,10 @@ static void ShortName(char* out, const char* name) {
 	out[i] = 0;
 }
 
-static GameObject* Place(const char* name, const char* mesh, const psyqo::Vec3& pos) {
-	auto* object =
-		g_madnightEngine.m_gameObjectManager.CreateGameObject(name, pos, {0, 0, 0}, GameObjectTag::ENVIRONMENT);
-	if (object) {
-		object->SetMesh(mesh);
-	}
-	return object;
-}
-
 void PhoneScene::start(StartReason reason) {
-	auto& lighting = Lighting::instance();
-	lighting.SetAmbientColour({.r = 128, .g = 128, .b = 128});
-	Renderer::Instance().SetFogColour(c_bg);
-	Renderer::Instance().StartScene();
-	psyqo::GTE::write<psyqo::GTE::Register::H, psyqo::GTE::Unsafe>(DESK_PROJECTION);
-	Renderer::Instance().SetActiveCamera(&m_camera);
-
-	g_madnightEngine.m_input.setOnEvent([this](auto event) {
-		if (event.type == psyqo::AdvancedPad::Event::ButtonPressed && event.pad == psyqo::AdvancedPad::Pad::Pad1a) {
-			HandleButton(event.button);
-		}
-	});
-
-	if (reason != StartReason::Create) {
+	if (!StartDesk(reason)) {
 		return;
 	}
-
-	m_camera.SetPosition(c_eye);
-	m_camera.LookAt(&c_lookAt);
 
 	for (uint8_t i = 0; i < ROW_COUNT; i++) {
 		int16_t y = i < ROW_INTRO ? c_rowY[i] : 12 + 16 * (i - ROW_INTRO);
@@ -203,13 +145,6 @@ void PhoneScene::CreateDesk(void) {
 		eastl::fixed_string<char, 8> name;
 		name.sprintf("key%u", i);
 		m_keys[i] = Place(name.c_str(), c_keyMeshes[0], desk::KEYS[i]);
-	}
-}
-
-void PhoneScene::SetMeshIfChanged(GameObject* object, uint8_t& current, uint8_t wanted, const char* const* meshes) {
-	if (object && current != wanted) {
-		object->SetMesh(meshes[wanted]);
-		current = wanted;
 	}
 }
 
@@ -531,16 +466,6 @@ void PhoneScene::OnWin(uint8_t line) {
 	printf("DIALTONE: win cash=%s wins=%d alltime=%s\n", cash, m_sim.Wins(), all);
 }
 
-void PhoneScene::SetRow(uint8_t row, psyqo::Color colour, const char* fmt, ...) {
-	char text[GAMEPLAY_HUD_ELEMENT_MAX_STR_LEN];
-	va_list ap;
-	va_start(ap, fmt);
-	vsnprintf(text, sizeof(text), fmt, ap);
-	va_end(ap);
-	m_rows[row]->SetDisplayText(text);
-	m_rows[row]->SetColour(colour);
-}
-
 void PhoneScene::DrawBand(int16_t y, int16_t h, psyqo::Color colour) {
 	auto& gpu = g_madnightEngine.gpu();
 	auto& fragment = m_bands[gpu.getParity()][m_bandCount++];
@@ -734,23 +659,6 @@ void PhoneScene::UpdateText(void) {
 	} else {
 		SetRow(ROW_BANNER1, c_white, "");
 		SetRow(ROW_BANNER2, c_white, "");
-	}
-}
-
-void PhoneScene::DrawKeyDigits(void) {
-	// the camera never moves, but the projection is cheap enough to redo every frame and then it
-	// follows any change to the camera or the layout for free
-	auto& gpu = g_madnightEngine.gpu();
-	psyqo::GTE::writeSafe<psyqo::GTE::PseudoRegister::Rotation>(m_camera.rotationMatrix());
-	psyqo::GTE::writeSafe<psyqo::GTE::PseudoRegister::Translation>(psyqo::Vec3{0, 0, 0});
-	for (uint8_t i = 0; i < KEY_COUNT; i++) {
-		psyqo::Vec3 top = desk::KEYS[i];
-		top.y -= KEY_TOP; // the layout gives the bottom of the cap
-		psyqo::GTE::writeSafe<psyqo::GTE::PseudoRegister::V0>(top - m_camera.pos());
-		psyqo::GTE::Kernels::rtps();
-		psyqo::Vertex screen;
-		psyqo::GTE::read<psyqo::GTE::Register::SXY2>(&screen.packed);
-		m_glyphs.Draw(gpu, c_keys[i / KEYPAD_COLS][i % KEYPAD_COLS], screen, c_ink);
 	}
 }
 
