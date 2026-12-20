@@ -3,7 +3,6 @@
 #include "key_glyphs.hh"
 
 #include "render/camera.hh"
-#include "ui/hud/gameplay_hud.hh"
 
 #include <psyqo/advancedpad.hh>
 #include <psyqo/scene.hh>
@@ -46,9 +45,20 @@ class DeskScene : public psyqo::Scene {
 	bool StartDesk(StartReason reason);
 	virtual void HandleButton(psyqo::AdvancedPad::Button button) = 0;
 	void DrawKeyDigits(void);
+	// a text row over the desk: placed once, then written and cleared as the game goes
+	void PlaceRow(uint8_t row, int16_t x, int16_t y);
 	void SetRow(uint8_t row, psyqo::Color colour, const char* fmt, ...);
+	void ClearRow(uint8_t row) { m_rows[row].text[0] = 0; }
+	// chains every row's text after whatever was chained before it, so it lands on top of the bands
+	void DrawRows(void);
 
 	Camera m_camera;
-	TextHUDElement* m_rows[MAX_TEXT_ROWS] = {nullptr};
+	static constexpr uint8_t ROW_TEXT = 64;
+	struct TextRow {
+		char text[ROW_TEXT] = {0};
+		psyqo::Color colour = {.r = 255, .g = 255, .b = 255};
+		int16_t x = 0, y = 0;
+	};
+	TextRow m_rows[MAX_TEXT_ROWS];
 	KeyGlyphs m_glyphs;
 };

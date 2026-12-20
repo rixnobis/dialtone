@@ -2,10 +2,13 @@
 
 #include "book_sim.hh"
 #include "desk_layout.hh"
+#include "font/font_manager.hh"
+#include "fonts.hh"
 #include "madnight.hh"
 #include "render/lighting.hh"
 #include "render/renderer.hh"
 
+#include <EASTL/algorithm.h>
 #include <psyqo/gte-kernels.hh>
 #include <psyqo/gte-registers.hh>
 #include <psyqo/xprintf.h>
@@ -88,12 +91,59 @@ void DeskScene::DrawKeyDigits(void) {
 	}
 }
 
+void DeskScene::PlaceRow(uint8_t row, int16_t x, int16_t y) {
+	m_rows[row].x = x;
+	m_rows[row].y = y;
+	m_rows[row].text[0] = 0;
+}
+
 void DeskScene::SetRow(uint8_t row, psyqo::Color colour, const char* fmt, ...) {
-	char text[GAMEPLAY_HUD_ELEMENT_MAX_STR_LEN];
 	va_list ap;
 	va_start(ap, fmt);
-	vsnprintf(text, sizeof(text), fmt, ap);
+	vsnprintf(m_rows[row].text, ROW_TEXT, fmt, ap);
 	va_end(ap);
-	m_rows[row]->SetDisplayText(text);
-	m_rows[row]->SetColour(colour);
+	m_rows[row].colour = colour;
+}
+
+void DeskScene::DrawRows(void) {
+	auto& renderer = Renderer::Instance();
+	auto& gpu = g_madnightEngine.gpu();
+	FontBin* font = fonts::Get(fonts::UI);
+	if (!font) {
+		// the font did not load: the engine's 8x16 one
+		for (const auto& row : m_rows) {
+			if (row.text[0]) {
+				renderer.SystemFont()->chainprint(gpu, row.text, {{.x = row.x, .y = row.y}}, row.colour);
+			}
+		}
+		return;
+	}
+	// straight onto the GPU chain, not through the ordering table: the bands over the desk are
+	// chained after the 3D, and the text has to go after them
+	auto& allocator = renderer.CurrentBumpAllocator();
+	auto& tpage = allocator.allocateFragment<psyqo::Prim::TPage>();
+	tpage.primitive.attr = font->tpage;
+	gpu.chain(tpage);
+	const uint16_t* first = font->codepoints;
+	const uint16_t* last = first + font->header.glyphCount;
+	for (const auto& row : m_rows) {
+		int16_t x = row.x;
+		for (const char* c = row.text; *c; c++) {
+			const uint16_t* it = eastl::binary_search_i(first, last, (uint16_t)(uint8_t)*c);
+			if (it == last) {
+				continue;
+			}
+			const auto& glyph = font->glyphs[it - first];
+			if (glyph.w) {
+				auto& sprite = allocator.allocateFragment<psyqo::Prim::Sprite>();
+				sprite.primitive.position = {{.x = int16_t(x + glyph.xOffset), .y = int16_t(row.y + glyph.yOffset)}};
+				sprite.primitive.size = {{.w = glyph.w, .h = glyph.h}};
+				sprite.primitive.setColor(row.colour);
+				sprite.primitive.texInfo = {uint8_t(glyph.u + font->uOffset), uint8_t(glyph.v + font->vOffset),
+											font->clut[uint8_t(glyph.plane)]};
+				gpu.chain(sprite);
+			}
+			x += glyph.advance;
+		}
+	}
 }

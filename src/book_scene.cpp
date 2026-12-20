@@ -81,16 +81,15 @@ void BookScene::start(StartReason reason) {
 	}
 
 	for (uint8_t i = 0; i < ROW_COUNT; i++) {
-		int16_t x = 8, y, w = 320;
+		int16_t x = 8, y;
 		if (i < ROW_PANEL) {
 			y = c_rowY[i];
 		} else if (i < ROW_OVER) {
-			x = PANEL_X, w = 320 - PANEL_X, y = PANEL_Y + 16 * (i - ROW_PANEL);
+			x = PANEL_X, y = PANEL_Y + 16 * (i - ROW_PANEL);
 		} else {
 			y = 12 + 16 * (i - ROW_OVER);
 		}
-		m_rows[i] = m_hud.AddTextHUDElement(TextHUDElement("row", {.pos = {{.x = x, .y = y}}, .size = {w, 16}}));
-		m_rows[i]->SetDisplayText("");
+		PlaceRow(i, x, y);
 	}
 
 	CreateDesk();
@@ -324,13 +323,13 @@ void BookScene::SaveNow(void) {
 
 void BookScene::ClearOverlay(void) {
 	for (uint8_t i = 0; i < OVER_ROWS; i++) {
-		m_rows[ROW_OVER + i]->SetDisplayText("");
+		ClearRow(ROW_OVER + i);
 	}
 }
 
 void BookScene::ClearPanel(void) {
 	for (uint8_t i = 0; i < PANEL_ROWS; i++) {
-		m_rows[ROW_PANEL + i]->SetDisplayText("");
+		ClearRow(ROW_PANEL + i);
 	}
 }
 
@@ -1434,9 +1433,9 @@ void BookScene::frame() {
 			UpdateNoteScene();
 		}
 		for (uint8_t i = 0; i < ROW_OVER; i++) {
-			m_rows[i]->SetDisplayText("");
+			ClearRow(i);
 		}
-		m_hud.Render();
+		DrawRows();
 		return;
 	}
 
@@ -1459,5 +1458,5 @@ void BookScene::frame() {
 	}
 
 	UpdateText();
-	m_hud.Render();
+	DrawRows();
 }

@@ -78,7 +78,6 @@ class BookScene final : public DeskScene, public BookListener {
 	BookSim m_sim;
 	Tones m_tones;
 	Musak m_musak;
-	GameplayHUD m_hud = GameplayHUD("Books HUD", {.pos = {0, 0}, .size = {320, 240}});
 
 	GameObject* m_keys[KEY_COUNT] = {nullptr};
 	uint8_t m_keyMesh[KEY_COUNT] = {0};
