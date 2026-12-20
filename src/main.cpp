@@ -1,6 +1,7 @@
 #include "game.hh"
 #include "madnight.hh"
 #include "book_scene.hh"
+#include "fonts.hh"
 #include "title_scene.hh"
 #include "voice_lines.hh"
 
@@ -32,6 +33,7 @@ psyqo::Coroutine<> DialtoneGame::InitialLoad(void) {
 		entry.type = LoadFileType::OBJECT;
 		files.push_back(entry);
 	}
+	fonts::Queue(files);
 	co_await g_madnightEngine.HardLoadingScreen(eastl::move(files), &titleScene);
 	// the optional voice pack loads behind the title screen, after the loader has had sound RAM to itself
 	co_await g_voiceLines.Load();
