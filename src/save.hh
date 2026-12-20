@@ -1,7 +1,6 @@
 #pragma once
 
 #include "book_sim.hh"
-#include "sim.hh"
 
 #include <stdint.h>
 
@@ -55,15 +54,7 @@ class SaveSlot {
 	uint32_t m_lastSavedAt = 0;
 };
 
-// the radio contests save, file DIALTONE, the same bytes v1 wrote
-class SaveGame final : public SaveSlot {
-  public:
-	SaveGame();
-	Status Load(Sim& sim, uint32_t& playSeconds);
-	void Save(const Sim& sim, uint32_t playSeconds);
-};
-
-// the phone books save, its own file so neither mode touches the other's
+// the game's save, file DIALBOOK
 class BookSaveGame final : public SaveSlot {
   public:
 	BookSaveGame();
