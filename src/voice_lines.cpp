@@ -85,6 +85,11 @@ psyqo::Coroutine<> VoiceLines::Load(void) {
 			m_supVoice = i;
 		}
 	}
+	for (uint16_t i = 0; i < voices && m_noteVoice < 0; i++) {
+		if (Read16(m_groups + (i * kinds + NOTE_FIRST) * GROUP_ROW + 2)) {
+			m_noteVoice = i;
+		}
+	}
 
 	// the stream files: where each one starts on the disc, from the archive's own index
 	psyqo::paths::ArchiveManager manager;
@@ -536,6 +541,108 @@ void VoiceLines::Supervisor(Kind kind) {
 	}
 }
 
+void VoiceLines::Script(int16_t voice, Kind first, Kind second) {
+	m_pendingClose[0] = -1;
+	if (m_playing[0]) {
+		psyqo::SPU::silenceChannels(1u << SPU_VOICE);
+		m_playing[0] = 0;
+	}
+	m_gen[0]++;
+	Plan& plan = m_plans[0];
+	plan = Plan();
+	plan.scripted = true;
+	plan.voice = voice;
+	plan.opening = first;
+	plan.closing = second;
+	Kind kinds[2] = {first, second};
+	for (uint8_t part = 0; part < 2; part++) {
+		if (kinds[part] >= KINDS) {
+			continue;
+		}
+		// a resident line needs no read
+		if (FindResident(voice, kinds[part]) >= 0 && part == 1) {
+			continue;
+		}
+		int16_t line = PickLine(voice, kinds[part]);
+		if (line >= 0) {
+			const uint8_t* l = m_lines + line * LINE_ROW;
+			plan.take[part] = Read16(l) + Rand(l[2]);
+			Queue(0, part);
+		}
+	}
+	printf("DIALTONE: voice script voice=%d first=%d second=%d\n", voice, first, second);
+}
+
+void VoiceLines::Prepare(Speaker who, Kind first) {
+	int16_t voice = who == Speaker::Supervisor ? m_supVoice : m_noteVoice;
+	// a call ringing or talking on your line keeps its slot
+	if (!Ready() || voice < 0 || m_plans[0].simLine >= 0 || m_playing[0]) {
+		return;
+	}
+	Script(voice, first, KINDS);
+}
+
+void VoiceLines::Speak(Speaker who, Kind first, Kind second) {
+	int16_t voice = who == Speaker::Supervisor ? m_supVoice : m_noteVoice;
+	if (!Ready() || voice < 0) {
+		return;
+	}
+	Plan& plan = m_plans[0];
+	if (!plan.scripted || plan.voice != voice || plan.opening != first) {
+		Script(voice, first, second);
+	} else if (second < KINDS) {
+		// prepared while it rang: only the second line is new
+		plan.closing = second;
+		if (FindResident(voice, second) < 0) {
+			int16_t line = PickLine(voice, second);
+			if (line >= 0) {
+				const uint8_t* l = m_lines + line * LINE_ROW;
+				plan.take[1] = Read16(l) + Rand(l[2]);
+				Queue(0, 1);
+			}
+		}
+	}
+	m_plans[0].go = true;
+}
+
+void VoiceLines::PlayScripted(uint8_t part, Kind kind) {
+	Plan& plan = m_plans[0];
+	if (kind >= KINDS) {
+		return;
+	}
+	if (plan.part[part] == Part::Ready) {
+		PlayPart(0, part);
+	} else {
+		PlayResident(0, FindResident(plan.voice, kind), LINE_VOLUME);
+	}
+}
+
+void VoiceLines::TickScript(uint32_t frames) {
+	Plan& plan = m_plans[0];
+	if (!plan.scripted || !plan.go || m_playing[0]) {
+		return;
+	}
+	auto waiting = [](Part p) { return p == Part::Queued || p == Part::Reading; };
+	if (!plan.spoke) {
+		plan.held += frames;
+		if (waiting(plan.part[0]) && plan.held < MAX_HOLD) {
+			return;
+		}
+		PlayScripted(0, plan.opening);
+		plan.spoke = true;
+		return;
+	}
+	if (!plan.closeStarted) {
+		if (m_quiet[0] < CLOSE_GAP_FRAMES / 2 || (waiting(plan.part[1]) && m_quiet[0] < MAX_HOLD)) {
+			return;
+		}
+		PlayScripted(1, plan.closing);
+		plan.closeStarted = true;
+		return;
+	}
+	plan = Plan(); // both lines done
+}
+
 void VoiceLines::Stop(void) {
 	psyqo::SPU::silenceChannels(((1u << SLOTS) - 1) << SPU_VOICE);
 	m_jobCount = 0;
@@ -564,6 +671,7 @@ void VoiceLines::Tick(uint32_t frames) {
 			Issue();
 		}
 	}
+	TickScript(frames);
 	for (uint8_t s = 0; s < SLOTS; s++) {
 		if (m_playing[s]) {
 			m_playing[s] = m_playing[s] > frames ? m_playing[s] - frames : 0;

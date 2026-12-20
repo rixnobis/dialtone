@@ -123,6 +123,7 @@ class BookScene final : public DeskScene, public BookListener {
 	uint32_t m_shownCash = 0;
 
 	// the note's call: lines of it appear one by one, then the "to be continued" card
+	bool m_answering = false; // R2 on the corp line, so its ring ending is not a missed call
 	bool m_noteScene = false;
 	uint8_t m_noteStep = 0;
 	uint16_t m_noteTimer = 0;

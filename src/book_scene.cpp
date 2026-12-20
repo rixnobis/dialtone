@@ -53,7 +53,7 @@ static constexpr uint16_t OFFICE_SAVE_SECONDS = 30;
 static constexpr uint16_t NOTE_LINE_TICKS = 170;
 
 static constexpr const char* c_intro[OVER_ROWS] = {
-	"      DIALTONE: PHONE BOOKS",
+	"           DIALTONE",
 	"",
 	"They hired you to make calls. You",
 	"don't remember applying. Call every",
@@ -436,6 +436,7 @@ void BookScene::HandlePromoButton(psyqo::AdvancedPad::Button button) {
 		if (button == Button::Cross) {
 			m_sim.Promote();
 			AfterPromotion();
+			g_voiceLines.Speak(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_PROMOTE);
 			m_promo = 2;
 			m_promoSel = 0;
 			RequestSave(); // paused here: a safe moment for the card
@@ -576,9 +577,12 @@ void BookScene::HandleButton(psyqo::AdvancedPad::Button button) {
 			break;
 		case Button::R2:
 			// the corp first; otherwise the book opens at the next number nobody has called
+			m_answering = true;
 			if (m_sim.AnswerSupervisor()) {
+				m_answering = false;
 				m_tones.Line(1, Tones::Cue::None);
-				g_voiceLines.Supervisor(VoiceLines::Kind(VoiceLines::SUP_WELCOME + m_sim.SupervisorResult()));
+				g_voiceLines.Speak(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_RING,
+								   VoiceLines::Kind(VoiceLines::SUP_WELCOME + m_sim.SupervisorResult()));
 				RequestSave();
 			} else {
 				JumpToUncalled();
@@ -764,8 +768,14 @@ void BookScene::OnSold(uint8_t line) {
 
 void BookScene::OnSupervisorRing(bool ringing) {
 	m_toneStop[1] = 0;
-	if (!ringing) {
+	if (ringing) {
+		// read his opening line while it rings, if your line is free
+		g_voiceLines.Prepare(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_RING);
+	} else {
 		RequestSave(); // answered or missed, the corp call is over
+		if (!m_answering && m_sim.HandLine() < 0) {
+			g_voiceLines.Speak(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_MISSEDCALL);
+		}
 	}
 	m_tones.Line(1, ringing ? Tones::Cue::Ring : Tones::Cue::None);
 }
@@ -833,6 +843,7 @@ void BookScene::OnNoteAnswered(void) {
 	// the note's call has the room to itself: no musak, no callers
 	m_musak.Stop();
 	g_voiceLines.Stop();
+	g_voiceLines.Speak(VoiceLines::Speaker::Insider, VoiceLines::NOTE_FIRST, VoiceLines::NOTE_PLEA);
 	m_noteScene = true;
 	m_noteStep = 1;
 	m_noteTimer = NOTE_LINE_TICKS;
@@ -1224,7 +1235,7 @@ void BookScene::UpdateNoteScene(void) {
 	const char* lines[6] = {
 		"  A voice, low, close to the phone:",
 		calls,
-		"  \"Three floors up. They own me too.\"",
+		"  \"One floor up. They own me too.\"",
 		"  \"Get yourself promoted. Small",
 		"   business. I'll leave a note.\"",
 		"  *click*",

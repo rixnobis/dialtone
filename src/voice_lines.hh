@@ -78,6 +78,14 @@ class VoiceLines final {
 	// wait: frames to hold the closing line back (a sale on your line waits for the win jingle)
 	void CallEnded(uint8_t simLine, uint16_t wait = 0);
 	void Supervisor(Kind kind);
+	// the supervisor and the insider speak on your line's slot, off the CD like a caller's lines.
+	// Prepare starts reading `first` (the corp is ringing); Speak plays it as soon as it is in, then
+	// `second` after a short pause (KINDS for none). A line that cannot be read in time is replaced by
+	// a resident one of the same kind, or skipped. A call ringing on your line cancels it.
+	enum class Speaker : uint8_t { Supervisor, Insider };
+	void Prepare(Speaker who, Kind first);
+	void Speak(Speaker who, Kind first, Kind second = KINDS);
+	bool Speaking(void) const { return m_plans[0].scripted; }
 	void Stop(void);
 	void Tick(uint32_t frames);
 	bool Live(void) const;
@@ -99,6 +107,8 @@ class VoiceLines final {
 		bool spoke = false;				   // the opening line played
 		bool closeStarted = false;		   // the closing line was started by HoldTalk
 		uint16_t talkHeld = 0;			   // ticks the call has been held for its voice
+		bool scripted = false;			   // the supervisor or the insider, not a call (Prepare / Speak)
+		bool go = false;				   // Speak was called: play as soon as the line is in
 	};
 	struct Job {
 		uint8_t slot, part, gen;
@@ -120,6 +130,9 @@ class VoiceLines final {
 	int8_t ClosingFor(const Plan& plan) const;
 	void PlayAt(uint8_t slot, uint32_t addr, uint32_t bytes, uint16_t volume);
 	Plan* PlanFor(uint8_t simLine);
+	void Script(int16_t voice, Kind first, Kind second);
+	void TickScript(uint32_t frames);
+	void PlayScripted(uint8_t part, Kind kind);
 
 	// index tables, straight out of VINDEX.BIN
 	psyqo::Buffer<uint8_t> m_index;
@@ -129,7 +142,7 @@ class VoiceLines final {
 	uint8_t m_kindCount = 0, m_streamCount = 0;
 	uint16_t m_pitch = 0;
 	uint32_t m_streamLba[100] = {};
-	int16_t m_supVoice = -1;
+	int16_t m_supVoice = -1, m_noteVoice = -1;
 
 	Plan m_plans[SLOTS];
 	uint16_t m_playing[SLOTS] = {0, 0}; // frames left of the line each slot is playing
