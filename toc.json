@@ -60,6 +60,18 @@
         {
             "path": "assets/MODELS/PHONE.MB",
             "name": "MODELS/PHONE.MB"
+        },
+        {
+            "path": "assets/FONTS/TITLE.FNT",
+            "name": "FONTS/TITLE.FNT"
+        },
+        {
+            "path": "assets/FONTS/UI.FNT",
+            "name": "FONTS/UI.FNT"
+        },
+        {
+            "path": "assets/FONTS/BODY.FNT",
+            "name": "FONTS/BODY.FNT"
         }
     ]
 }

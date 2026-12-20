@@ -1,5 +1,7 @@
 #include "title_scene.hh"
 
+#include "fonts.hh"
+#include "font/font_renderer.hh"
 #include "madnight.hh"
 #include "render/renderer.hh"
 
@@ -11,6 +13,7 @@ static constexpr psyqo::Color c_amber = {.r = 255, .g = 176, .b = 32};
 static constexpr psyqo::Color c_green = {.r = 96, .g = 255, .b = 112};
 
 void TitleScene::start(StartReason reason) {
+	Renderer::Instance().SetFogColour({.r = 12, .g = 10, .b = 18});
 	Renderer::Instance().StartScene();
 	g_madnightEngine.m_input.setOnEvent([this](auto event) {
 		if (event.type != psyqo::AdvancedPad::Event::ButtonPressed || event.pad != psyqo::AdvancedPad::Pad::Pad1a) {
@@ -40,11 +43,21 @@ void TitleScene::frame() {
 	}
 	m_blink += deltaTime;
 
-	renderer.Clear();
-	auto& gpu = renderer.GPU();
-	auto* font = renderer.SystemFont();
-	font->chainprintf(gpu, {{.x = 104, .y = 60}}, c_amber, "D I A L T O N E");
-	font->chainprintf(gpu, {{.x = 40, .y = 120}}, c_white, "Cold calls for a corporation you");
-	font->chainprintf(gpu, {{.x = 40, .y = 136}}, c_white, "never applied to. Get out.");
-	font->chainprintf(gpu, {{.x = 112, .y = 192}}, (m_blink & 32) ? c_green : c_grey, "Press START");
+	FontBin* title = fonts::Get(fonts::TITLE);
+	FontBin* body = fonts::Get(fonts::BODY);
+	if (!title || !body) {
+		// a font that did not load: the engine's own 8x16 one still says what to do
+		renderer.Clear();
+		auto& gpu = renderer.GPU();
+		auto* font = renderer.SystemFont();
+		font->chainprintf(gpu, {{.x = 104, .y = 60}}, c_amber, "D I A L T O N E");
+		font->chainprintf(gpu, {{.x = 112, .y = 192}}, c_white, "Press START");
+		return;
+	}
+	FontRenderer big(title, TextAlignment::CENTRE);
+	big.Print("DIALTONE", {{.x = 160, .y = 48}});
+	FontRenderer text(body, c_white, TextAlignment::CENTRE, 0);
+	text.Print("Cold calls for a corporation you\nnever applied to. Get out.", {{.x = 160, .y = 116}}, c_white);
+	text.Print("Press START", {{.x = 160, .y = 192}}, (m_blink & 32) ? c_green : c_grey);
+	renderer.Render(deltaTime);
 }
