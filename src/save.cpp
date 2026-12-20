@@ -151,30 +151,6 @@ void SaveSlot::Save(const void* payload, uint16_t size, uint32_t playSeconds) {
 	});
 }
 
-SaveGame::SaveGame() : SaveSlot("BASCUS-00000DIALTONE", 0x4e544c44 /* "DLTN" */, 1) {}
-
-SaveSlot::Status SaveGame::Load(Sim& sim, uint32_t& playSeconds) {
-	SimSave data;
-	Status status = SaveSlot::Load(&data, sizeof(data), playSeconds);
-	if (status != Status::Loaded) {
-		return status;
-	}
-	sim.Load(data);
-	char cash[12];
-	sim.Cash().Format(cash);
-	printf("DIALTONE: save loaded cash=%s areacodes=%d played=%ds\n", cash, sim.AreaCodes(), playSeconds);
-	return status;
-}
-
-void SaveGame::Save(const Sim& sim, uint32_t playSeconds) {
-	if (Writing()) {
-		return;
-	}
-	SimSave data;
-	sim.Save(data);
-	SaveSlot::Save(&data, sizeof(data), playSeconds);
-}
-
 // version 2: bought books, the multi-line autodialer, promotions. Version 1 (phase 1) saves are
 // read and migrated, and the next save writes them back as version 2
 BookSaveGame::BookSaveGame() : SaveSlot("BASCUS-00000DIALBOOK", 0x4b424c44 /* "DLBK" */, 2) {}

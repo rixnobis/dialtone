@@ -7,8 +7,8 @@
 // It sits above everything the engine's SoundManager allocates from the bottom.
 class Tones final {
   public:
-	// RingbackUS is the North American cadence, 2 s on and 4 s off; Ringback the short radio one
-	enum class Cue : uint8_t { None, Digit, Ringback, Busy, Win, Ring, RingbackUS };
+	// RingbackUS is the North American cadence, 2 s on and 4 s off
+	enum class Cue : uint8_t { None, Digit, Busy, Win, Ring, RingbackUS };
 
 	void Init(void);
 	void Tick(uint32_t ticks);

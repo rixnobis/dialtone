@@ -75,7 +75,7 @@ void Tones::Line(uint8_t line, Cue cue) {
 
 bool Tones::Ringing(void) const {
 	for (const auto& v : m_lines) {
-		if (v.cue == Cue::Ringback || v.cue == Cue::RingbackUS || v.cue == Cue::Ring) {
+		if (v.cue == Cue::RingbackUS || v.cue == Cue::Ring) {
 			return true;
 		}
 	}
@@ -92,9 +92,6 @@ void Tones::TickLine(uint8_t line) {
 	uint8_t a = 2 + line * 2;
 	uint16_t lo = 0, hi = 0, on = 0, period = 0;
 	switch (v.cue) {
-		case Cue::Ringback:
-			lo = 440, hi = 480, on = 70, period = 120;
-			break;
 		case Cue::RingbackUS:
 			lo = 440, hi = 480, on = 120, period = 360;
 			break;

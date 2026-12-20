@@ -1,6 +1,6 @@
 # Phone books
 
-The second game on the disc, picked on the boot screen. You are stuck at a desk making cold calls
+You are stuck at a desk making cold calls
 for a corporation that never says what it sells, and you do not remember applying. The corporation
 pays a little for every call that rings and a bonus for a sale. Buy phone books and work through
 them, number by number. Somebody higher up is watching your numbers.
@@ -188,8 +188,7 @@ fresh desk, more standing). Large business and CEOs are later.
 
 ## Saving
 
-Phone books has its own save file on the memory card in slot 1 (DIALBOOK), separate from the radio
-game's (DIALTONE), so the two never overwrite each other. A save from the first version of phone
+The game saves to the memory card in slot 1 (DIALBOOK). A save from the first version of phone
 books loads and keeps its progress: the books it had reached are yours, a bought autodialer is level
 1, and the next save writes it in the new format. The pad does not answer while the card is being
 written (about four seconds), so it only saves at a natural pause: when a book is finished, when the

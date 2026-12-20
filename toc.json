@@ -22,10 +22,6 @@
             "name": "MODELS/LINEBOARD.MB"
         },
         {
-            "path": "assets/MODELS/AUTODIAL.MB",
-            "name": "MODELS/AUTODIAL.MB"
-        },
-        {
             "path": "assets/MODELS/AUTOBOX.MB",
             "name": "MODELS/AUTOBOX.MB"
         },
@@ -62,24 +58,8 @@
             "name": "MODELS/MUG.MB"
         },
         {
-            "path": "assets/MODELS/NEEDLE.MB",
-            "name": "MODELS/NEEDLE.MB"
-        },
-        {
             "path": "assets/MODELS/PHONE.MB",
             "name": "MODELS/PHONE.MB"
-        },
-        {
-            "path": "assets/MODELS/PHONE2.MB",
-            "name": "MODELS/PHONE2.MB"
-        },
-        {
-            "path": "assets/MODELS/RADIO.MB",
-            "name": "MODELS/RADIO.MB"
-        },
-        {
-            "path": "assets/MODELS/REDIAL.MB",
-            "name": "MODELS/REDIAL.MB"
         }
     ]
 }

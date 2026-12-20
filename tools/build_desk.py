@@ -230,55 +230,12 @@ def build():
             keys.append((PHONE_X + (c - 1) * KEY_PITCH_X, s, SLOPE_FRONT_Z + s * math.tan(SLOPE) + 0.01))
     layout["KEYS"] = keys
 
-    # redial button, beside the keypad
-    bm, col = start("REDIAL")
-    add_box(bm, col, (-0.07, -0.07, 0.0), (0.07, 0.07, 0.06), (1.0, 0.25, 0.1), (0.7, 0.15, 0.05))
-    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=__import__("mathutils").Matrix.Rotation(SLOPE, 3, "X"))
-    new_object("REDIAL", bm)
-    s = 0.2
-    layout["REDIAL"] = (PHONE_X + 0.56, s, SLOPE_FRONT_Z + s * math.tan(SLOPE) + 0.01)
-
-    # second line: a smaller black phone, handset baked on
-    bm, col = start("PHONE2")
-    x2 = 0.05
-    profile = [(0.0, 0.0), (0.9, 0.0), (0.9, 0.32), (0.55, 0.32), (0.0, 0.18)]
-    add_prism(bm, col, x2 - 0.45, x2 + 0.45, [(y + 0.45, z) for y, z in profile], (0.16, 0.16, 0.18), (0.12, 0.12, 0.14))
-    add_box(bm, col, (x2 - 0.5, 1.05, 0.32), (x2 + 0.5, 1.2, 0.42), (0.2, 0.2, 0.22), (0.12, 0.12, 0.14))
-    new_object("PHONE2", bm)
-    layout["LAMP_LINE2"] = (x2 + 0.3, 0.7, 0.26)
-
-    # the autodialer: a beige box with a lamp, wired to nothing in particular
-    bm, col = start("AUTODIAL")
-    add_box(bm, col, (-0.35, 1.6, 0.0), (0.35, 2.2, 0.35), (0.8, 0.76, 0.62), (0.7, 0.66, 0.52))
-    add_box(bm, col, (-0.25, 1.58, 0.08), (0.25, 1.6, 0.2), (0.1, 0.1, 0.1), (0.1, 0.12, 0.1))
-    new_object("AUTODIAL", bm)
-    layout["LAMP_AUTO"] = (0.2, 1.8, 0.35)
-
-    # the radio
-    bm, col = start("RADIO")
-    # the front is tiles with the speaker and the dial window cut out, so neither sorts behind it
-    add_box(bm, col, (0.7, 0.5, 0.0), (2.5, 1.4, 1.0), (0.45, 0.26, 0.14), (0.42, 0.24, 0.12), skip=("front",))
-    add_front(bm, col, 0.7, 2.5, 0.5, 0.0, 1.0, 0.3, (0.42, 0.24, 0.12), holes=[(0.85, 0.15, 1.55, 0.85), (1.65, 0.55, 2.35, 0.8)])
-    add_box(bm, col, (0.85, 0.48, 0.15), (1.55, 0.5, 0.85), (0.12, 0.09, 0.07), (0.12, 0.09, 0.07))
-    for z in (0.3, 0.45, 0.6, 0.75):
-        add_box(bm, col, (0.85, 0.47, z), (1.55, 0.48, z + 0.03), (0.3, 0.2, 0.12), (0.3, 0.2, 0.12))
-    add_box(bm, col, (1.65, 0.48, 0.55), (2.35, 0.5, 0.8), (0.95, 0.85, 0.55), (0.95, 0.85, 0.55))
-    for x in (1.8, 2.2):
-        add_box(bm, col, (x - 0.08, 0.4, 0.2), (x + 0.08, 0.5, 0.36), (0.15, 0.12, 0.1), (0.2, 0.16, 0.12))
-    new_object("RADIO", bm)
-    layout["NEEDLE"] = [(1.8, 0.465, 0.56), (2.2, 0.465, 0.56)]
-    layout["LAMP_AIR"] = (1.6, 0.9, 1.0)
-
-    bm, col = start("NEEDLE")
-    add_box(bm, col, (-0.015, -0.01, 0.0), (0.015, 0.0, 0.22), (0.9, 0.1, 0.05), (0.9, 0.1, 0.05))
-    new_object("NEEDLE", bm)
-
     for name, colour in (("LAMP", (0.3, 0.07, 0.05)), ("LAMPLIT", (1.0, 0.25, 0.12))):
         bm, col = start(name)
         add_box(bm, col, (-0.08, -0.08, 0.0), (0.08, 0.08, 0.1), colour, tuple(c * 0.8 for c in colour))
         new_object(name, bm)
 
-    # phone books mode: a line board with a lamp per line where the radio stood, and the books
+    # a line board with a lamp per line, and the books
     bm, col = start("LINEBOARD")
     add_box(bm, col, (0.7, 0.55, 0.0), (1.65, 1.35, 0.3), (0.16, 0.16, 0.18), (0.2, 0.2, 0.23), skip=("top", "bottom", "front"))
     add_front(bm, col, 0.7, 1.65, 0.55, 0.0, 0.3, 0.2, (0.2, 0.2, 0.23))
@@ -286,7 +243,7 @@ def build():
     new_object("LINEBOARD", bm)
     layout["LINE_LAMPS"] = [(0.8 + (i % 5) * 0.19, 0.75 + (i // 5) * 0.3, 0.3) for i in range(10)]
 
-    # phone books mode: the autodialer is its own box, like an alarm clock, with a dark window the
+    # the autodialer is its own box, like an alarm clock, with a dark window the
     # game draws an LED readout over; its front is tiles around the window so the window sorts in front
     bm, col = start("AUTOBOX")
     BX0, BX1, BY, BZ = -0.45, 0.5, 1.0, 0.5
@@ -378,12 +335,10 @@ def write_layout():
         "using namespace psyqo::fixed_point_literals;",
         "",
     ]
-    for key in ("HANDSET", "REDIAL", "LAMP_LINE2", "LAMP_AUTO", "LAMP_AIR"):
-        lines.append("constexpr psyqo::Vec3 %s = %s;" % (key, vec(layout[key])))
+    lines.append("constexpr psyqo::Vec3 HANDSET = %s;" % vec(layout["HANDSET"]))
     lines.append("constexpr psyqo::Vec3 KEYS[12] = {")
     lines += ["\t%s," % vec(k) for k in layout["KEYS"]]
     lines.append("};")
-    lines.append("constexpr psyqo::Vec3 NEEDLE[2] = {%s};" % ", ".join(vec(n) for n in layout["NEEDLE"]))
     lines.append("constexpr psyqo::Vec3 LINE_LAMPS[10] = {")
     lines += ["\t%s," % vec(k) for k in layout["LINE_LAMPS"]]
     lines.append("};")

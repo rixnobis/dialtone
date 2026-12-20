@@ -5,7 +5,6 @@
 #include "madnight.hh"
 #include "render/lighting.hh"
 #include "render/renderer.hh"
-#include "sim.hh"
 
 #include <psyqo/gte-kernels.hh>
 #include <psyqo/gte-registers.hh>
@@ -22,12 +21,9 @@ static constexpr psyqo::Vec3 c_lookAt = {0.0_ws, -0.2_ws, 0.9_ws};
 static constexpr uint16_t DESK_PROJECTION = 180;
 static constexpr psyqo::FixedPoint<> KEY_TOP = 0.05_ws; // cap height in tools/build_desk.py
 
-// both games dial seven digits
-static_assert(NUMBER_LENGTH == BOOK_NUMBER_LENGTH);
-
 void FormatNumber(char* out, const char* digits, uint8_t count) {
 	uint8_t o = 0;
-	for (uint8_t i = 0; i < NUMBER_LENGTH; i++) {
+	for (uint8_t i = 0; i < BOOK_NUMBER_LENGTH; i++) {
 		if (i == 3) {
 			out[o++] = '-';
 		}
