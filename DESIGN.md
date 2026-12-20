@@ -1,0 +1,106 @@
+# dialtone: design
+
+What the finished game is and the order to build it in. The mechanics that already exist are
+described in [docs/phonebooks.md](docs/phonebooks.md); this file is about where they lead.
+
+## The premise
+
+You wake up at a desk in a call centre. There is a phone, a phone book and a headset. You do not
+remember applying. The company never says its name on the phone and never says what it sells: you
+are paid a little for every call that rings and more for a "sale", and nobody tells you what was
+sold. A supervisor you never see rings to check your numbers.
+
+The building has four floors and you start on the bottom one. Each floor calls a different kind of
+number, and each floor has someone on it who wants out.
+
+## The cast
+
+- **You.** Never speak on the line; the pitch happens off screen, in the gap before the caller's
+  answer.
+- **The supervisor.** An office at the end of a long corridor; nobody has seen him leave it. Dark,
+  fed up, and as stuck as you are: he resents checking on you because someone checks on him. Voiced
+  (welcome, quota met, quota missed, warnings, his own rings, missed calls, promotions, end of shift).
+- **The insider.** Somebody one floor up who leaves sticky notes in your books and calls from a phone
+  they should not be using. Quiet, quick, scared, wants out. Voiced (first call, hints, warnings,
+  pleas, getting cut off, the last call).
+- **The callers.** Fifty-odd people across residential, small business and corporate numbers, each
+  with a home and a temper, three takes per line.
+
+## Why you get promoted
+
+Promotion is the prestige reset, and the story is the reason to take it: **the only way out of the
+building is up.** Every floor's insider tells you the same thing in a different way, and a floor's
+last note can only be answered from the floor above. Taking the promotion costs you your desk (cash,
+lines, the autodialer, the books), pays you standing for the calls and sales behind you, and moves
+you to where the next note is. Standing buys perks that stay with you from floor to floor, so each
+floor's first hour goes faster than the last.
+
+## The acts
+
+Each act is one floor, one category of phone book, one insider and one promotion.
+
+**Act 1, the ground floor: residential.** Four books of houses on ordinary streets. The supervisor's
+welcome, quotas that grow with your lines, the corp calling back when you ignore it. When the last
+residential number has been called, a sticky note turns up in the book with a number written on it.
+The insider answers: they found your numbers, you are new, that is why it has to be you, and the
+door to the next floor only opens for a promotion. Ends on the first promotion. (In the game today,
+up to the note.)
+
+**Act 2, the second floor: small business.** Shops, garages, a dentist, a pizza place. The books cost
+more and pay more. The insider's notes come with hints that are true (some numbers click and are not
+real; a second line is the way out) and warnings that get darker: they moved my desk, someone left a
+note before me and they are gone now. The dud numbers, it turns out, are the old desks: every number
+that clicks used to be somebody's line on this floor. Ends when the insider's last call says they are
+out, and asks you to follow.
+
+**Act 3, the third floor: large business.** Switchboards and receptionists who have heard every
+pitch. Few numbers per book, slow pick-ups, big sales. Here you learn what the company sells: the
+calls themselves. Every number that answers, every number that buys, goes into a book that somebody
+on another floor is made to call. The books you buy were written by people like you. The quota is
+not about money; it is about keeping the books full. Ends on the third promotion.
+
+**Act 4, the top floor: the executives.** Direct lines, assistants, and one unlisted number that the
+last insider leaves you. It rings at the end of the long corridor. The supervisor answers ("Pick up.
+It's me. Obviously."): there is nobody above him, there never was, the top floor is his office, and
+he has been calling himself through you. The last call is yours to make: hang up every line, and the
+game ends on a dial tone.
+
+After the end, the office offers a new game with your standing kept, for anyone who wants to run the
+building again faster.
+
+## What each act adds
+
+| Act | Books | New mechanic | Story beats |
+|---|---|---|---|
+| 1 residential | 4 (in) | lines, autodialer, quotas, the corp's calls (in) | welcome, the first note (in) |
+| 2 small business | 4 (1 in) | the insider rings during play; notes in the book point at real numbers | 3 to 4 notes, warnings, the last call |
+| 3 large business | 3 | gatekeepers: a receptionist line that must be answered before the real number rings | the product revealed |
+| 4 executives | 3 + the unlisted number | the supervisor's office line; quotas set by nobody | the ending |
+
+## Voice lines
+
+What exists in [dialtone-assets](https://github.com/rixnobis/dialtone-assets) and where it goes:
+
+- callers (residential 36 voices, small business 14, corporate 3): greet, callback, odd, hangup,
+  no-sale, sale. Acts 1 and 2 have enough; act 3 and 4 need more corporate voices (receptionists,
+  assistants, executives), about 12.
+- supervisor: welcome, met, missed, warn, ring, missed call, promote, done. Plays welcome/met/missed
+  today; ring, warn, missed call and promote are recorded and waiting for the code that plays them.
+- insider: first, hint, warn, plea, cut, last. Recorded; nothing plays them yet.
+
+New lines the story needs: the act 3 reveal (insider, about 6), the supervisor's half of the ending
+(about 8, including one per possible last call), a receptionist kind for the gatekeepers (one per
+corporate voice). The executives need the full greet/hangup/sale/no-sale set.
+
+## Build order
+
+1. One game, new fonts. Done: v3-pre1.
+2. This document.
+3. Play what is recorded: supervisor rings/warnings/promotions and the insider's act 1 call, with the
+   intro card and the note scene rewritten for the story above.
+4. Act 2: the rest of the small business books, the insider calling during play, notes with numbers,
+   the dud reveal. Prerelease.
+5. Act 3: large business books, gatekeepers, the reveal, the new corporate voices. Prerelease.
+6. Act 4 and the ending, new game with standing kept. Release.
+
+Every step is checked in pcsx-redux before it ships; nothing here has run on a PlayStation yet.

@@ -10,7 +10,7 @@ turns up from somebody higher up who wants out too. Then take the promotion: it 
 permanent perks and starts you again in small business. Residential and the first small business
 book are in; the rest of the story is being written.
 
-How to play, every upgrade and every number: [docs/phonebooks.md](docs/phonebooks.md).
+How to play, every upgrade and every number: [docs/phonebooks.md](docs/phonebooks.md). Where the story goes: [DESIGN.md](DESIGN.md).
 
 Built on [psyqo-madnight-engine](https://github.com/Forceh91/psyqo-madnight-engine), pulled in
 as a submodule and not modified.
