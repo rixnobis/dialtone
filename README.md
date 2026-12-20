@@ -72,7 +72,8 @@ between runs, `SEQ=` presses buttons at given frames).
 
 ## Where things are
 
-- `src/title_scene.cpp`: the title screen; the frame you press START on seeds the books.
+- `src/title_scene.cpp`: the title screen. Pressing START switches to the desk, and `BookScene::start` seeds a
+  new game's books from the GPU clock right then (a loaded save keeps its own seed, `DIALTONE_SEED` fixes it).
 - `src/book_sim.cpp`: the game: the books, call outcomes, lines, the autodialer, the corp, the
   note. No rendering in here, so it is the file to change for balance.
 - `src/save.cpp`: the memory card save, loaded when the game starts and written in the background.

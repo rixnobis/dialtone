@@ -3,8 +3,8 @@
 #include <psyqo/advancedpad.hh>
 #include <psyqo/scene.hh>
 
-// the boot screen. It also gives the game its randomness: the books are seeded from the frame the
-// player presses START, so a new game is never the same twice
+// the boot screen. It also gives the game its randomness: START switches to the desk, whose start()
+// seeds a new game from the GPU clock, so when the player presses decides the books
 class TitleScene final : public psyqo::Scene {
   public:
 	explicit TitleScene(psyqo::Scene* game) : m_game(game) {}
