@@ -54,6 +54,9 @@ static constexpr uint16_t HANG_UP_TALK_TICKS = 40;
 // a pick-up comes after the first ring (2 s of a US ringback) and before the second
 static constexpr uint16_t PICKUP_MIN_TICKS = 130;
 static constexpr uint16_t NOTE_RING_TICKS = 150;
+// a receptionist answering first, upstairs: how often, and how long the transfer rings
+static constexpr uint8_t GATE_PERCENT = 40;
+static constexpr uint16_t GATE_TICKS = 150;
 static constexpr uint16_t FIRST_SUPERVISOR_TICKS = 60 * 60;
 static constexpr uint16_t AUTO_STAGGER_TICKS = 30; // between two of the autodialer's calls starting
 // measured on book 1 (9 hand calls, seed 12345, Redux): the call itself averages 188 ticks (3.1 s) after
@@ -473,6 +476,7 @@ void BookSim::StartCall(uint8_t index) {
 		return;
 	}
 
+	line.gate = 0;
 	bool sold = m_status[line.book][line.entry] == uint8_t(Entry::Sold);
 	// somebody who already bought hangs up on you; of the ones who listen, about a third buy
 	if (!sold && m_rand->rand(100) < PickupPercent(line.book)) {
@@ -484,6 +488,10 @@ void BookSim::StartCall(uint8_t index) {
 	} else {
 		line.pending = CallOutcome::NoAnswer;
 		line.timer = NO_ANSWER_TICKS;
+	}
+	if (line.pending != CallOutcome::NoAnswer && c_books[line.book].category >= 2 &&
+		m_rand->rand(100) < GATE_PERCENT) {
+		line.gate = 1;
 	}
 	m_listener->OnRing(index);
 }
@@ -612,6 +620,13 @@ void BookSim::TickLine(uint8_t index) {
 			}
 			break;
 		case BookLineState::Ringing:
+			// upstairs a receptionist may pick up first and put you through: the phone rings on
+			if (line.timer == 1 && line.gate == 1) {
+				line.gate = 2;
+				line.timer = GATE_TICKS;
+				printf("DIALTONE: gatekeeper line=%d\n", index);
+				break;
+			}
 			// the scene can keep a pick-up ringing while the caller's voice line loads
 			if (line.timer == 1 &&
 				(line.pending == CallOutcome::Sold || line.pending == CallOutcome::NoSale ||

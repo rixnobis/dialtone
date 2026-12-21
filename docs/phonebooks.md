@@ -183,7 +183,8 @@ Harbor Front are for sale as you finish books there. After each small business b
 rings your line once it is free, with a line on the bottom row. Once all four are done the office
 offers a promotion up to large business: Midtown Towers, then Union Exchange and Northgate
 Holdings, few numbers, slow pick-ups, big sales, and a line board that lights for calls that are not
-yours. Its callers are the small business voices for now. There the corp line also names a number
+yours. Up there a receptionist sometimes picks up first and puts you through, which rings a while
+longer. Its callers are the small business voices for now. There the corp line also names a number
 that "expects us. Twice, today.": call it twice before the next corp call and the corp pays the
 book's sale bonus on top, and marks the number closed. After large business comes the top
 floor, the executives: Corner Offices, The Board and Private Lines. Finish all three and the corp
