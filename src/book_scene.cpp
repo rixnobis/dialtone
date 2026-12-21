@@ -1145,10 +1145,11 @@ void BookScene::UpdateEndScene(void) {
 			"DIALTONE",
 		};
 		const char* const* card = chair ? seat : secret ? street : dialtone;
-		for (uint8_t i = 0; i < 7; i++) {
+		for (uint8_t i = 0; i < 6; i++) {
 			// the voice on the chair's phone: not before the phone is picked up
-			Say(MID, 40 + i * 19, i == 6 ? c_amber : c_white, Align::CENTRE, "%s", m_hireTimer && (i == 4 || i == 5) ? "" : card[i]);
+			Say(MID, 34 + i * 19, c_white, Align::CENTRE, "%s", m_hireTimer && (i == 4 || i == 5) ? "" : card[i]);
 		}
+		ui::Text(ui::Font::TITLE, card[6], MID, 158, c_white, Align::CENTRE);
 		Say(LEFT, 211, c_grey, Align::LEFT, "%d calls, %d promotions", m_sim.Calls(), m_sim.Promotions());
 		Say(RIGHT, 211, (m_flashTimer & 32) ? c_amber : c_white, Align::RIGHT, UI_CROSS " Again, standing kept");
 		return;
