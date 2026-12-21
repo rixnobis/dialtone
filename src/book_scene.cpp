@@ -882,11 +882,11 @@ void BookScene::OnNote(void) {
 	RequestSave();
 }
 
-// the cast for a book's numbers: large business has no recorded callers of its own yet, so its
-// numbers are answered by the small business voices
+// the cast for a book's numbers: large business and the executives share the corporate callers; a
+// voice pack without any answers them with the other floors' voices
 VoiceLines::Tier BookScene::CallerTier(uint8_t book) const {
 	uint8_t category = BookSim::c_books[book].category;
-	return VoiceLines::Tier(category < VoiceLines::CORPORATE ? category : VoiceLines::SMALL_BUSINESS);
+	return VoiceLines::Tier(category < VoiceLines::CORPORATE ? category : VoiceLines::CORPORATE);
 }
 
 // acts 2 and 3: after each book upstairs the insider rings, one floor up, and the story moves on

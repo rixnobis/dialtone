@@ -177,7 +177,8 @@ int8_t VoiceLines::PickVoice(Tier tier, uint16_t number, bool resident) {
 	for (uint8_t pass = 0; pass < 2 && !n; pass++) {
 		for (uint16_t v = 0; v < m_voiceCount; v++) {
 			Tier t = Tier(m_voices[v * VOICE_ROW]);
-			if (t == CORPORATE || (pass == 0 && t != tier)) {
+			// the supervisor and the insider are corporate too, but have no greetings, so they never answer
+			if ((t == CORPORATE && tier != CORPORATE) || (pass == 0 && t != tier)) {
 				continue;
 			}
 			bool has = resident ? FindResident(v, GREET) >= 0
