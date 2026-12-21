@@ -134,6 +134,12 @@ void BookScene::start(StartReason reason) {
 		m_sim.DebugFirstDone();
 	}
 #endif
+#ifdef DIALTONE_SMALLBIZ
+	// test builds: DIALTONE_SMALLBIZ=BL, B small business books yours, L numbers left in the last
+	if (status != SaveSlot::Status::Loaded) {
+		m_sim.DebugSmallBusiness(DIALTONE_SMALLBIZ / 10, DIALTONE_SMALLBIZ % 10);
+	}
+#endif
 #ifdef DIALTONE_PREDIAL
 	// test builds: every residential book yours, every number but the last DIALTONE_PREDIAL called
 	if (status != SaveSlot::Status::Loaded) {
@@ -801,6 +807,10 @@ void BookScene::OnBookDone(uint8_t book) {
 		snprintf(bottom, sizeof(bottom), "   Promotion: START, the office");
 	}
 	Banner(240, c_green, top, bottom);
+	if (m_sim.Category() == 1) {
+		// small business: the insider rings once the banner is down and your line is free
+		m_insiderDue = m_sim.BooksDoneIn(1);
+	}
 	m_tones.Win();
 	RequestSave();
 }
@@ -830,6 +840,24 @@ void BookScene::OnNote(void) {
 	m_panel = false;
 	ClearPanel();
 	RequestSave();
+}
+
+// act 2: after each small business book the insider rings, one floor up, and the story moves on
+void BookScene::InsiderCall(uint8_t booksDone) {
+	struct Beat {
+		VoiceLines::Kind first, second;
+		const char* text;
+	};
+	static constexpr Beat beats[4] = {
+		{VoiceLines::NOTE_HINT, VoiceLines::KINDS, "\"The numbers that click? Old desks.\""},
+		{VoiceLines::NOTE_WARN, VoiceLines::KINDS, "\"He asked about you. Keep it up.\""},
+		{VoiceLines::NOTE_WARN, VoiceLines::NOTE_CUT, "\"They moved my desk. Soon now.\""},
+		{VoiceLines::NOTE_LAST, VoiceLines::KINDS, "\"I'm out. Get promoted. Follow.\""},
+	};
+	const Beat& beat = beats[(booksDone - 1) % 4];
+	g_voiceLines.Speak(VoiceLines::Speaker::Insider, beat.first, beat.second);
+	Toast(420, "%s", beat.text);
+	printf("DIALTONE: insider call %d\n", booksDone);
 }
 
 void BookScene::StopTones(void) {
@@ -1383,6 +1411,10 @@ void BookScene::frame() {
 			}
 		}
 		m_toastTimer = m_toastTimer > deltaTime ? m_toastTimer - deltaTime : 0;
+		if (m_insiderDue && !m_bannerTimer && m_sim.HandLine() < 0 && !m_save.WritingFile()) {
+			InsiderCall(m_insiderDue);
+			m_insiderDue = 0;
+		}
 		// holding Square with the book open empties the autodialer's list
 		if (m_panel && !m_shop &&
 			g_madnightEngine.m_input.isButtonPressed(psyqo::AdvancedPad::Pad::Pad1a, psyqo::AdvancedPad::Button::Square)) {

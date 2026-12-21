@@ -255,6 +255,8 @@ class BookSim final {
 	void DebugStanding(uint32_t amount) { m_standing += amount; }
 	// owns every residential book and marks every number called but the last `leave` of the last one
 	void DebugPredial(uint8_t leave);
+	// test builds: promoted to small business, the first `books` books yours, the last with `leave` left
+	void DebugSmallBusiness(uint8_t books, uint8_t leave);
 	// test builds (DIALTONE_FIRSTDONE): the first book called to the end, nothing else yours, no cash
 	void DebugFirstDone(void);
 

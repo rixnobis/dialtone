@@ -67,6 +67,7 @@ class BookScene final : public DeskScene, public BookListener {
 	void SaveNow(void);
 	void RequestSave(void) { m_savePending = true; }
 	void Toast(uint16_t ticks, const char* fmt, ...);
+	void InsiderCall(uint8_t booksDone);
 	void Banner(uint16_t ticks, psyqo::Color colour, const char* top, const char* bottom);
 	uint8_t PanelCount(void) const; // entries in the panel's book, plus the note once it is there
 	uint8_t ShopCount(void);		// fills m_shopItems: the fixed items, then the books for sale
@@ -118,6 +119,7 @@ class BookScene final : public DeskScene, public BookListener {
 	uint16_t m_toastTimer = 0;
 	char m_toast[40] = {0};
 	uint16_t m_bannerTimer = 0;
+	uint8_t m_insiderDue = 0; // small business books done, for the insider call still to come
 	psyqo::Color m_bannerColour;
 	char m_banner[2][40] = {{0}};
 	uint32_t m_shownCash = 0;
