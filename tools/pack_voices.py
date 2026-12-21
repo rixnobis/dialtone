@@ -9,7 +9,7 @@
 #
 #   python3 -I tools/pack_voices.py ../dialtone-assets [--map build/voice-pack-map.json]
 #
-# The manifest is manifest.json (version 2). Without one, lines.json + vag/<id>.vag (version 1) is
+# The manifest is manifest.json (version 2 or later; later versions only append voices and lines). Without one, lines.json + vag/<id>.vag (version 1) is
 # read as one take per line. Without assets/VOICE the game runs with silent callers.
 import json, os, struct, sys
 
@@ -39,7 +39,7 @@ def load_manifest():
     path = os.path.join(src, "manifest.json")
     if os.path.exists(path):
         m = json.load(open(path))
-        assert m.get("version") == 2, "manifest.json: want version 2"
+        assert m.get("version", 0) >= 2, "manifest.json: want version 2 or later"
         return m
     lines = json.load(open(os.path.join(src, "lines.json")))
     voices = sorted({l["voice"] for l in lines})
@@ -64,7 +64,7 @@ m["voices"] = [v for v in m["voices"] if v["id"] not in retired]
 m["lines"] = [l for l in m["lines"] if l["voice"] not in retired]
 voices = [v["id"] for v in m["voices"]]
 tier_of = {v["id"]: TIERS.index(v["tier"]) for v in m["voices"]}
-assert len(voices) <= 255
+assert len(voices) <= 127  # VoiceLines::PickVoice returns a voice index as int8_t, -1 for none
 
 # lines sorted by (voice, kind) so each group is one run of the line table
 lines = []
