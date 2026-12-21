@@ -40,7 +40,7 @@ class BookScene final : public DeskScene, public BookListener {
 	bool HoldPickUp(uint8_t line) override;
 	bool HoldTalk(uint8_t line) override;
 
-	static constexpr uint8_t PANEL_ENTRIES = 6;
+	static constexpr uint8_t PANEL_ENTRIES = 8;
 	static constexpr uint8_t SHOP_MAX = BookSim::SHOP_ENTRIES + BOOK_COUNT;
 
 	void CreateDesk(void);
@@ -51,19 +51,15 @@ class BookScene final : public DeskScene, public BookListener {
 	void HandlePromoButton(psyqo::AdvancedPad::Button button);
 	void MovePanel(int8_t step);
 	void JumpToUncalled(void);
-	void UpdateText(void);
-	void UpdateHandRow(void);
-	void UpdatePanel(void);
 	void UpdateShop(void);
 	void UpdateMenu(void);
 	void UpdatePromo(void);
-	void UpdateOverlayText(const char* const* rows, uint8_t count, bool blinkLast);
 	void UpdateNoteScene(void);
-	void ClearOverlay(void);
-	void ClearPanel(void);
 	void StopTones(void);
 	void DrawReadout(void);
-	void DrawBand(int16_t x, int16_t y, int16_t w, int16_t h, psyqo::Color colour, bool semiTrans = true);
+	void DrawHud(void);
+	void DrawPage(void);
+	void DrawIntro(void);
 	void TickClock(void);
 	void SaveNow(void);
 	void RequestSave(void) { m_savePending = true; }
@@ -95,9 +91,6 @@ class BookScene final : public DeskScene, public BookListener {
 	GameObject* m_lampAuto = nullptr;
 	uint8_t m_lampAutoMesh = 0;
 
-	psyqo::Fragments::SimpleFragment<psyqo::Prim::Rectangle> m_bands[2][8];
-	uint8_t m_bandCount = 0;
-
 	uint8_t m_cursorX = 0, m_cursorY = 0;
 	char m_lastKey = 0;
 	uint8_t m_keyFlash = 0;
@@ -120,6 +113,10 @@ class BookScene final : public DeskScene, public BookListener {
 	uint8_t m_promoSel = 0;
 
 	uint16_t m_toastTimer = 0;
+	uint32_t m_captionOf = 0; // a hash of the supervisor's line being captioned, and for how long
+	uint16_t m_captionTimer = 0;
+	uint16_t m_saidTimer = 0; // how long what the last call came to stays over the phone
+	uint8_t m_light = 128; // the office lights, down behind a page of text
 	char m_toast[40] = {0};
 	uint16_t m_bannerTimer = 0;
 	uint8_t m_insiderDue = 0; // small business books done, for the insider call still to come
