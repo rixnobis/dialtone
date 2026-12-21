@@ -9,7 +9,7 @@
 #
 #   python3 -I tools/pack_voices.py ../dialtone-assets [--map build/voice-pack-map.json]
 #
-# The manifest is manifest.json (version 2). Without one, lines.json + vag/<id>.vag (version 1) is
+# The manifest is manifest.json (version 2 or later; later versions only append voices and lines). Without one, lines.json + vag/<id>.vag (version 1) is
 # read as one take per line. Without assets/VOICE the game runs with silent callers.
 import json, os, struct, sys
 
@@ -39,7 +39,7 @@ def load_manifest():
     path = os.path.join(src, "manifest.json")
     if os.path.exists(path):
         m = json.load(open(path))
-        assert m.get("version") == 2, "manifest.json: want version 2"
+        assert m.get("version", 0) >= 2, "manifest.json: want version 2 or later"
         return m
     lines = json.load(open(os.path.join(src, "lines.json")))
     voices = sorted({l["voice"] for l in lines})
