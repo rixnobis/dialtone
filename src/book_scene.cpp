@@ -871,7 +871,7 @@ void BookScene::InsiderCall(uint8_t booksDone) {
 	// act 3: what the errands were, never said outright
 	static constexpr Beat largeBusiness[3] = {
 		{VoiceLines::NOTE_FIRST, VoiceLines::NOTE_WARN, "\"Called them twice. Now nobody can.\""},
-		{VoiceLines::NOTE_HINT, VoiceLines::KINDS, "\"Read your new book. Read the old one.\""},
+		{VoiceLines::NOTE_HINT, VoiceLines::KINDS, "\"Read the new book. Then the old.\""},
 		{VoiceLines::NOTE_PLEA, VoiceLines::NOTE_LAST, "\"Corridor's end. One more number.\""},
 	};
 	const Beat& beat = m_sim.Category() >= 2 ? largeBusiness[(booksDone - 1) % 3] : smallBusiness[(booksDone - 1) % 4];
