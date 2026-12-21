@@ -42,6 +42,26 @@ static_assert(ROW_COUNT <= MAX_TEXT_ROWS);
 static constexpr int16_t c_rowY[ROW_PANEL] = {12, 28, 44, 208, 192, 98, 114};
 // below the top band, above the toast row
 static constexpr int16_t PANEL_X = 168, PANEL_Y = 64;
+// characters across the panel, 8 pixels each
+static constexpr uint8_t PANEL_COLS = (320 - PANEL_X) / 8;
+
+// a book name cut to `width` characters: at the last space that fits, else hard
+static void FitName(char* out, const char* name, uint8_t width) {
+	uint8_t len = __builtin_strlen(name);
+	if (len <= width) {
+		__builtin_memcpy(out, name, len + 1);
+		return;
+	}
+	uint8_t cut = width;
+	while (cut > 0 && name[cut] != ' ') {
+		cut--;
+	}
+	if (cut == 0) {
+		cut = width;
+	}
+	__builtin_memcpy(out, name, cut);
+	out[cut] = 0;
+}
 static constexpr int16_t TOP_BAND_H = 64, BANNER_Y = 92, BANNER_H = 42;
 static constexpr int16_t SHOP_FIRST_Y = 60;
 // title, tabs, up to four items, two description rows
@@ -1040,7 +1060,12 @@ void BookScene::UpdatePanel(void) {
 	if (m_panelSel >= count) {
 		m_panelSel = 0;
 	}
-	SetRow(ROW_PANEL, c_amber, "%-13s%2d/%d", book.name, m_sim.BookDialed(m_panelBook), book.entries);
+	// the count right-aligned, the name cut so one space always sits between them
+	char tally[8], name[24];
+	snprintf(tally, sizeof(tally), "%d/%d", m_sim.BookDialed(m_panelBook), book.entries);
+	uint8_t nameWidth = PANEL_COLS - 1 - __builtin_strlen(tally);
+	FitName(name, book.name, nameWidth);
+	SetRow(ROW_PANEL, c_amber, "%-*s %s", nameWidth, name, tally);
 	uint8_t first = m_panelSel / PANEL_ENTRIES * PANEL_ENTRIES;
 	for (uint8_t r = 0; r < PANEL_ENTRIES; r++) {
 		uint8_t i = first + r;
