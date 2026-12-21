@@ -814,9 +814,9 @@ void BookScene::OnBookDone(uint8_t book) {
 		snprintf(bottom, sizeof(bottom), "   Promotion: START, the office");
 	}
 	Banner(240, c_green, top, bottom);
-	if (m_sim.Category() == 1) {
-		// small business: the insider rings once the banner is down and your line is free
-		m_insiderDue = m_sim.BooksDoneIn(1);
+	if (m_sim.Category() >= 1) {
+		// upstairs the insider rings once the banner is down and your line is free
+		m_insiderDue = m_sim.BooksDoneIn(m_sim.Category());
 	}
 	m_tones.Win();
 	RequestSave();
@@ -856,19 +856,25 @@ VoiceLines::Tier BookScene::CallerTier(uint8_t book) const {
 	return VoiceLines::Tier(category < VoiceLines::CORPORATE ? category : VoiceLines::SMALL_BUSINESS);
 }
 
-// act 2: after each small business book the insider rings, one floor up, and the story moves on
+// acts 2 and 3: after each book upstairs the insider rings, one floor up, and the story moves on
 void BookScene::InsiderCall(uint8_t booksDone) {
 	struct Beat {
 		VoiceLines::Kind first, second;
 		const char* text;
 	};
-	static constexpr Beat beats[4] = {
+	static constexpr Beat smallBusiness[4] = {
 		{VoiceLines::NOTE_HINT, VoiceLines::KINDS, "\"The numbers that click? Old desks.\""},
 		{VoiceLines::NOTE_WARN, VoiceLines::KINDS, "\"He asked about you. Keep it up.\""},
 		{VoiceLines::NOTE_WARN, VoiceLines::NOTE_CUT, "\"They moved my desk. Soon now.\""},
 		{VoiceLines::NOTE_LAST, VoiceLines::KINDS, "\"I'm out. Get promoted. Follow.\""},
 	};
-	const Beat& beat = beats[(booksDone - 1) % 4];
+	// act 3: what the errands were, never said outright
+	static constexpr Beat largeBusiness[3] = {
+		{VoiceLines::NOTE_FIRST, VoiceLines::NOTE_WARN, "\"Called them twice. Now nobody can.\""},
+		{VoiceLines::NOTE_HINT, VoiceLines::KINDS, "\"Read your new book. Read the old one.\""},
+		{VoiceLines::NOTE_PLEA, VoiceLines::NOTE_LAST, "\"Corridor's end. One more number.\""},
+	};
+	const Beat& beat = m_sim.Category() >= 2 ? largeBusiness[(booksDone - 1) % 3] : smallBusiness[(booksDone - 1) % 4];
 	g_voiceLines.Speak(VoiceLines::Speaker::Insider, beat.first, beat.second);
 	Toast(420, "%s", beat.text);
 	printf("DIALTONE: insider call %d\n", booksDone);
