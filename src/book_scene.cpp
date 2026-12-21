@@ -541,6 +541,28 @@ void BookScene::HandleButton(psyqo::AdvancedPad::Button button) {
 		}
 		return;
 	}
+	if (m_noteScene && m_sim.EndState() == 2) {
+		if (m_noteStep >= 6 && !m_endCard && button == Button::L2) {
+			// every line down: what is left is the dial tone
+			m_endCard = true;
+			m_tones.Line(0, Tones::Cue::DialTone);
+			g_voiceLines.Stop();
+			ClearOverlay();
+			printf("DIALTONE: the end calls=%d promotions=%d standing=%d\n", m_sim.Calls(), m_sim.Promotions(),
+				   m_sim.Standing());
+		} else if (m_endCard && button == Button::Cross) {
+			m_endCard = false;
+			m_noteScene = false;
+			StopTones();
+			m_sim.NewGame();
+			AfterPromotion();
+			m_musak.Start();
+			ClearOverlay();
+			RequestSave();
+			Toast(300, "Welcome. Sit down. Not that chair.");
+		}
+		return;
+	}
 	if (m_noteScene) {
 		if (m_noteStep >= 6 && (button == Button::Cross || button == Button::Start)) {
 			m_noteScene = false;
@@ -837,6 +859,14 @@ void BookScene::OnBookGiven(uint8_t book) {
 
 void BookScene::OnNote(void) {
 	char number[8], text[10], top[40];
+	if (m_sim.EndState() == 1) {
+		m_sim.EndNumber(number);
+		FormatNumber(text, number, BOOK_NUMBER_LENGTH);
+		snprintf(top, sizeof(top), "  No book has this one: %s", text);
+		Banner(600, c_yellow, top, "  It rings at the end of the corridor.");
+		RequestSave();
+		return;
+	}
 	m_sim.NoteNumber(number);
 	FormatNumber(text, number, BOOK_NUMBER_LENGTH);
 	snprintf(top, sizeof(top), " A sticky note in the book: %s", text);
@@ -891,7 +921,12 @@ void BookScene::OnNoteAnswered(void) {
 	// the note's call has the room to itself: no musak, no callers
 	m_musak.Stop();
 	g_voiceLines.Stop();
-	g_voiceLines.Speak(VoiceLines::Speaker::Insider, VoiceLines::NOTE_FIRST, VoiceLines::NOTE_PLEA);
+	if (m_sim.EndState() == 2) {
+		// the corridor's end: it is him
+		g_voiceLines.Speak(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_RING, VoiceLines::SUP_DONE);
+	} else {
+		g_voiceLines.Speak(VoiceLines::Speaker::Insider, VoiceLines::NOTE_FIRST, VoiceLines::NOTE_PLEA);
+	}
 	m_noteScene = true;
 	m_noteStep = 1;
 	m_noteTimer = NOTE_LINE_TICKS;
@@ -1281,7 +1316,50 @@ void BookScene::UpdateOverlayText(const char* const* rows, uint8_t count, bool b
 	}
 }
 
+void BookScene::UpdateEndScene(void) {
+	uint8_t r = ROW_OVER + 1;
+	if (m_endCard) {
+		static constexpr const char* card[] = {
+			"",
+			"  You put the phone down. All of them.",
+			"",
+			"  Down the corridor something rings,",
+			"  and rings. Nobody picks up.",
+			"",
+			"                DIALTONE",
+		};
+		for (const char* line : card) {
+			SetRow(r++, c_white, "%s", line);
+		}
+		SetRow(r++, c_grey, "  Calls %d  promotions %d", m_sim.Calls(), m_sim.Promotions());
+		SetRow(r++, (m_flashTimer & 32) ? c_amber : c_grey, "  X: again, standing kept");
+		return;
+	}
+	const char* lines[6] = {
+		"  It rings down the corridor. Once.",
+		"  \"Pick up. It's me. Obviously.\"",
+		"  \"Nobody upstairs. Never was.\"",
+		"  \"I call the floors. They call out.\"",
+		"  \"You want to stop? Then stop.\"",
+		"",
+	};
+	for (uint8_t i = 0; i < 6; i++) {
+		SetRow(r++, i == 0 ? c_grey : c_yellow, "%s", i < m_noteStep ? lines[i] : "");
+	}
+	if (m_noteStep >= 6) {
+		SetRow(r++, c_white, "");
+		SetRow(r++, (m_flashTimer & 32) ? c_amber : c_grey, "  L2: hang up every line.");
+	}
+	for (; r < ROW_OVER + OVER_ROWS; r++) {
+		SetRow(r, c_white, "");
+	}
+}
+
 void BookScene::UpdateNoteScene(void) {
+	if (m_sim.EndState() == 2) {
+		UpdateEndScene();
+		return;
+	}
 	char calls[40];
 	snprintf(calls, sizeof(calls), "  \"So you're the one. %d calls.\"", m_sim.Calls());
 	const char* lines[6] = {

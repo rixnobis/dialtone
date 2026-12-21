@@ -110,13 +110,14 @@ corporate voice). The executives need the full greet/hangup/sale/no-sale set.
 
 ## Build order
 
-1. One game, new fonts. Done: v3-pre1.
+1. One game, new fonts: v3-pre1.
 2. This document.
-3. Play what is recorded: supervisor rings/warnings/promotions and the insider's act 1 call, with the
-   intro card and the note scene rewritten for the story above.
-4. Act 2: the rest of the small business books, the insider calling during play, notes with numbers,
-   the dud reveal. Prerelease.
-5. Act 3: large business books, gatekeepers, the reveal, the new corporate voices. Prerelease.
-6. Act 4 and the ending, new game with standing kept. Release.
+3. Play what is recorded: supervisor rings, missed calls and promotions, the insider's act 1 call.
+4. Act 2: the small business books and the insider's calls: v3-pre2.
+5. Act 3: large business books, the corp line's errands, the line board, the insider: v3-pre3.
+   Still to do: gatekeepers and large business voices of its own.
+6. Act 4: the executive books, the unlisted number, the ending, new game with standing kept: v3-pre4.
+7. Still to do before a release: the new voice lines listed above, tuning prices and odds by a
+   playthrough, and a run on a PlayStation.
 
 Every step is checked in pcsx-redux before it ships; nothing here has run on a PlayStation yet.

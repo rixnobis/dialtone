@@ -8,7 +8,8 @@
 class Tones final {
   public:
 	// RingbackUS is the North American cadence, 2 s on and 4 s off
-	enum class Cue : uint8_t { None, Digit, Busy, Win, Ring, RingbackUS };
+	// DialTone is the steady 350 + 440 Hz of a line nobody is on
+	enum class Cue : uint8_t { None, Digit, Busy, Win, Ring, RingbackUS, DialTone };
 
 	void Init(void);
 	void Tick(uint32_t ticks);

@@ -68,6 +68,7 @@ class BookScene final : public DeskScene, public BookListener {
 	void RequestSave(void) { m_savePending = true; }
 	void Toast(uint16_t ticks, const char* fmt, ...);
 	void InsiderCall(uint8_t booksDone);
+	void UpdateEndScene(void);
 	VoiceLines::Tier CallerTier(uint8_t book) const;
 	void Banner(uint16_t ticks, psyqo::Color colour, const char* top, const char* bottom);
 	uint8_t PanelCount(void) const; // entries in the panel's book, plus the note once it is there
@@ -129,6 +130,7 @@ class BookScene final : public DeskScene, public BookListener {
 	bool m_answering = false; // R2 on the corp line, so its ring ending is not a missed call
 	bool m_noteScene = false;
 	uint8_t m_noteStep = 0;
+	bool m_endCard = false; // act 4: every line hung up, the dial tone
 	uint16_t m_noteTimer = 0;
 
 	BookSaveGame m_save;

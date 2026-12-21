@@ -95,6 +95,9 @@ void Tones::TickLine(uint8_t line) {
 		case Cue::RingbackUS:
 			lo = 440, hi = 480, on = 120, period = 360;
 			break;
+		case Cue::DialTone:
+			lo = 350, hi = 440, on = 60000, period = 60000; // never off
+			break;
 		case Cue::Busy:
 			lo = 480, hi = 620, on = 25, period = 50;
 			break;
