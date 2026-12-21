@@ -11,7 +11,10 @@ class Rand;
 // open one after the other by promotion.
 
 static constexpr uint8_t RESIDENTIAL_BOOKS = 4;
-static constexpr uint8_t BOOK_COUNT = 5; // the residential books, then small business (one book so far)
+static constexpr uint8_t BOOK_COUNT = 8; // the residential books, then small business
+// room in the save for every book the finished game will have, so adding one needs no new format
+static constexpr uint8_t BOOK_SLOTS = 16;
+static_assert(BOOK_COUNT <= BOOK_SLOTS);
 static constexpr uint8_t CATEGORY_COUNT = 2;
 static constexpr uint8_t BOOK_MAX_ENTRIES = 40;
 static constexpr uint8_t BOOK_MAX_LINES = 10;
@@ -75,17 +78,40 @@ struct BookSaveV1 {
 	uint32_t quotaFrom;
 };
 
-// save version 2, written raw into the memory card save
+// save version 2 (five books, one byte per entry), kept to read old saves
+struct BookSaveV2 {
+	uint32_t seed;
+	uint32_t cash, earned, calls, connects, dudCalls;
+	uint8_t status[5][BOOK_MAX_ENTRIES];
+	uint8_t lines;
+	uint8_t autoLevel, motor, tray;
+	uint8_t queueLength, queueCursor;
+	QueueItem queue[QUEUE_MAX];
+	uint8_t noteState;
+	uint8_t owned;
+	uint16_t supervisorCalls;
+	uint16_t quota;
+	uint32_t quotaFrom;
+	uint32_t standing;
+	uint8_t perks[PERK_COUNT];
+	uint8_t category;
+	uint16_t promotions;
+	uint16_t pad;
+};
+
+// save version 3, written raw into the memory card save: an Entry per number, two to a byte (low
+// nibble the even entry), for BOOK_SLOTS books
 struct BookSave {
 	uint32_t seed;
 	uint32_t cash, earned, calls, connects, dudCalls;
-	uint8_t status[BOOK_COUNT][BOOK_MAX_ENTRIES];
+	uint8_t status[BOOK_SLOTS][BOOK_MAX_ENTRIES / 2];
 	uint8_t lines;
 	uint8_t autoLevel, motor, tray; // autoLevel: calls the autodialer runs at once, 0 = none
 	uint8_t queueLength, queueCursor;
 	QueueItem queue[QUEUE_MAX];
 	uint8_t noteState;
-	uint8_t owned; // a bit per book
+	uint8_t pad0;
+	uint16_t owned; // a bit per book
 	uint16_t supervisorCalls;
 	uint16_t quota;
 	uint32_t quotaFrom;
@@ -157,7 +183,7 @@ class BookSim final {
 	bool Buy(uint8_t item);
 
 	// books
-	bool Owned(uint8_t book) const { return m_owned & (1 << book); }
+	bool Owned(uint8_t book) const { return m_owned & (1u << book); }
 	bool ForSale(uint8_t book) const;
 	uint8_t ForSaleList(uint8_t* out) const; // books for sale now, in book order
 	bool BuyBook(uint8_t book);
@@ -184,7 +210,8 @@ class BookSim final {
 
 	void Save(BookSave& out) const;
 	void Load(const BookSave& in);
-	static void Migrate(const BookSaveV1& in, BookSave& out);
+	static void Migrate(const BookSaveV1& in, BookSaveV2& out);
+	static void Migrate(const BookSaveV2& in, BookSave& out);
 
 	// state for the ui
 	uint32_t Cash(void) const { return m_cash; }
@@ -255,7 +282,7 @@ class BookSim final {
 	uint8_t m_duds[BOOK_COUNT][BOOK_MAX_ENTRIES] = {{0}};
 	uint16_t m_noteNumber = 0;
 	uint8_t m_status[BOOK_COUNT][BOOK_MAX_ENTRIES] = {{0}};
-	uint8_t m_owned = 1;
+	uint16_t m_owned = 1;
 
 	uint32_t m_cash = 0, m_earned = 0, m_calls = 0, m_connects = 0, m_dudCalls = 0;
 	eastl::array<BookLine, BOOK_MAX_LINES> m_lines;

@@ -151,27 +151,35 @@ void SaveSlot::Save(const void* payload, uint16_t size, uint32_t playSeconds) {
 	});
 }
 
-// version 2: bought books, the multi-line autodialer, promotions. Version 1 (phase 1) saves are
-// read and migrated, and the next save writes them back as version 2
-BookSaveGame::BookSaveGame() : SaveSlot("BASCUS-00000DIALBOOK", 0x4b424c44 /* "DLBK" */, 2) {}
+// version 3: room for every book, two entries to a byte. Version 2 (bought books, the multi-line
+// autodialer, promotions) and version 1 (phase 1) saves are read and migrated, and the next save
+// writes them back as version 3
+static_assert(sizeof(BookSave) + 16 <= 512, "the save must fit SaveSlot's file buffer");
+BookSaveGame::BookSaveGame() : SaveSlot("BASCUS-00000DIALBOOK", 0x4b424c44 /* "DLBK" */, 3) {}
 
 SaveSlot::Status BookSaveGame::Load(BookSim& sim, uint32_t& playSeconds) {
-	static constexpr Format formats[] = {{.version = 2, .size = sizeof(BookSave)},
+	static constexpr Format formats[] = {{.version = 3, .size = sizeof(BookSave)},
+										 {.version = 2, .size = sizeof(BookSaveV2)},
 										 {.version = 1, .size = sizeof(BookSaveV1)}};
 	union {
-		BookSave v2;
+		BookSave v3;
+		BookSaveV2 v2;
 		BookSaveV1 v1;
 	} data;
 	uint8_t which = 0;
-	Status status = SaveSlot::Load(formats, 2, &data, playSeconds, which);
+	Status status = SaveSlot::Load(formats, 3, &data, playSeconds, which);
 	if (status != Status::Loaded) {
 		return status;
 	}
-	if (which == 1) {
+	if (which == 2) {
 		BookSaveV1 old = data.v1;
 		BookSim::Migrate(old, data.v2);
 	}
-	sim.Load(data.v2);
+	if (which >= 1) {
+		BookSaveV2 old = data.v2;
+		BookSim::Migrate(old, data.v3);
+	}
+	sim.Load(data.v3);
 	return status;
 }
 

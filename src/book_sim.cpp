@@ -19,6 +19,13 @@ const eastl::array<Book, BOOK_COUNT> BookSim::c_books = {{
 	 .fee = 2, .bonus = 40, .price = 90, .unlockAfter = 2},
 	{.name = "Main St Shops", .category = 1, .entries = 32, .dudPercent = 20, .pickupPercent = 50, .salePercent = 36,
 	 .fee = 4, .bonus = 60, .price = 0, .unlockAfter = 0},
+	// prices and odds below are first guesses, not tuned by a playthrough yet
+	{.name = "Garage Row", .category = 1, .entries = 32, .dudPercent = 22, .pickupPercent = 46, .salePercent = 36,
+	 .fee = 5, .bonus = 80, .price = 180, .unlockAfter = 1},
+	{.name = "Medical Plaza", .category = 1, .entries = 36, .dudPercent = 18, .pickupPercent = 42, .salePercent = 35,
+	 .fee = 6, .bonus = 110, .price = 400, .unlockAfter = 1},
+	{.name = "Harbor Front", .category = 1, .entries = 40, .dudPercent = 15, .pickupPercent = 38, .salePercent = 35,
+	 .fee = 8, .bonus = 150, .price = 750, .unlockAfter = 2},
 }};
 
 const char* const BookSim::c_categories[CATEGORY_COUNT] = {"RESIDENTIAL", "SMALL BUSINESS"};
@@ -122,7 +129,7 @@ void BookSim::ResetRun(void) {
 	m_owned = 0;
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
 		if (c_books[b].category == m_category && c_books[b].price == 0) {
-			m_owned |= 1 << b;
+			m_owned |= 1u << b;
 		}
 	}
 	m_lineCount = 1;
@@ -270,7 +277,7 @@ bool BookSim::BuyBook(uint8_t book) {
 		return false;
 	}
 	m_cash -= c_books[book].price;
-	m_owned |= 1 << book;
+	m_owned |= 1u << book;
 	printf("DIALTONE: bought book %d %s price=%d cash=%d\n", book + 1, c_books[book].name, c_books[book].price,
 		   m_cash);
 	return true;
@@ -913,7 +920,7 @@ void BookSim::CheckRescue(void) {
 	if (m_cash >= c_books[cheapest].price) {
 		return;
 	}
-	m_owned |= 1 << cheapest;
+	m_owned |= 1u << cheapest;
 	SetCorp("Take %s. On the house.", c_books[cheapest].name);
 	printf("DIALTONE: corp gave book %d %s cash=%d price=%d\n", cheapest + 1, c_books[cheapest].name, m_cash,
 		   c_books[cheapest].price);
@@ -947,8 +954,8 @@ void BookSim::Save(BookSave& out) const {
 	out.connects = m_connects;
 	out.dudCalls = m_dudCalls;
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
-		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i++) {
-			out.status[b][i] = m_status[b][i];
+		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i += 2) {
+			out.status[b][i / 2] = (m_status[b][i] & 0xf) | (m_status[b][i + 1] << 4);
 		}
 	}
 	out.lines = m_lineCount;
@@ -973,8 +980,8 @@ void BookSim::Save(BookSave& out) const {
 	out.promotions = m_promotions;
 }
 
-void BookSim::Migrate(const BookSaveV1& in, BookSave& out) {
-	out = BookSave{};
+void BookSim::Migrate(const BookSaveV1& in, BookSaveV2& out) {
+	out = BookSaveV2{};
 	out.seed = in.seed;
 	out.cash = in.cash;
 	out.earned = in.earned;
@@ -1011,6 +1018,43 @@ void BookSim::Migrate(const BookSaveV1& in, BookSave& out) {
 		   out.autoLevel, out.cash, out.calls, out.noteState);
 }
 
+void BookSim::Migrate(const BookSaveV2& in, BookSave& out) {
+	out = BookSave{};
+	out.seed = in.seed;
+	out.cash = in.cash;
+	out.earned = in.earned;
+	out.calls = in.calls;
+	out.connects = in.connects;
+	out.dudCalls = in.dudCalls;
+	for (uint8_t b = 0; b < 5; b++) {
+		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i += 2) {
+			out.status[b][i / 2] = (in.status[b][i] & 0xf) | (in.status[b][i + 1] << 4);
+		}
+	}
+	out.lines = in.lines;
+	out.autoLevel = in.autoLevel;
+	out.motor = in.motor;
+	out.tray = in.tray;
+	out.queueLength = in.queueLength;
+	out.queueCursor = in.queueCursor;
+	for (uint8_t i = 0; i < QUEUE_MAX; i++) {
+		out.queue[i] = in.queue[i];
+	}
+	out.noteState = in.noteState;
+	out.owned = in.owned;
+	out.supervisorCalls = in.supervisorCalls;
+	out.quota = in.quota;
+	out.quotaFrom = in.quotaFrom;
+	out.standing = in.standing;
+	for (uint8_t p = 0; p < PERK_COUNT; p++) {
+		out.perks[p] = in.perks[p];
+	}
+	out.category = in.category;
+	out.promotions = in.promotions;
+	printf("DIALTONE: migrated a version 2 save: owned=%02x cash=%d calls=%d category=%d\n", out.owned, out.cash,
+		   out.calls, out.category);
+}
+
 void BookSim::Load(const BookSave& in) {
 	m_seed = in.seed;
 	Generate();
@@ -1021,14 +1065,14 @@ void BookSim::Load(const BookSave& in) {
 	m_dudCalls = in.dudCalls;
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
 		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i++) {
-			m_status[b][i] =
-				i < c_books[b].entries && in.status[b][i] <= uint8_t(Entry::NoSale) ? in.status[b][i] : 0;
+			uint8_t entry = (in.status[b][i / 2] >> (i & 1 ? 4 : 0)) & 0xf;
+			m_status[b][i] = i < c_books[b].entries && entry <= uint8_t(Entry::NoSale) ? entry : 0;
 		}
 	}
 	m_category = eastl::min<uint8_t>(in.category, CATEGORY_COUNT - 1);
-	m_owned = in.owned & ((1 << BOOK_COUNT) - 1);
+	m_owned = in.owned & ((1u << BOOK_COUNT) - 1);
 	if (!m_owned) {
-		m_owned = 1 << (m_category == 0 ? 0 : RESIDENTIAL_BOOKS);
+		m_owned = 1u << (m_category == 0 ? 0 : RESIDENTIAL_BOOKS);
 	}
 	m_lineCount = eastl::clamp<uint8_t>(in.lines, 1, BOOK_MAX_LINES);
 	for (uint8_t i = 0; i < BOOK_MAX_LINES; i++) {
