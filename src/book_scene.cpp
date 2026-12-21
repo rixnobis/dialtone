@@ -201,17 +201,21 @@ void BookScene::UpdateDesk(void) {
 
 	// a lamp per line you own, lit while it is on a call; the corp line flashes them all
 	bool flash = m_sim.SupervisorRinging() && (m_flashTimer & 8);
+	// above the ground floor the board also lights for calls that are not yours, more on each floor
+	uint32_t slot = g_madnightEngine.gpu().getFrameCount() / 150;
 	for (uint8_t i = 0; i < BOOK_MAX_LINES; i++) {
 		bool owned = i < m_sim.Lines();
-		if (owned && !m_lamps[i]) {
+		bool foreign = !owned && (slot * 2654435761u + i * 40503u) % 97 < 12u * m_sim.Category();
+		bool shown = owned || m_sim.Category() > 0; // upstairs the whole board is wired
+		if (shown && !m_lamps[i]) {
 			eastl::fixed_string<char, 8> name;
 			name.sprintf("lamp%u", i);
 			m_lamps[i] = Place(name.c_str(), c_lampMeshes[0], desk::LINE_LAMPS[i]);
 			m_lampMesh[i] = 0;
-		} else if (!owned) {
+		} else if (!shown) {
 			Remove(m_lamps[i]); // a promotion takes the lines away
 		}
-		bool lit = owned && (m_sim.GetLine(i).state != BookLineState::Idle || flash);
+		bool lit = foreign || (owned && (m_sim.GetLine(i).state != BookLineState::Idle || flash));
 		SetMeshIfChanged(m_lamps[i], m_lampMesh[i], lit ? 1 : 0, c_lampMeshes);
 	}
 
@@ -678,7 +682,7 @@ void BookScene::OnRing(uint8_t line) {
 								   : ringing.pending == CallOutcome::NoSale ? VoiceLines::NOSALE
 																			: VoiceLines::HANGUP;
 		g_voiceLines.RingSilent(line, uint16_t(ringing.book) << 8 | ringing.entry,
-								VoiceLines::Tier(BookSim::c_books[ringing.book].category), closing,
+								CallerTier(ringing.book), closing,
 								m_sim.EntryStatus(ringing.book, ringing.entry) != Entry::Unknown);
 	}
 	if (!Audible(line)) {
@@ -699,7 +703,7 @@ void BookScene::OnRing(uint8_t line) {
 																		 : VoiceLines::HANGUP;
 		bool again = m_sim.EntryStatus(call.book, call.entry) != Entry::Unknown;
 		g_voiceLines.Ring(slot, line, uint16_t(call.book) << 8 | call.entry,
-						  VoiceLines::Tier(BookSim::c_books[call.book].category), closing, again);
+						  CallerTier(call.book), closing, again);
 	}
 }
 
@@ -840,6 +844,13 @@ void BookScene::OnNote(void) {
 	m_panel = false;
 	ClearPanel();
 	RequestSave();
+}
+
+// the cast for a book's numbers: large business has no recorded callers of its own yet, so its
+// numbers are answered by the small business voices
+VoiceLines::Tier BookScene::CallerTier(uint8_t book) const {
+	uint8_t category = BookSim::c_books[book].category;
+	return VoiceLines::Tier(category < VoiceLines::CORPORATE ? category : VoiceLines::SMALL_BUSINESS);
 }
 
 // act 2: after each small business book the insider rings, one floor up, and the story moves on
@@ -1158,12 +1169,12 @@ void BookScene::UpdateMenu(void) {
 	for (; shown < 4; shown++) {
 		SetRow(r++, c_white, "");
 	}
-	if (category == 0) {
-		SetRow(r++, c_grey, "SMALL BUSINESS      by promotion");
+	if (category + 1 < CATEGORY_COUNT) {
+		SetRow(r++, c_grey, "%-19s by promotion", BookSim::c_categories[category + 1]);
 	} else {
-		SetRow(r++, c_grey, "RESIDENTIAL         done");
+		SetRow(r++, c_grey, "%-19s done", BookSim::c_categories[category - 1]);
 	}
-	SetRow(r++, c_grey, "LARGE BUSINESS, CEOS   later");
+	SetRow(r++, c_grey, "THE TOP FLOOR       later");
 	if (m_sim.Promotions() || m_sim.Standing()) {
 		SetRow(r++, c_white, "Standing %-4d  promoted %d time%s", m_sim.Standing(), m_sim.Promotions(),
 			   m_sim.Promotions() == 1 ? "" : "s");
@@ -1190,7 +1201,11 @@ void BookScene::UpdatePromo(void) {
 		bool again = m_sim.Category() + 1 >= CATEGORY_COUNT;
 		SetRow(r++, c_amber, "           PROMOTION");
 		SetRow(r++, c_white, "");
-		SetRow(r++, c_white, again ? "Small business again, a new desk." : "Small business wants you upstairs.");
+		if (again) {
+			SetRow(r++, c_white, "%s again, a new desk.", BookSim::c_categories[m_sim.Category()]);
+		} else {
+			SetRow(r++, c_white, "Upstairs: %s.", BookSim::c_categories[m_sim.Category() + 1]);
+		}
 		SetRow(r++, c_white, "");
 		SetRow(r++, c_white, "This run: %d calls, %d sales", m_sim.Calls(), m_sim.Connects());
 		SetRow(r++, c_green, "Standing: +%d", m_sim.PromotionStanding());

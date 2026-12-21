@@ -11,11 +11,11 @@ class Rand;
 // open one after the other by promotion.
 
 static constexpr uint8_t RESIDENTIAL_BOOKS = 4;
-static constexpr uint8_t BOOK_COUNT = 8; // the residential books, then small business
+static constexpr uint8_t BOOK_COUNT = 11; // residential, small business, large business
 // room in the save for every book the finished game will have, so adding one needs no new format
 static constexpr uint8_t BOOK_SLOTS = 16;
 static_assert(BOOK_COUNT <= BOOK_SLOTS);
-static constexpr uint8_t CATEGORY_COUNT = 2;
+static constexpr uint8_t CATEGORY_COUNT = 3;
 static constexpr uint8_t BOOK_MAX_ENTRIES = 40;
 static constexpr uint8_t BOOK_MAX_LINES = 10;
 static constexpr uint8_t BOOK_NUMBER_LENGTH = 7;
@@ -33,7 +33,7 @@ struct Book {
 	uint8_t pickupPercent; // chance a live number picks up and listens
 	uint8_t salePercent;   // of those who listen, how many buy
 	uint8_t fee;		   // paid for every call that rings
-	uint8_t bonus;		   // on top, for a sale
+	uint16_t bonus;	   // on top, for a sale
 	uint16_t price;		   // 0: the category's first book, handed to you
 	uint8_t unlockAfter;   // books of its category finished before it is for sale
 };
