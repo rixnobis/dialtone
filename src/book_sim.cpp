@@ -126,6 +126,7 @@ void BookSim::Generate(void) {
 
 void BookSim::ResetRun(void) {
 	m_cash = m_earned = m_calls = m_connects = m_dudCalls = 0;
+	m_errandEntry = ENTRY_NONE;
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
 		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i++) {
 			m_status[b][i] = 0;
@@ -418,7 +419,8 @@ void BookSim::StartCall(uint8_t index) {
 		m_listener->OnRing(index);
 		return;
 	}
-	if (line.entry == ENTRY_NONE || m_duds[line.book][line.entry]) {
+	if (line.entry == ENTRY_NONE || m_duds[line.book][line.entry] ||
+		m_status[line.book][line.entry] == uint8_t(Entry::Closed)) {
 		line.pending = CallOutcome::NotInService;
 		line.timer = DEAD_TICKS;
 		m_dudCalls++;
@@ -452,7 +454,9 @@ void BookSim::EndCall(uint8_t index, CallOutcome outcome) {
 		bool wasDone = BookDone(line.book);
 		switch (outcome) {
 			case CallOutcome::NotInService:
-				status = uint8_t(Entry::Dud);
+				if (status != uint8_t(Entry::Closed)) {
+					status = uint8_t(Entry::Dud);
+				}
 				break;
 			case CallOutcome::NoAnswer:
 			case CallOutcome::HungUp:
@@ -471,6 +475,15 @@ void BookSim::EndCall(uint8_t index, CallOutcome outcome) {
 				break;
 			default:
 				break;
+		}
+		if (outcome != CallOutcome::NotInService && line.book == m_errandBook && line.entry == m_errandEntry &&
+			++m_errandCalls >= 2) {
+			// done as asked: the corp pays for it, and the number is taken care of
+			status = uint8_t(Entry::Closed);
+			line.paid += book.bonus;
+			m_errandEntry = ENTRY_NONE;
+			SetCorp("Thank you. That one's taken care of.");
+			printf("DIALTONE: errand done book=%d entry=%d\n", line.book + 1, line.entry);
 		}
 		Pay(line.paid);
 		if (!wasDone && BookDone(line.book)) {
@@ -785,11 +798,40 @@ bool BookSim::AnswerSupervisor(void) {
 		m_cash -= fine;
 		SetCorp("%d of %d calls? -$%d. Now %d.", QuotaDone(), m_quota, fine, next);
 	}
+	if (m_category >= 2) {
+		SetErrand();
+	}
 	printf("DIALTONE: supervisor answered quota %d/%d next=%d cash=%d\n", QuotaDone(), m_quota, next, m_cash);
 	m_quota = next;
 	m_quotaFrom = m_calls;
 	m_supTimer = (180 + m_rand->rand(61)) * 60;
 	return true;
+}
+
+void BookSim::SetErrand(void) {
+	// a live number in a book of yours, not yet sold or closed
+	uint8_t books[BOOK_COUNT], n = 0;
+	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
+		if (Owned(b) && !BookDone(b)) {
+			books[n++] = b;
+		}
+	}
+	m_errandEntry = ENTRY_NONE;
+	m_errandCalls = 0;
+	for (uint8_t tries = 0; n && tries < 40 && m_errandEntry == ENTRY_NONE; tries++) {
+		uint8_t b = books[m_rand->rand(n)];
+		uint8_t i = m_rand->rand(c_books[b].entries);
+		uint8_t status = m_status[b][i];
+		if (!m_duds[b][i] && status != uint8_t(Entry::Sold) && status != uint8_t(Entry::Closed)) {
+			m_errandBook = b;
+			m_errandEntry = i;
+		}
+	}
+	if (m_errandEntry != ENTRY_NONE) {
+		SetCorp("555-%04d expects us. Twice, today.", m_numbers[m_errandBook][m_errandEntry]);
+		printf("DIALTONE: errand book=%d entry=%d 555%04d\n", m_errandBook + 1, m_errandEntry,
+			   m_numbers[m_errandBook][m_errandEntry]);
+	}
 }
 
 uint32_t BookSim::AutomationPrice(uint32_t base) const {
@@ -1072,7 +1114,7 @@ void BookSim::Load(const BookSave& in) {
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
 		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i++) {
 			uint8_t entry = (in.status[b][i / 2] >> (i & 1 ? 4 : 0)) & 0xf;
-			m_status[b][i] = i < c_books[b].entries && entry <= uint8_t(Entry::NoSale) ? entry : 0;
+			m_status[b][i] = i < c_books[b].entries && entry <= uint8_t(Entry::Closed) ? entry : 0;
 		}
 	}
 	m_category = eastl::min<uint8_t>(in.category, CATEGORY_COUNT - 1);
@@ -1144,13 +1186,17 @@ void BookSim::DebugPredial(uint8_t leave) {
 	CheckNote();
 }
 
-void BookSim::DebugSmallBusiness(uint8_t books, uint8_t leave) {
-	m_category = 1;
+void BookSim::DebugSmallBusiness(uint8_t books, uint8_t leave, uint8_t category) {
+	m_category = category;
 	ResetRun();
-	for (uint8_t b = RESIDENTIAL_BOOKS; b < RESIDENTIAL_BOOKS + books && b < BOOK_COUNT; b++) {
+	uint8_t first = 0;
+	while (first < BOOK_COUNT && c_books[first].category != category) {
+		first++;
+	}
+	for (uint8_t b = first; b < first + books && b < BOOK_COUNT; b++) {
 		m_owned |= 1u << b;
 		uint8_t n = c_books[b].entries;
-		if (b == RESIDENTIAL_BOOKS + books - 1) {
+		if (b == first + books - 1) {
 			n = n > leave ? n - leave : 0;
 		}
 		for (uint8_t i = 0; i < n; i++) {

@@ -137,7 +137,10 @@ void BookScene::start(StartReason reason) {
 #ifdef DIALTONE_SMALLBIZ
 	// test builds: DIALTONE_SMALLBIZ=BL, B small business books yours, L numbers left in the last
 	if (status != SaveSlot::Status::Loaded) {
-		m_sim.DebugSmallBusiness(DIALTONE_SMALLBIZ / 10, DIALTONE_SMALLBIZ % 10);
+#ifndef DIALTONE_CATEGORY
+#define DIALTONE_CATEGORY 1
+#endif
+		m_sim.DebugSmallBusiness(DIALTONE_SMALLBIZ / 10, DIALTONE_SMALLBIZ % 10, DIALTONE_CATEGORY);
 	}
 #endif
 #ifdef DIALTONE_PREDIAL
@@ -1006,8 +1009,8 @@ void BookScene::UpdatePanel(void) {
 		m_sim.EntryNumber(m_panelBook, i, digits);
 		FormatNumber(number, digits, BOOK_NUMBER_LENGTH);
 		char queued = m_sim.IsQueued(m_panelBook, i) ? '*' : ' ';
-		static constexpr const char* words[] = {"", "dud", "n/a", "hung", "SALE", "no sale"};
-		static constexpr psyqo::Color colours[] = {c_white, c_red, c_grey, c_grey, c_green, c_grey};
+		static constexpr const char* words[] = {"", "dud", "n/a", "hung", "SALE", "no sale", "closed"};
+		static constexpr psyqo::Color colours[] = {c_white, c_red, c_grey, c_grey, c_green, c_grey, c_grey};
 		Entry status = m_sim.EntryStatus(m_panelBook, i);
 		SetRow(row, i == m_panelSel ? c_amber : colours[uint8_t(status)], "%c%s%c %s", cursor, number, queued,
 			   words[uint8_t(status)]);
