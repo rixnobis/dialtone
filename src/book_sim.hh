@@ -24,6 +24,7 @@ static constexpr uint8_t PERK_COUNT = 3;
 static constexpr uint8_t PERK_MAX = 5;
 static constexpr uint8_t ENTRY_NONE = 0xff; // a dialed number that is in no owned book
 static constexpr uint8_t ENTRY_NOTE = 0xfe; // the number on the sticky note
+static constexpr uint8_t ENTRY_INSIDER = 0xfd; // the sticky note's number again, as a corp errand
 
 struct Book {
 	const char* name;
@@ -111,7 +112,7 @@ struct BookSave {
 	uint8_t queueLength, queueCursor;
 	QueueItem queue[QUEUE_MAX];
 	uint8_t noteState;
-	uint8_t endState; // act 4: 0, 1 the last number given, 2 called
+	uint8_t endState; // low nibble act 4: 0, 1 the last number given; high nibble the insider's errand
 	uint16_t owned; // a bit per book
 	uint16_t supervisorCalls;
 	uint16_t quota;
@@ -121,7 +122,7 @@ struct BookSave {
 	uint8_t perks[PERK_COUNT];
 	uint8_t category;
 	uint16_t promotions;
-	uint16_t pad;
+	uint16_t firstNote; // the ground floor sticky note's number, for the secret ending
 };
 
 class BookListener {
@@ -252,6 +253,12 @@ class BookSim final {
 	void NoteSceneOver(void) { m_noteState = 3; }
 	// act 4: the unlisted number, once every executive book is done
 	uint8_t EndState(void) const { return m_endState; }
+	// the third floor's first errand is the insider's number: 0 not given yet, 1 given, 2 let lapse,
+	// 3 called twice (closed)
+	enum : uint8_t { INSIDER_NONE, INSIDER_ERRAND, INSIDER_SPARED, INSIDER_CLOSED };
+	uint8_t InsiderState(void) const { return m_insiderState; }
+	// the top floor: the last call went to the sticky note's number instead (the secret ending)
+	bool EndBySecret(void) const { return m_endSecret; }
 	void EndNumber(char* out) const;
 	// after the ending: back to the ground floor with a new building, standing and perks kept
 	void NewGame(void);
@@ -316,6 +323,9 @@ class BookSim final {
 	uint32_t m_quotaFrom = 0;
 	// large business up: the number the corp line wants called twice before its next call
 	uint8_t m_errandBook = 0, m_errandEntry = ENTRY_NONE, m_errandCalls = 0;
+	uint8_t m_insiderState = INSIDER_NONE;
+	uint16_t m_firstNote = 0;
+	bool m_endSecret = false;
 	void SetErrand(void);
 	char m_corpLine[40] = {0};
 	uint16_t m_corpIdle = 0;
