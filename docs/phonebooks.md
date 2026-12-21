@@ -6,8 +6,8 @@ pays a little for every call that rings and a bonus for a sale. Buy phone books 
 them, number by number. Somebody higher up is watching your numbers.
 
 What is in: the four residential books, lines, an autodialer that grows into a bank of calls, the
-corp on the phone, the first note, and the promotion to small business and its four books.
-Large business and CEOs are later; the office shows them locked.
+corp on the phone, the notes, and four floors by promotion: residential, small business, large
+business and the executives, with the ending on the top floor.
 
 ![The open book](img/books-panel.png)
 
