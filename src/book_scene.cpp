@@ -542,13 +542,16 @@ void BookScene::HandleButton(psyqo::AdvancedPad::Button button) {
 		return;
 	}
 	if (m_noteScene && m_sim.EndState() == 2) {
-		if (m_noteStep >= 6 && !m_endCard && button == Button::L2) {
+		bool chair = m_sim.InsiderState() == BookSim::INSIDER_CLOSED && !m_sim.EndBySecret();
+		if (m_noteStep >= 6 && !m_endCard && (chair ? button == Button::Cross : button == Button::L2)) {
 			// every line down: what is left is the dial tone
 			m_endCard = true;
-			m_tones.Line(0, Tones::Cue::DialTone);
+			// the chair: your phone rings. The street: nothing. Otherwise: the dial tone
+			m_tones.Line(0, chair ? Tones::Cue::Ring : m_sim.EndBySecret() ? Tones::Cue::None : Tones::Cue::DialTone);
 			g_voiceLines.Stop();
 			ClearOverlay();
-			printf("DIALTONE: the end calls=%d promotions=%d standing=%d\n", m_sim.Calls(), m_sim.Promotions(),
+			printf("DIALTONE: the end (%s) calls=%d promotions=%d standing=%d\n",
+				   chair ? "chair" : m_sim.EndBySecret() ? "street" : "dial tone", m_sim.Calls(), m_sim.Promotions(),
 				   m_sim.Standing());
 		} else if (m_endCard && button == Button::Cross) {
 			m_endCard = false;
@@ -921,9 +924,14 @@ void BookScene::OnNoteAnswered(void) {
 	// the note's call has the room to itself: no musak, no callers
 	m_musak.Stop();
 	g_voiceLines.Stop();
-	if (m_sim.EndState() == 2) {
+	if (m_sim.EndState() == 2 && m_sim.EndBySecret()) {
+		// outside the building: it is her
+		g_voiceLines.Speak(VoiceLines::Speaker::Insider, VoiceLines::NOTE_FIRST, VoiceLines::NOTE_LAST);
+	} else if (m_sim.EndState() == 2) {
 		// the corridor's end: it is him
-		g_voiceLines.Speak(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_RING, VoiceLines::SUP_DONE);
+		g_voiceLines.Speak(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_RING,
+						   m_sim.InsiderState() == BookSim::INSIDER_CLOSED ? VoiceLines::SUP_PROMOTE
+																		   : VoiceLines::SUP_DONE);
 	} else {
 		g_voiceLines.Speak(VoiceLines::Speaker::Insider, VoiceLines::NOTE_FIRST, VoiceLines::NOTE_PLEA);
 	}
@@ -1318,8 +1326,10 @@ void BookScene::UpdateOverlayText(const char* const* rows, uint8_t count, bool b
 
 void BookScene::UpdateEndScene(void) {
 	uint8_t r = ROW_OVER + 1;
+	bool secret = m_sim.EndBySecret();
+	bool chair = !secret && m_sim.InsiderState() == BookSim::INSIDER_CLOSED;
 	if (m_endCard) {
-		static constexpr const char* card[] = {
+		static constexpr const char* dialtone[7] = {
 			"",
 			"  You put the phone down. All of them.",
 			"",
@@ -1328,27 +1338,63 @@ void BookScene::UpdateEndScene(void) {
 			"",
 			"                DIALTONE",
 		};
-		for (const char* line : card) {
+		static constexpr const char* seat[7] = {
+			"",
+			"  You sit. The chair is still warm.",
+			"",
+			"  The phone on the desk rings. A voice:",
+			"  \"Hi. I'm new. I don't remember",
+			"   applying.\"",
+			"                DIALTONE",
+		};
+		static constexpr const char* street[7] = {
+			"",
+			"  The door has no sign. It opens.",
+			"",
+			"  Behind you every phone in the",
+			"  building rings. Nobody answers.",
+			"  Not you.",
+			"                DIALTONE",
+		};
+		for (const char* line : chair ? seat : secret ? street : dialtone) {
 			SetRow(r++, c_white, "%s", line);
 		}
 		SetRow(r++, c_grey, "  Calls %d  promotions %d", m_sim.Calls(), m_sim.Promotions());
 		SetRow(r++, (m_flashTimer & 32) ? c_amber : c_grey, "  X: again, standing kept");
 		return;
 	}
-	const char* lines[6] = {
-		"  It rings down the corridor. Once.",
+	static constexpr const char* good[6] = {
+		"  A click first, and her voice: \"Out.\"",
+		"  Then it rings down the corridor.",
 		"  \"Pick up. It's me. Obviously.\"",
 		"  \"Nobody upstairs. Never was.\"",
-		"  \"I call the floors. They call out.\"",
 		"  \"You want to stop? Then stop.\"",
 		"",
 	};
+	static constexpr const char* bad[6] = {
+		"  It rings down the corridor. Once.",
+		"  \"Pick up. It's me. You did well.\"",
+		"  \"Every one of them. Even hers.\"",
+		"  \"Nobody upstairs. Never was.\"",
+		"  \"The chair's yours. I'm off home.\"",
+		"",
+	};
+	static constexpr const char* outside[6] = {
+		"  It rings somewhere outside.",
+		"  \"You kept the note. I knew it.\"",
+		"  \"Ground floor. The door, no sign.\"",
+		"  \"Nobody uses it. Nobody checks.\"",
+		"  \"Don't make his call. Just walk.\"",
+		"",
+	};
+	const char* const* lines = chair ? bad : secret ? outside : good;
 	for (uint8_t i = 0; i < 6; i++) {
 		SetRow(r++, i == 0 ? c_grey : c_yellow, "%s", i < m_noteStep ? lines[i] : "");
 	}
 	if (m_noteStep >= 6) {
 		SetRow(r++, c_white, "");
-		SetRow(r++, (m_flashTimer & 32) ? c_amber : c_grey, "  L2: hang up every line.");
+		SetRow(r++, (m_flashTimer & 32) ? c_amber : c_grey,
+			   chair ? "  X: sit down." : secret ? "  L2: hang up, and walk." : "  L2: hang up every line.");
 	}
 	for (; r < ROW_OVER + OVER_ROWS; r++) {
 		SetRow(r, c_white, "");

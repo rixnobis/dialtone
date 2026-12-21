@@ -187,7 +187,7 @@ yours. Its callers are the small business voices for now. There the corp line al
 that "expects us. Twice, today.": call it twice before the next corp call and the corp pays the
 book's sale bonus on top, and marks the number closed. After large business comes the top
 floor, the executives: Corner Offices, The Board and Private Lines. Finish all three and the corp
-line gives you one more number that is in no book. What happens when you call it is the ending;
+line gives you one more number that is in no book. What happens when you call it is an ending, one of three, and nothing on screen says which;
 after it the office starts you again on the ground floor with your standing and perks.
 
 ![The promotion](img/books-promo.png)

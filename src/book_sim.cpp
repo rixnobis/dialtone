@@ -140,6 +140,9 @@ void BookSim::NewGame(void) {
 	m_category = 0;
 	m_noteState = 0;
 	m_endState = 0;
+	m_insiderState = INSIDER_NONE;
+	m_firstNote = 0;
+	m_endSecret = false;
 	m_seed = m_seed * 1664525u + 1013904223u;
 	Generate();
 	ResetRun();
@@ -435,6 +438,15 @@ void BookSim::StartCall(uint8_t index) {
 	}
 	if (ours && m_endState == 1 && suffix == m_endNumber && !line.byMachine) {
 		line.entry = ENTRY_NOTE; // the same kind of call: it rings, then the scene takes over
+		m_endSecret = false;
+	}
+	if (ours && m_firstNote && suffix == m_firstNote && !line.byMachine) {
+		if (m_insiderState == INSIDER_ERRAND) {
+			line.entry = ENTRY_INSIDER;
+		} else if (m_endState == 1 && m_insiderState == INSIDER_SPARED) {
+			line.entry = ENTRY_NOTE; // it rings outside the building
+			m_endSecret = true;
+		}
 	}
 	m_calls++;
 
@@ -442,6 +454,13 @@ void BookSim::StartCall(uint8_t index) {
 	if (line.entry == ENTRY_NOTE) {
 		line.pending = CallOutcome::Note;
 		line.timer = NOTE_RING_TICKS;
+		m_listener->OnRing(index);
+		return;
+	}
+	if (line.entry == ENTRY_INSIDER) {
+		// it rings and rings; nobody there picks up for the corp
+		line.pending = CallOutcome::NoAnswer;
+		line.timer = NO_ANSWER_TICKS;
 		m_listener->OnRing(index);
 		return;
 	}
@@ -474,6 +493,12 @@ void BookSim::EndCall(uint8_t index, CallOutcome outcome) {
 	line.state = BookLineState::Idle;
 	line.outcome = outcome;
 	line.paid = 0;
+	if (line.entry == ENTRY_INSIDER && m_insiderState == INSIDER_ERRAND && ++m_errandCalls >= 2) {
+		m_insiderState = INSIDER_CLOSED;
+		m_errandEntry = ENTRY_NONE;
+		SetCorp("Thank you. That one's taken care of.");
+		printf("DIALTONE: insider errand closed\n");
+	}
 	if (line.entry < BOOK_MAX_ENTRIES) {
 		const auto& book = c_books[line.book];
 		uint8_t& status = m_status[line.book][line.entry];
@@ -554,6 +579,9 @@ void BookSim::CheckNote(void) {
 	}
 	if (m_noteState == 0) {
 		m_noteState = 1;
+		if (!m_firstNote) {
+			m_firstNote = m_noteNumber;
+		}
 		printf("DIALTONE: note slipped in, 555%04d calls=%d earned=%d connects=%d\n", m_noteNumber, m_calls, m_earned,
 			   m_connects);
 		m_listener->OnNote();
@@ -858,6 +886,17 @@ void BookSim::SetErrand(void) {
 	}
 	m_errandEntry = ENTRY_NONE;
 	m_errandCalls = 0;
+	if (m_insiderState == INSIDER_ERRAND) {
+		m_insiderState = INSIDER_SPARED; // it lapsed
+		printf("DIALTONE: insider errand lapsed\n");
+	}
+	if (m_category == 2 && m_insiderState == INSIDER_NONE && m_firstNote) {
+		// the first errand upstairs is the sticky note's number, and nothing says so
+		m_insiderState = INSIDER_ERRAND;
+		SetCorp("555-%04d expects us. Twice, today.", m_firstNote);
+		printf("DIALTONE: errand insider 555%04d\n", m_firstNote);
+		return;
+	}
 	for (uint8_t tries = 0; n && tries < 40 && m_errandEntry == ENTRY_NONE; tries++) {
 		uint8_t b = books[m_rand->rand(n)];
 		uint8_t i = m_rand->rand(c_books[b].entries);
@@ -1059,7 +1098,8 @@ void BookSim::Save(BookSave& out) const {
 		out.queue[i] = m_queue[i];
 	}
 	out.noteState = m_noteState == 2 ? 1 : m_noteState; // a call cut off by the save is not over
-	out.endState = m_endState == 2 ? 1 : m_endState;
+	out.endState = (m_endState == 2 ? 1 : m_endState) | uint8_t(m_insiderState << 4);
+	out.firstNote = m_firstNote;
 	out.owned = m_owned;
 	out.supervisorCalls = m_supervisorCalls;
 	out.quota = m_quota;
@@ -1189,7 +1229,12 @@ void BookSim::Load(const BookSave& in) {
 	m_queueCursor = m_queueLength ? in.queueCursor % m_queueLength : 0;
 	PruneQueue();
 	m_noteState = eastl::min<uint8_t>(in.noteState, 3);
-	m_endState = m_category == CATEGORY_COUNT - 1 ? eastl::min<uint8_t>(in.endState, 1) : 0;
+	m_endState = m_category == CATEGORY_COUNT - 1 ? eastl::min<uint8_t>(in.endState & 0xf, 1) : 0;
+	m_insiderState = eastl::min<uint8_t>(in.endState >> 4, INSIDER_CLOSED);
+	if (m_insiderState == INSIDER_ERRAND) {
+		m_insiderState = INSIDER_SPARED; // the errand did not survive the save
+	}
+	m_firstNote = in.firstNote < 10000 ? in.firstNote : 0;
 	m_supervisorCalls = in.supervisorCalls;
 	m_quota = in.quota;
 	m_quotaFrom = eastl::min(in.quotaFrom, m_calls);
@@ -1249,5 +1294,10 @@ void BookSim::DebugSmallBusiness(uint8_t books, uint8_t leave, uint8_t category)
 			m_calls++;
 		}
 	}
+#ifdef DIALTONE_INSIDER
+	// test builds: the sticky note's number known, the insider's errand at DIALTONE_INSIDER
+	m_firstNote = m_noteNumber;
+	m_insiderState = DIALTONE_INSIDER;
+#endif
 	printf("DIALTONE: small business, %d books, %d left in the last\n", books, leave);
 }
