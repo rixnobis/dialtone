@@ -28,18 +28,18 @@ const eastl::array<Book, BOOK_COUNT> BookSim::c_books = {{
 	 .fee = 6, .bonus = 110, .price = 400, .unlockAfter = 1},
 	{.name = "Harbor Front", .category = 1, .entries = 40, .dudPercent = 15, .pickupPercent = 38, .salePercent = 35,
 	 .fee = 8, .bonus = 150, .price = 750, .unlockAfter = 2},
-	{.name = "Midtown Towers", .category = 2, .entries = 20, .dudPercent = 10, .pickupPercent = 30, .salePercent = 34,
+	{.name = "Midtown Towers", .category = 2, .entries = 30, .dudPercent = 10, .pickupPercent = 30, .salePercent = 34,
 	 .fee = 15, .bonus = 320, .price = 0, .unlockAfter = 0},
-	{.name = "Union Exchange", .category = 2, .entries = 24, .dudPercent = 10, .pickupPercent = 28, .salePercent = 34,
-	 .fee = 18, .bonus = 450, .price = 450, .unlockAfter = 1},
-	{.name = "Northgate Holdings", .category = 2, .entries = 28, .dudPercent = 8, .pickupPercent = 26, .salePercent = 33,
-	 .fee = 22, .bonus = 640, .price = 1100, .unlockAfter = 2},
-	{.name = "Corner Offices", .category = 3, .entries = 12, .dudPercent = 5, .pickupPercent = 22, .salePercent = 32,
+	{.name = "Union Exchange", .category = 2, .entries = 34, .dudPercent = 10, .pickupPercent = 28, .salePercent = 34,
+	 .fee = 18, .bonus = 450, .price = 650, .unlockAfter = 1},
+	{.name = "Northgate Holdings", .category = 2, .entries = 38, .dudPercent = 8, .pickupPercent = 26, .salePercent = 33,
+	 .fee = 22, .bonus = 640, .price = 1600, .unlockAfter = 2},
+	{.name = "Corner Offices", .category = 3, .entries = 28, .dudPercent = 5, .pickupPercent = 22, .salePercent = 32,
 	 .fee = 30, .bonus = 900, .price = 0, .unlockAfter = 0},
-	{.name = "The Board", .category = 3, .entries = 14, .dudPercent = 5, .pickupPercent = 20, .salePercent = 32,
-	 .fee = 40, .bonus = 1300, .price = 550, .unlockAfter = 1},
-	{.name = "Private Lines", .category = 3, .entries = 16, .dudPercent = 4, .pickupPercent = 18, .salePercent = 31,
-	 .fee = 50, .bonus = 1800, .price = 1350, .unlockAfter = 2},
+	{.name = "The Board", .category = 3, .entries = 32, .dudPercent = 5, .pickupPercent = 20, .salePercent = 32,
+	 .fee = 40, .bonus = 1300, .price = 1250, .unlockAfter = 1},
+	{.name = "Private Lines", .category = 3, .entries = 36, .dudPercent = 4, .pickupPercent = 18, .salePercent = 31,
+	 .fee = 50, .bonus = 1800, .price = 3100, .unlockAfter = 2},
 }};
 
 const char* const BookSim::c_categories[CATEGORY_COUNT] = {"RESIDENTIAL", "SMALL BUSINESS", "LARGE BUSINESS", "EXECUTIVES"};
@@ -941,6 +941,12 @@ bool BookSim::ShopLocked(uint8_t item) const {
 bool BookSim::ShopNeedsLine(uint8_t item) const { return item == 1 && m_autoLevel == 0 && m_lineCount < 2; }
 
 uint32_t BookSim::ShopPrice(uint8_t item) const {
+	// every floor up pays about four times as much per call, so the desk costs four times as much
+	uint32_t floor = 1u << (2 * m_category);
+	return floor * ShopBasePrice(item);
+}
+
+uint32_t BookSim::ShopBasePrice(uint8_t item) const {
 	switch (item) {
 		case 0:
 			return m_lineCount < BOOK_MAX_LINES ? LINE_BASE_PRICE << (m_lineCount - 1) : 0;
