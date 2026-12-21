@@ -52,6 +52,8 @@ struct BookLine {
 	char digits[BOOK_NUMBER_LENGTH + 1] = {0};
 	uint8_t digitCount = 0;
 	bool byMachine = false;
+	// large business up: 1 a receptionist answers first, 2 they are putting you through
+	uint8_t gate = 0;
 	uint8_t book = 0, entry = ENTRY_NONE;
 	uint16_t timer = 0;
 	uint16_t rest = 0;						 // an autodialer line waits this long after its call

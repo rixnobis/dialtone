@@ -978,6 +978,8 @@ void BookScene::UpdateHandRow(void) {
 		case BookLineState::Ringing:
 			if (line.pending == CallOutcome::NotInService) {
 				SetRow(ROW_HAND, c_red, "%s  not in service", number);
+			} else if (line.gate == 2) {
+				SetRow(ROW_HAND, c_grey, "%s  \"Putting you through.\"", number);
 			} else {
 				SetRow(ROW_HAND, blink ? c_amber : c_white, "%s  ringing...", number);
 			}
