@@ -38,6 +38,14 @@ class VoiceLines final {
 		NOTE_PLEA,
 		NOTE_CUT,
 		NOTE_LAST,
+		// scene lines: a group's lines are the scene's, in order (SpeakLine)
+		END_CHAIR,
+		END_TONE,
+		END_OUT,
+		END_STREET,
+		END_HIRE,
+		NOTE_CALL,
+		NOTE_BEAT,
 		KINDS
 	};
 	enum Tier : uint8_t { RESIDENTIAL, SMALL_BUSINESS, CORPORATE };
@@ -82,9 +90,12 @@ class VoiceLines final {
 	// Prepare starts reading `first` (the corp is ringing); Speak plays it as soon as it is in, then
 	// `second` after a short pause (KINDS for none). A line that cannot be read in time is replaced by
 	// a resident one of the same kind, or skipped. A call ringing on your line cancels it.
-	enum class Speaker : uint8_t { Supervisor, Insider };
+	enum class Speaker : uint8_t { Supervisor, Insider, NewHire };
 	void Prepare(Speaker who, Kind first);
 	void Speak(Speaker who, Kind first, Kind second = KINDS);
+	// one given line of a scene: the nth of its kind, then `second` as in Speak. Nothing without it
+	void SpeakLine(Speaker who, Kind kind, uint8_t nth, Kind second = KINDS);
+	// true until a scripted line and the pause after it are over
 	bool Speaking(void) const { return m_plans[0].scripted; }
 	void Stop(void);
 	void Tick(uint32_t frames);
@@ -130,7 +141,8 @@ class VoiceLines final {
 	int8_t ClosingFor(const Plan& plan) const;
 	void PlayAt(uint8_t slot, uint32_t addr, uint32_t bytes, uint16_t volume);
 	Plan* PlanFor(uint8_t simLine);
-	void Script(int16_t voice, Kind first, Kind second);
+	void Script(int16_t voice, Kind first, Kind second, int16_t firstLine = -1);
+	int16_t VoiceOf(Speaker who) const;
 	void TickScript(uint32_t frames);
 	void PlayScripted(uint8_t part, Kind kind);
 
@@ -142,7 +154,7 @@ class VoiceLines final {
 	uint8_t m_kindCount = 0, m_streamCount = 0;
 	uint16_t m_pitch = 0;
 	uint32_t m_streamLba[100] = {};
-	int16_t m_supVoice = -1, m_noteVoice = -1;
+	int16_t m_supVoice = -1, m_noteVoice = -1, m_hireVoice = -1;
 
 	Plan m_plans[SLOTS];
 	uint16_t m_playing[SLOTS] = {0, 0}; // frames left of the line each slot is playing

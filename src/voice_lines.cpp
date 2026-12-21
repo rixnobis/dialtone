@@ -90,6 +90,11 @@ psyqo::Coroutine<> VoiceLines::Load(void) {
 			m_noteVoice = i;
 		}
 	}
+	for (uint16_t i = 0; i < voices && m_hireVoice < 0; i++) {
+		if (Read16(m_groups + (i * kinds + END_HIRE) * GROUP_ROW + 2)) {
+			m_hireVoice = i;
+		}
+	}
 
 	// the stream files: where each one starts on the disc, from the archive's own index
 	psyqo::paths::ArchiveManager manager;
@@ -542,7 +547,11 @@ void VoiceLines::Supervisor(Kind kind) {
 	}
 }
 
-void VoiceLines::Script(int16_t voice, Kind first, Kind second) {
+int16_t VoiceLines::VoiceOf(Speaker who) const {
+	return who == Speaker::Supervisor ? m_supVoice : who == Speaker::Insider ? m_noteVoice : m_hireVoice;
+}
+
+void VoiceLines::Script(int16_t voice, Kind first, Kind second, int16_t firstLine) {
 	m_pendingClose[0] = -1;
 	if (m_playing[0]) {
 		psyqo::SPU::silenceChannels(1u << SPU_VOICE);
@@ -564,7 +573,7 @@ void VoiceLines::Script(int16_t voice, Kind first, Kind second) {
 		if (FindResident(voice, kinds[part]) >= 0 && part == 1) {
 			continue;
 		}
-		int16_t line = PickLine(voice, kinds[part]);
+		int16_t line = part == 0 && firstLine >= 0 ? firstLine : PickLine(voice, kinds[part]);
 		if (line >= 0) {
 			const uint8_t* l = m_lines + line * LINE_ROW;
 			plan.take[part] = Read16(l) + Rand(l[2]);
@@ -575,7 +584,7 @@ void VoiceLines::Script(int16_t voice, Kind first, Kind second) {
 }
 
 void VoiceLines::Prepare(Speaker who, Kind first) {
-	int16_t voice = who == Speaker::Supervisor ? m_supVoice : m_noteVoice;
+	int16_t voice = VoiceOf(who);
 	// a call ringing or talking on your line keeps its slot
 	if (!Ready() || voice < 0 || m_plans[0].simLine >= 0 || m_playing[0]) {
 		return;
@@ -584,7 +593,7 @@ void VoiceLines::Prepare(Speaker who, Kind first) {
 }
 
 void VoiceLines::Speak(Speaker who, Kind first, Kind second) {
-	int16_t voice = who == Speaker::Supervisor ? m_supVoice : m_noteVoice;
+	int16_t voice = VoiceOf(who);
 	if (!Ready() || voice < 0) {
 		return;
 	}
@@ -604,6 +613,20 @@ void VoiceLines::Speak(Speaker who, Kind first, Kind second) {
 		}
 	}
 	m_plans[0].go = true;
+}
+
+void VoiceLines::SpeakLine(Speaker who, Kind kind, uint8_t nth, Kind second) {
+	int16_t voice = VoiceOf(who);
+	if (!m_lineCount || voice < 0) {
+		return;
+	}
+	const uint8_t* g = m_groups + (voice * m_kindCount + kind) * GROUP_ROW;
+	if (nth >= Read16(g + 2)) {
+		return;
+	}
+	Script(voice, kind, second, Read16(g) + nth);
+	m_plans[0].go = true;
+	printf("DIALTONE: voice scene kind=%d line=%d\n", kind, nth);
 }
 
 void VoiceLines::PlayScripted(uint8_t part, Kind kind) {

@@ -71,6 +71,8 @@ static constexpr int16_t LED_W = 8 * KeyGlyphs::GLYPH_W + 6, LED_H = 2 * KeyGlyp
 // opening the office saves only if the last save is at least this old
 static constexpr uint16_t OFFICE_SAVE_SECONDS = 30;
 static constexpr uint16_t NOTE_LINE_TICKS = 170;
+// the chair: how long your phone rings before the new hire is on it
+static constexpr uint16_t HIRE_RING_TICKS = 330;
 
 static constexpr const char* c_intro[OVER_ROWS] = {
 	"           DIALTONE",
@@ -566,6 +568,7 @@ void BookScene::HandleButton(psyqo::AdvancedPad::Button button) {
 		if (m_noteStep >= 6 && !m_endCard && (chair ? button == Button::Cross : button == Button::L2)) {
 			// every line down: what is left is the dial tone
 			m_endCard = true;
+			m_hireTimer = chair ? HIRE_RING_TICKS : 0;
 			// the chair: your phone rings. The street: nothing. Otherwise: the dial tone
 			m_tones.Line(0, chair ? Tones::Cue::Ring : m_sim.EndBySecret() ? Tones::Cue::None : Tones::Cue::DialTone);
 			g_voiceLines.Stop();
@@ -576,7 +579,9 @@ void BookScene::HandleButton(psyqo::AdvancedPad::Button button) {
 		} else if (m_endCard && button == Button::Cross) {
 			m_endCard = false;
 			m_noteScene = false;
+			m_hireTimer = 0;
 			StopTones();
+			g_voiceLines.Stop();
 			m_sim.NewGame();
 			AfterPromotion();
 			m_musak.Start();
@@ -911,25 +916,24 @@ VoiceLines::Tier BookScene::CallerTier(uint8_t book) const {
 
 // acts 2 and 3: after each book upstairs the insider rings, one floor up, and the story moves on
 void BookScene::InsiderCall(uint8_t booksDone) {
-	struct Beat {
-		VoiceLines::Kind first, second;
-		const char* text;
+	// each beat is one recorded line (NOTE_BEAT, in this order), and it says what the toast says
+	static constexpr const char* beats[7] = {
+		// act 2
+		"\"The numbers that click? Old desks.\"",
+		"\"He asked about you. Keep it up.\"",
+		"\"They moved my desk. Soon now.\"",
+		"\"I'm out. Get promoted. Follow.\"",
+		// act 3: what the errands were, never said outright
+		"\"I called them twice. Now nobody can.\"",
+		"\"Read the new book. Then the old.\"",
+		"\"Corridor's end. One more number.\"",
 	};
-	static constexpr Beat smallBusiness[4] = {
-		{VoiceLines::NOTE_HINT, VoiceLines::KINDS, "\"The numbers that click? Old desks.\""},
-		{VoiceLines::NOTE_WARN, VoiceLines::KINDS, "\"He asked about you. Keep it up.\""},
-		{VoiceLines::NOTE_WARN, VoiceLines::NOTE_CUT, "\"They moved my desk. Soon now.\""},
-		{VoiceLines::NOTE_LAST, VoiceLines::KINDS, "\"I'm out. Get promoted. Follow.\""},
-	};
-	// act 3: what the errands were, never said outright
-	static constexpr Beat largeBusiness[3] = {
-		{VoiceLines::NOTE_FIRST, VoiceLines::NOTE_WARN, "\"Called them twice. Now nobody can.\""},
-		{VoiceLines::NOTE_HINT, VoiceLines::KINDS, "\"Read the new book. Then the old.\""},
-		{VoiceLines::NOTE_PLEA, VoiceLines::NOTE_LAST, "\"Corridor's end. One more number.\""},
-	};
-	const Beat& beat = m_sim.Category() >= 2 ? largeBusiness[(booksDone - 1) % 3] : smallBusiness[(booksDone - 1) % 4];
-	g_voiceLines.Speak(VoiceLines::Speaker::Insider, beat.first, beat.second);
-	Toast(420, "%s", beat.text);
+	uint8_t beat = m_sim.Category() >= 2 ? 4 + (booksDone - 1) % 3 : (booksDone - 1) % 4;
+	// somebody always walks past, except on a floor's last call
+	bool last = beat == 3 || beat == 6;
+	g_voiceLines.SpeakLine(VoiceLines::Speaker::Insider, VoiceLines::NOTE_BEAT, beat,
+						   last ? VoiceLines::KINDS : VoiceLines::NOTE_CUT);
+	Toast(420, "%s", beats[beat]);
 	printf("DIALTONE: insider call %d\n", booksDone);
 }
 
@@ -939,25 +943,37 @@ void BookScene::StopTones(void) {
 	m_toneStop[0] = m_toneStop[1] = 0;
 }
 
+// the voice for the row a phone scene just revealed. What is said is what the row says
+void BookScene::SpeakSceneRow(uint8_t row) {
+	using Speaker = VoiceLines::Speaker;
+	if (m_sim.EndState() != 2) {
+		if (row >= 1 && row <= 3) {
+			g_voiceLines.SpeakLine(Speaker::Insider, VoiceLines::NOTE_CALL, row - 1);
+		}
+	} else if (m_sim.EndBySecret()) {
+		if (row >= 1 && row <= 4) {
+			g_voiceLines.SpeakLine(Speaker::Insider, VoiceLines::END_STREET, row - 1);
+		}
+	} else if (m_sim.InsiderState() == BookSim::INSIDER_CLOSED) {
+		if (row >= 1 && row <= 4) {
+			g_voiceLines.SpeakLine(Speaker::Supervisor, VoiceLines::END_CHAIR, row - 1);
+		}
+	} else if (row == 0) {
+		g_voiceLines.SpeakLine(Speaker::Insider, VoiceLines::END_OUT, 0);
+	} else if (row >= 2 && row <= 4) {
+		g_voiceLines.SpeakLine(Speaker::Supervisor, VoiceLines::END_TONE, row - 2);
+	}
+}
+
 void BookScene::OnNoteAnswered(void) {
 	StopTones();
 	// the note's call has the room to itself: no musak, no callers
 	m_musak.Stop();
 	g_voiceLines.Stop();
-	if (m_sim.EndState() == 2 && m_sim.EndBySecret()) {
-		// outside the building: it is her
-		g_voiceLines.Speak(VoiceLines::Speaker::Insider, VoiceLines::NOTE_FIRST, VoiceLines::NOTE_LAST);
-	} else if (m_sim.EndState() == 2) {
-		// the corridor's end: it is him
-		g_voiceLines.Speak(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_RING,
-						   m_sim.InsiderState() == BookSim::INSIDER_CLOSED ? VoiceLines::SUP_PROMOTE
-																		   : VoiceLines::SUP_DONE);
-	} else {
-		g_voiceLines.Speak(VoiceLines::Speaker::Insider, VoiceLines::NOTE_FIRST, VoiceLines::NOTE_PLEA);
-	}
 	m_noteScene = true;
 	m_noteStep = 1;
 	m_noteTimer = NOTE_LINE_TICKS;
+	SpeakSceneRow(0);
 	m_shop = m_menu = m_panel = false;
 	ClearPanel();
 	ClearOverlay();
@@ -1369,7 +1385,7 @@ void BookScene::UpdateEndScene(void) {
 			"",
 			"  You sit. The chair is still warm.",
 			"",
-			"  The phone on the desk rings. A voice:",
+			"  The phone on the desk rings.",
 			"  \"Hi. I'm new. I don't remember",
 			"   applying.\"",
 			"                DIALTONE",
@@ -1383,15 +1399,17 @@ void BookScene::UpdateEndScene(void) {
 			"  Not you.",
 			"                DIALTONE",
 		};
-		for (const char* line : chair ? seat : secret ? street : dialtone) {
-			SetRow(r++, c_white, "%s", line);
+		const char* const* card = chair ? seat : secret ? street : dialtone;
+		for (uint8_t i = 0; i < 7; i++) {
+			// the voice on the chair's phone: not before the phone is picked up
+			SetRow(r++, c_white, "%s", m_hireTimer && (i == 4 || i == 5) ? "" : card[i]);
 		}
 		SetRow(r++, c_grey, "  Calls %d  promotions %d", m_sim.Calls(), m_sim.Promotions());
 		SetRow(r++, (m_flashTimer & 32) ? c_amber : c_grey, "  X: again, standing kept");
 		return;
 	}
 	static constexpr const char* good[6] = {
-		"  A click first, and her voice: \"Out.\"",
+		"  A click first, her voice: \"I'm out.\"",
 		"  Then it rings down the corridor.",
 		"  \"Pick up. It's me. Obviously.\"",
 		"  \"Nobody upstairs. Never was.\"",
@@ -1605,9 +1623,12 @@ void BookScene::frame() {
 		}
 		m_bannerTimer = m_bannerTimer > deltaTime ? m_bannerTimer - deltaTime : 0;
 		if (m_noteScene && m_noteStep < 6) {
+			// a row waits for the voice before it, except the second half of a sentence cut in two
+			bool sameSentence = m_sim.EndState() != 2 && m_noteStep == 4;
 			if (m_noteTimer > deltaTime) {
 				m_noteTimer -= deltaTime;
-			} else {
+			} else if (sameSentence || !g_voiceLines.Speaking()) {
+				SpeakSceneRow(m_noteStep);
 				m_noteStep++;
 				m_noteTimer = NOTE_LINE_TICKS;
 				if (m_noteStep == 6) {
@@ -1617,7 +1638,14 @@ void BookScene::frame() {
 				}
 			}
 		}
-		if (m_noteScene && m_noteStep == 6) {
+		if (m_hireTimer) {
+			m_hireTimer = m_hireTimer > deltaTime ? m_hireTimer - deltaTime : 0;
+			if (!m_hireTimer) {
+				m_tones.Line(0, Tones::Cue::None);
+				g_voiceLines.SpeakLine(VoiceLines::Speaker::NewHire, VoiceLines::END_HIRE, 0);
+			}
+		}
+		if (m_noteScene && m_noteStep == 6 && !m_endCard) {
 			// the dead line's fast busy lasts 90 ticks, then the scene is silent
 			m_noteTimer = m_noteTimer > deltaTime ? m_noteTimer - deltaTime : 0;
 			if (m_noteTimer < NOTE_LINE_TICKS - 90) {

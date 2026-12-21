@@ -15,7 +15,8 @@ import json, os, struct, sys
 
 KINDS = ["greet", "hangup", "nosale", "sale", "odd", "callback",
          "sup_welcome", "sup_met", "sup_missed", "sup_warn", "sup_ring", "sup_missedcall", "sup_promote", "sup_done",
-         "note_first", "note_hint", "note_warn", "note_plea", "note_cut", "note_last"]
+         "note_first", "note_hint", "note_warn", "note_plea", "note_cut", "note_last",
+         "end_chair", "end_tone", "end_out", "end_street", "end_hire", "note_call", "note_beat"]
 TIERS = ["residential", "small_business", "corporate"]
 SECTOR = 2048
 STREAM_SECTORS = 1000          # authoring stores a file of at most 1023 sectors

@@ -36,6 +36,7 @@ class BookScene final : public DeskScene, public BookListener {
 	void OnBookGiven(uint8_t book) override;
 	void OnNote(void) override;
 	void OnNoteAnswered(void) override;
+	void SpeakSceneRow(uint8_t row);
 	bool HoldPickUp(uint8_t line) override;
 	bool HoldTalk(uint8_t line) override;
 
@@ -132,6 +133,7 @@ class BookScene final : public DeskScene, public BookListener {
 	uint8_t m_noteStep = 0;
 	bool m_endCard = false; // act 4: every line hung up, the dial tone
 	uint16_t m_noteTimer = 0;
+	uint16_t m_hireTimer = 0; // the chair: ticks until the new hire is on your phone
 
 	BookSaveGame m_save;
 	uint32_t m_playSeconds = 0;
