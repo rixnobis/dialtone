@@ -1,0 +1,44 @@
+[upgrades-first] floor 0 RESIDENTIAL: finished 20/20 seeds, minutes median 11.8 min 8.3 max 20.9 (0 timed out at 240 min)
+  Oak Avenue           handed over by the corp in 20 seeds, minutes median 2.0
+  Maple Heights        handed over by the corp in 20 seeds, minutes median 4.6
+  Pine Ridge           handed over by the corp in 20 seeds, minutes median 9.7
+[upgrades-first] floor 1 SMALL BUSINESS: finished 20/20 seeds, minutes median 7.6 min 6.8 max 12.9 (0 timed out at 240 min)
+  Garage Row           handed over by the corp in 20 seeds, minutes median 2.7
+  Medical Plaza        handed over by the corp in 20 seeds, minutes median 4.3
+  Harbor Front         bought in 7/20 seeds, minutes median 5.6 min 4.8 max 10.6
+  Harbor Front         handed over by the corp in 13 seeds, minutes median 5.8
+[upgrades-first] floor 2 LARGE BUSINESS: finished 20/20 seeds, minutes median 4.0 min 3.5 max 4.5 (0 timed out at 240 min)
+  Union Exchange       bought in 3/20 seeds, minutes median 1.3 min 1.2 max 1.7
+  Union Exchange       handed over by the corp in 17 seeds, minutes median 1.7
+  Northgate Holdings   bought in 12/20 seeds, minutes median 2.6 min 2.3 max 3.1
+  Northgate Holdings   handed over by the corp in 8 seeds, minutes median 2.9
+[upgrades-first] floor 3 EXECUTIVES: finished 20/20 seeds, minutes median 2.7 min 2.1 max 2.9 (0 timed out at 240 min)
+  The Board            bought in 5/20 seeds, minutes median 0.9 min 0.7 max 1.0
+  The Board            handed over by the corp in 15 seeds, minutes median 1.2
+  Private Lines        bought in 15/20 seeds, minutes median 1.8 min 1.3 max 2.1
+  Private Lines        handed over by the corp in 5 seeds, minutes median 2.1
+[books-when-dry] floor 0 RESIDENTIAL: finished 20/20 seeds, minutes median 9.1 min 8.1 max 10.0 (0 timed out at 240 min)
+  Oak Avenue           bought in 10/20 seeds, minutes median 1.8 min 1.6 max 2.3
+  Oak Avenue           handed over by the corp in 10 seeds, minutes median 1.8
+  Maple Heights        bought in 6/20 seeds, minutes median 4.1 min 3.6 max 4.9
+  Maple Heights        handed over by the corp in 14 seeds, minutes median 4.4
+  Pine Ridge           bought in 6/20 seeds, minutes median 6.4 min 6.1 max 6.8
+  Pine Ridge           handed over by the corp in 14 seeds, minutes median 6.9
+[books-when-dry] floor 1 SMALL BUSINESS: finished 20/20 seeds, minutes median 7.5 min 6.8 max 8.6 (0 timed out at 240 min)
+  Garage Row           bought in 3/20 seeds, minutes median 2.4 min 2.2 max 3.2
+  Garage Row           handed over by the corp in 17 seeds, minutes median 2.6
+  Medical Plaza        handed over by the corp in 20 seeds, minutes median 4.2
+  Harbor Front         bought in 6/20 seeds, minutes median 5.2 min 4.8 max 5.8
+  Harbor Front         handed over by the corp in 14 seeds, minutes median 5.8
+[books-when-dry] floor 2 LARGE BUSINESS: finished 20/20 seeds, minutes median 4.1 min 3.5 max 4.5 (0 timed out at 240 min)
+  Union Exchange       bought in 4/20 seeds, minutes median 1.4 min 1.2 max 1.7
+  Union Exchange       handed over by the corp in 16 seeds, minutes median 1.7
+  Northgate Holdings   bought in 12/20 seeds, minutes median 2.6 min 2.3 max 3.1
+  Northgate Holdings   handed over by the corp in 8 seeds, minutes median 2.9
+[books-when-dry] floor 3 EXECUTIVES: finished 20/20 seeds, minutes median 2.7 min 2.1 max 2.9 (0 timed out at 240 min)
+  The Board            bought in 6/20 seeds, minutes median 0.9 min 0.7 max 1.3
+  The Board            handed over by the corp in 14 seeds, minutes median 1.2
+  Private Lines        bought in 15/20 seeds, minutes median 1.9 min 1.3 max 2.1
+  Private Lines        handed over by the corp in 5 seeds, minutes median 2.1
+control, residential, hand only, 1 line, no shop items, dialled as fast as 3 keys a second, median over 20 seeds: minutes 13.9, sales 14.0 (min 9 max 19), calls 112, earned $550 (min 343 max 770), spent on books $155, cash left $394
+control, residential, hand only, 1 line, no shop items, a number every 900 ticks, median over 20 seeds: minutes 28.1, sales 13.0 (min 7 max 19), calls 112, earned $554 (min 338 max 733), spent on books $155, cash left $398

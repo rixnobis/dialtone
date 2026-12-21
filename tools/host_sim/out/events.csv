@@ -1,0 +1,2319 @@
+policy,seed,floor,sim_seconds,cash,event
+upgrades-first,1,0,111.8,24,book done: Elm Street
+upgrades-first,1,0,518.0,12,book given: Oak Avenue
+upgrades-first,1,0,527.9,1,bought line 2
+upgrades-first,1,0,597.6,0,bought autodialer level 1
+upgrades-first,1,0,681.0,9,book done: Oak Avenue
+upgrades-first,1,0,681.0,9,book given: Maple Heights
+upgrades-first,1,0,738.8,21,bought line 3
+upgrades-first,1,0,763.2,5,bought autodialer level 2
+upgrades-first,1,0,826.1,61,book done: Maple Heights
+upgrades-first,1,0,827.0,61,book given: Pine Ridge
+upgrades-first,1,0,868.9,39,bought line 4
+upgrades-first,1,0,917.5,1,bought autodialer level 3
+upgrades-first,1,0,969.1,71,book done: Pine Ridge
+upgrades-first,1,0,969.1,71,floor done
+upgrades-first,2,0,54.3,0,bought line 2
+upgrades-first,2,0,121.8,19,book done: Elm Street
+upgrades-first,2,0,122.0,19,book given: Oak Avenue
+upgrades-first,2,0,170.8,18,bought autodialer level 1
+upgrades-first,2,0,258.2,27,book done: Oak Avenue
+upgrades-first,2,0,259.0,27,book given: Maple Heights
+upgrades-first,2,0,307.5,9,bought line 3
+upgrades-first,2,0,354.9,9,bought autodialer level 2
+upgrades-first,2,0,401.4,87,book done: Maple Heights
+upgrades-first,2,0,402.0,87,book given: Pine Ridge
+upgrades-first,2,0,418.3,15,bought line 4
+upgrades-first,2,0,481.6,25,bought autodialer level 3
+upgrades-first,2,0,543.3,175,book done: Pine Ridge
+upgrades-first,2,0,543.3,175,floor done
+upgrades-first,3,0,65.7,0,bought line 2
+upgrades-first,3,0,90.5,2,book done: Elm Street
+upgrades-first,3,0,91.0,2,book given: Oak Avenue
+upgrades-first,3,0,147.1,0,bought autodialer level 1
+upgrades-first,3,0,249.8,32,book done: Oak Avenue
+upgrades-first,3,0,250.0,32,book given: Maple Heights
+upgrades-first,3,0,259.8,2,bought line 3
+upgrades-first,3,0,310.0,24,bought autodialer level 2
+upgrades-first,3,0,378.6,114,book done: Maple Heights
+upgrades-first,3,0,733.0,70,book given: Pine Ridge
+upgrades-first,3,0,771.9,10,bought line 4
+upgrades-first,3,0,808.5,8,bought autodialer level 3
+upgrades-first,3,0,869.8,240,book done: Pine Ridge
+upgrades-first,3,0,869.8,240,floor done
+upgrades-first,4,0,73.3,1,bought line 2
+upgrades-first,4,0,102.7,4,book done: Elm Street
+upgrades-first,4,0,103.0,4,book given: Oak Avenue
+upgrades-first,4,0,139.2,1,bought autodialer level 1
+upgrades-first,4,0,198.3,5,bought line 3
+upgrades-first,4,0,259.1,10,book done: Oak Avenue
+upgrades-first,4,0,260.0,10,book given: Maple Heights
+upgrades-first,4,0,286.2,22,bought autodialer level 2
+upgrades-first,4,0,352.4,28,bought line 4
+upgrades-first,4,0,382.6,94,book done: Maple Heights
+upgrades-first,4,0,535.0,88,book given: Pine Ridge
+upgrades-first,4,0,544.1,30,bought autodialer level 3
+upgrades-first,4,0,616.8,36,bought line 5
+upgrades-first,4,0,664.4,104,book done: Pine Ridge
+upgrades-first,4,0,664.4,104,floor done
+upgrades-first,5,0,105.6,22,book done: Elm Street
+upgrades-first,5,0,310.0,19,book given: Oak Avenue
+upgrades-first,5,0,319.5,8,bought line 2
+upgrades-first,5,0,447.3,14,bought autodialer level 1
+upgrades-first,5,0,498.1,36,book done: Oak Avenue
+upgrades-first,5,0,499.0,36,book given: Maple Heights
+upgrades-first,5,0,550.2,22,bought line 3
+upgrades-first,5,0,620.4,0,bought autodialer level 2
+upgrades-first,5,0,649.6,8,book done: Maple Heights
+upgrades-first,5,0,650.0,8,book given: Pine Ridge
+upgrades-first,5,0,794.7,66,book done: Pine Ridge
+upgrades-first,5,0,794.8,66,floor done
+upgrades-first,6,0,67.3,0,bought line 2
+upgrades-first,6,0,111.2,28,book done: Elm Street
+upgrades-first,6,0,111.2,3,bought autodialer level 1
+upgrades-first,6,0,112.0,3,book given: Oak Avenue
+upgrades-first,6,0,180.3,8,bought line 3
+upgrades-first,6,0,260.2,52,book done: Oak Avenue
+upgrades-first,6,0,260.2,2,bought autodialer level 2
+upgrades-first,6,0,261.0,2,book given: Maple Heights
+upgrades-first,6,0,362.7,16,bought line 4
+upgrades-first,6,0,379.2,22,book done: Maple Heights
+upgrades-first,6,0,380.0,22,book given: Pine Ridge
+upgrades-first,6,0,431.9,24,bought autodialer level 3
+upgrades-first,6,0,498.0,20,bought line 5
+upgrades-first,6,0,510.1,26,book done: Pine Ridge
+upgrades-first,6,0,510.2,26,floor done
+upgrades-first,7,0,50.5,0,bought line 2
+upgrades-first,7,0,87.9,3,bought autodialer level 1
+upgrades-first,7,0,131.8,6,book done: Elm Street
+upgrades-first,7,0,132.0,6,book given: Oak Avenue
+upgrades-first,7,0,275.7,61,book done: Oak Avenue
+upgrades-first,7,0,275.8,1,bought line 3
+upgrades-first,7,0,276.0,1,book given: Maple Heights
+upgrades-first,7,0,363.8,15,bought autodialer level 2
+upgrades-first,7,0,429.8,39,book done: Maple Heights
+upgrades-first,7,0,430.0,39,book given: Pine Ridge
+upgrades-first,7,0,508.0,8,bought line 4
+upgrades-first,7,0,583.9,78,book done: Pine Ridge
+upgrades-first,7,0,584.0,78,floor done
+upgrades-first,8,0,105.9,21,book done: Elm Street
+upgrades-first,8,0,272.0,18,book given: Oak Avenue
+upgrades-first,8,0,311.5,10,bought line 2
+upgrades-first,8,0,327.0,5,bought autodialer level 1
+upgrades-first,8,0,429.5,18,book done: Oak Avenue
+upgrades-first,8,0,430.0,18,book given: Maple Heights
+upgrades-first,8,0,460.5,24,bought line 3
+upgrades-first,8,0,470.9,6,bought autodialer level 2
+upgrades-first,8,0,560.6,14,bought line 4
+upgrades-first,8,0,572.3,18,book done: Maple Heights
+upgrades-first,8,0,573.0,18,book given: Pine Ridge
+upgrades-first,8,0,670.7,0,bought autodialer level 3
+upgrades-first,8,0,697.9,16,book done: Pine Ridge
+upgrades-first,8,0,697.9,16,floor done
+upgrades-first,9,0,103.2,10,book done: Elm Street
+upgrades-first,9,0,104.0,10,book given: Oak Avenue
+upgrades-first,9,0,171.9,4,bought line 2
+upgrades-first,9,0,196.4,18,bought autodialer level 1
+upgrades-first,9,0,271.1,44,book done: Oak Avenue
+upgrades-first,9,0,272.0,44,book given: Maple Heights
+upgrades-first,9,0,281.1,14,bought line 3
+upgrades-first,9,0,332.4,10,bought autodialer level 2
+upgrades-first,9,0,404.8,70,book done: Maple Heights
+upgrades-first,9,0,405.0,70,book given: Pine Ridge
+upgrades-first,9,0,418.0,36,bought line 4
+upgrades-first,9,0,463.8,0,bought autodialer level 3
+upgrades-first,9,0,535.7,156,book done: Pine Ridge
+upgrades-first,9,0,535.8,156,floor done
+upgrades-first,10,0,71.2,1,bought line 2
+upgrades-first,10,0,108.0,3,book done: Elm Street
+upgrades-first,10,0,108.0,3,book given: Oak Avenue
+upgrades-first,10,0,216.9,8,bought autodialer level 1
+upgrades-first,10,0,293.4,52,book done: Oak Avenue
+upgrades-first,10,0,309.8,0,bought line 3
+upgrades-first,10,0,310.0,0,book given: Maple Heights
+upgrades-first,10,0,362.2,22,bought autodialer level 2
+upgrades-first,10,0,445.1,86,book done: Maple Heights
+upgrades-first,10,0,446.0,86,book given: Pine Ridge
+upgrades-first,10,0,517.2,6,bought line 4
+upgrades-first,10,0,609.0,88,book done: Pine Ridge
+upgrades-first,10,0,609.0,88,floor done
+upgrades-first,11,0,100.1,5,bought line 2
+upgrades-first,11,0,111.3,6,book done: Elm Street
+upgrades-first,11,0,112.0,6,book given: Oak Avenue
+upgrades-first,11,0,121.5,0,bought autodialer level 1
+upgrades-first,11,0,183.4,3,bought line 3
+upgrades-first,11,0,250.4,65,book done: Oak Avenue
+upgrades-first,11,0,250.5,15,bought autodialer level 2
+upgrades-first,11,0,251.0,15,book given: Maple Heights
+upgrades-first,11,0,300.4,1,bought line 4
+upgrades-first,11,0,373.5,35,book done: Maple Heights
+upgrades-first,11,0,374.0,35,book given: Pine Ridge
+upgrades-first,11,0,401.2,27,bought autodialer level 3
+upgrades-first,11,0,500.6,161,book done: Pine Ridge
+upgrades-first,11,0,500.6,161,floor done
+upgrades-first,12,0,100.4,21,book done: Elm Street
+upgrades-first,12,0,518.0,12,book given: Oak Avenue
+upgrades-first,12,0,583.0,7,bought line 2
+upgrades-first,12,0,592.6,1,bought autodialer level 1
+upgrades-first,12,0,682.1,49,book done: Oak Avenue
+upgrades-first,12,0,975.0,33,book given: Maple Heights
+upgrades-first,12,0,1004.6,11,bought line 3
+upgrades-first,12,0,1089.5,15,bought autodialer level 2
+upgrades-first,12,0,1121.7,53,book done: Maple Heights
+upgrades-first,12,0,1122.0,53,book given: Pine Ridge
+upgrades-first,12,0,1152.0,23,bought line 4
+upgrades-first,12,0,1176.3,17,bought autodialer level 3
+upgrades-first,12,0,1252.6,145,book done: Pine Ridge
+upgrades-first,12,0,1252.6,145,floor done
+upgrades-first,13,0,58.1,0,bought line 2
+upgrades-first,13,0,117.3,18,book done: Elm Street
+upgrades-first,13,0,118.0,18,book given: Oak Avenue
+upgrades-first,13,0,139.1,13,bought autodialer level 1
+upgrades-first,13,0,270.1,30,book done: Oak Avenue
+upgrades-first,13,0,271.0,30,book given: Maple Heights
+upgrades-first,13,0,340.9,0,bought line 3
+upgrades-first,13,0,356.5,10,bought autodialer level 2
+upgrades-first,13,0,423.4,98,book done: Maple Heights
+upgrades-first,13,0,724.0,72,book given: Pine Ridge
+upgrades-first,13,0,749.5,6,bought line 4
+upgrades-first,13,0,779.8,0,bought autodialer level 3
+upgrades-first,13,0,860.0,122,book done: Pine Ridge
+upgrades-first,13,0,860.1,122,floor done
+upgrades-first,14,0,66.8,1,bought line 2
+upgrades-first,14,0,99.1,4,bought autodialer level 1
+upgrades-first,14,0,138.1,31,book done: Elm Street
+upgrades-first,14,0,545.0,4,book given: Oak Avenue
+upgrades-first,14,0,673.2,55,book done: Oak Avenue
+upgrades-first,14,0,743.8,3,bought line 3
+upgrades-first,14,0,744.0,3,book given: Maple Heights
+upgrades-first,14,0,792.7,25,bought autodialer level 2
+upgrades-first,14,0,873.4,115,book done: Maple Heights
+upgrades-first,14,0,950.8,5,bought line 4
+upgrades-first,14,0,951.0,5,book given: Pine Ridge
+upgrades-first,14,0,1029.5,21,bought autodialer level 3
+upgrades-first,14,0,1093.3,175,book done: Pine Ridge
+upgrades-first,14,0,1093.3,175,floor done
+upgrades-first,15,0,31.9,9,bought line 2
+upgrades-first,15,0,106.7,16,book done: Elm Street
+upgrades-first,15,0,107.0,16,book given: Oak Avenue
+upgrades-first,15,0,124.0,11,bought autodialer level 1
+upgrades-first,15,0,194.2,0,bought line 3
+upgrades-first,15,0,249.6,6,book done: Oak Avenue
+upgrades-first,15,0,250.0,6,book given: Maple Heights
+upgrades-first,15,0,293.0,28,bought autodialer level 2
+upgrades-first,15,0,348.3,16,bought line 4
+upgrades-first,15,0,389.6,96,book done: Maple Heights
+upgrades-first,15,0,594.0,62,book given: Pine Ridge
+upgrades-first,15,0,633.0,20,bought autodialer level 3
+upgrades-first,15,0,719.4,32,bought line 5
+upgrades-first,15,0,720.4,32,book done: Pine Ridge
+upgrades-first,15,0,720.4,32,floor done
+upgrades-first,16,0,126.2,26,book done: Elm Street
+upgrades-first,16,0,457.0,16,book given: Oak Avenue
+upgrades-first,16,0,491.2,8,bought line 2
+upgrades-first,16,0,508.3,3,bought autodialer level 1
+upgrades-first,16,0,602.0,49,book done: Oak Avenue
+upgrades-first,16,0,877.0,33,book given: Maple Heights
+upgrades-first,16,0,910.1,11,bought line 3
+upgrades-first,16,0,990.3,15,bought autodialer level 2
+upgrades-first,16,0,1025.4,55,book done: Maple Heights
+upgrades-first,16,0,1026.0,55,book given: Pine Ridge
+upgrades-first,16,0,1087.8,1,bought line 4
+upgrades-first,16,0,1120.1,37,bought autodialer level 3
+upgrades-first,16,0,1164.7,191,book done: Pine Ridge
+upgrades-first,16,0,1164.7,191,floor done
+upgrades-first,17,0,117.8,23,book done: Elm Street
+upgrades-first,17,0,503.0,13,book given: Oak Avenue
+upgrades-first,17,0,519.3,2,bought line 2
+upgrades-first,17,0,603.7,5,bought autodialer level 1
+upgrades-first,17,0,687.8,32,book done: Oak Avenue
+upgrades-first,17,0,688.0,32,book given: Maple Heights
+upgrades-first,17,0,717.5,10,bought line 3
+upgrades-first,17,0,749.8,28,bought autodialer level 2
+upgrades-first,17,0,806.0,26,bought line 4
+upgrades-first,17,0,819.8,30,book done: Maple Heights
+upgrades-first,17,0,820.0,30,book given: Pine Ridge
+upgrades-first,17,0,898.5,8,bought autodialer level 3
+upgrades-first,17,0,963.0,124,book done: Pine Ridge
+upgrades-first,17,0,963.0,124,floor done
+upgrades-first,18,0,97.0,22,book done: Elm Street
+upgrades-first,18,0,286.0,18,book given: Oak Avenue
+upgrades-first,18,0,298.1,7,bought line 2
+upgrades-first,18,0,316.1,2,bought autodialer level 1
+upgrades-first,18,0,424.9,33,book done: Oak Avenue
+upgrades-first,18,0,425.0,33,book given: Maple Heights
+upgrades-first,18,0,433.6,3,bought line 3
+upgrades-first,18,0,494.9,1,bought autodialer level 2
+upgrades-first,18,0,559.9,29,book done: Maple Heights
+upgrades-first,18,0,560.0,29,book given: Pine Ridge
+upgrades-first,18,0,594.3,3,bought line 4
+upgrades-first,18,0,636.6,3,bought autodialer level 3
+upgrades-first,18,0,689.4,115,book done: Pine Ridge
+upgrades-first,18,0,689.4,115,floor done
+upgrades-first,19,0,109.1,34,book done: Elm Street
+upgrades-first,19,0,109.2,4,bought line 2
+upgrades-first,19,0,110.0,4,book given: Oak Avenue
+upgrades-first,19,0,144.5,18,bought autodialer level 1
+upgrades-first,19,0,189.1,0,bought line 3
+upgrades-first,19,0,251.1,42,book done: Oak Avenue
+upgrades-first,19,0,252.0,42,book given: Maple Heights
+upgrades-first,19,0,275.9,0,bought autodialer level 2
+upgrades-first,19,0,394.9,110,book done: Maple Heights
+upgrades-first,19,0,754.0,72,book given: Pine Ridge
+upgrades-first,19,0,771.6,0,bought line 4
+upgrades-first,19,0,851.2,16,bought autodialer level 3
+upgrades-first,19,0,889.1,38,book done: Pine Ridge
+upgrades-first,19,0,889.1,38,floor done
+upgrades-first,20,0,60.6,11,bought line 2
+upgrades-first,20,0,78.0,0,bought autodialer level 1
+upgrades-first,20,0,119.8,3,book done: Elm Street
+upgrades-first,20,0,120.0,3,book given: Oak Avenue
+upgrades-first,20,0,202.9,11,bought line 3
+upgrades-first,20,0,252.2,16,book done: Oak Avenue
+upgrades-first,20,0,253.0,16,book given: Maple Heights
+upgrades-first,20,0,271.9,0,bought autodialer level 2
+upgrades-first,20,0,349.3,6,bought line 4
+upgrades-first,20,0,378.6,46,book done: Maple Heights
+upgrades-first,20,0,379.0,46,book given: Pine Ridge
+upgrades-first,20,0,437.4,12,bought autodialer level 3
+upgrades-first,20,0,482.5,0,bought line 5
+upgrades-first,20,0,509.7,10,book done: Pine Ridge
+upgrades-first,20,0,509.7,10,floor done
+upgrades-first,1,1,24.2,42,bought line 2
+upgrades-first,1,1,24.2,17,bought autodialer level 1
+upgrades-first,1,1,52.1,29,bought line 3
+upgrades-first,1,1,82.3,63,bought autodialer level 2
+upgrades-first,1,1,106.5,23,bought line 4
+upgrades-first,1,1,121.9,55,bought autodialer level 3
+upgrades-first,1,1,143.4,195,book done: Main St Shops
+upgrades-first,1,1,478.0,156,book given: Garage Row
+upgrades-first,1,1,511.1,36,bought line 5
+upgrades-first,1,1,542.5,46,bought autodialer level 4
+upgrades-first,1,1,570.2,91,book done: Garage Row
+upgrades-first,1,1,577.0,96,book given: Medical Plaza
+upgrades-first,1,1,638.6,16,bought book: Harbor Front
+upgrades-first,1,1,661.5,176,book done: Medical Plaza
+upgrades-first,1,1,748.1,866,book done: Harbor Front
+upgrades-first,1,1,748.1,866,floor done
+upgrades-first,2,1,35.4,46,bought line 2
+upgrades-first,2,1,35.4,21,bought autodialer level 1
+upgrades-first,2,1,44.7,25,bought line 3
+upgrades-first,2,1,54.2,43,bought autodialer level 2
+upgrades-first,2,1,81.7,11,bought line 4
+upgrades-first,2,1,124.7,63,bought autodialer level 3
+upgrades-first,2,1,150.6,91,book done: Main St Shops
+upgrades-first,2,1,161.0,95,book given: Garage Row
+upgrades-first,2,1,205.3,0,bought line 5
+upgrades-first,2,1,245.0,50,book done: Garage Row
+upgrades-first,2,1,250.0,50,book given: Medical Plaza
+upgrades-first,2,1,274.5,2,bought autodialer level 4
+upgrades-first,2,1,345.7,476,book done: Medical Plaza
+upgrades-first,2,1,346.0,476,book given: Harbor Front
+upgrades-first,2,1,448.3,1340,book done: Harbor Front
+upgrades-first,2,1,448.3,1340,floor done
+upgrades-first,3,1,69.2,2,bought line 2
+upgrades-first,3,1,129.6,61,bought autodialer level 1
+upgrades-first,3,1,129.6,1,bought line 3
+upgrades-first,3,1,149.0,23,bought autodialer level 2
+upgrades-first,3,1,180.7,51,book done: Main St Shops
+upgrades-first,3,1,181.0,51,book given: Garage Row
+upgrades-first,3,1,199.8,26,bought line 4
+upgrades-first,3,1,202.9,11,bought autodialer level 3
+upgrades-first,3,1,251.4,1,bought line 5
+upgrades-first,3,1,287.1,126,book done: Garage Row
+upgrades-first,3,1,289.0,131,book given: Medical Plaza
+upgrades-first,3,1,326.7,89,bought autodialer level 4
+upgrades-first,3,1,387.1,639,book done: Medical Plaza
+upgrades-first,3,1,388.0,639,book given: Harbor Front
+upgrades-first,3,1,488.3,1353,book done: Harbor Front
+upgrades-first,3,1,488.3,1353,floor done
+upgrades-first,4,1,61.9,58,bought line 2
+upgrades-first,4,1,61.9,33,bought autodialer level 1
+upgrades-first,4,1,72.3,37,bought line 3
+upgrades-first,4,1,93.7,3,bought autodialer level 2
+upgrades-first,4,1,136.3,43,bought line 4
+upgrades-first,4,1,145.6,11,bought autodialer level 3
+upgrades-first,4,1,163.4,27,book done: Main St Shops
+upgrades-first,4,1,168.0,31,book given: Garage Row
+upgrades-first,4,1,211.2,81,bought line 5
+upgrades-first,4,1,264.1,151,book done: Garage Row
+upgrades-first,4,1,268.7,36,bought autodialer level 4
+upgrades-first,4,1,269.0,36,book given: Medical Plaza
+upgrades-first,4,1,346.2,4,bought book: Harbor Front
+upgrades-first,4,1,357.0,142,book done: Medical Plaza
+upgrades-first,4,1,455.7,888,book done: Harbor Front
+upgrades-first,4,1,455.7,888,floor done
+upgrades-first,5,1,73.6,2,bought line 2
+upgrades-first,5,1,118.0,57,bought autodialer level 1
+upgrades-first,5,1,127.6,61,bought line 3
+upgrades-first,5,1,127.6,11,bought autodialer level 2
+upgrades-first,5,1,179.6,47,bought line 4
+upgrades-first,5,1,180.7,51,book done: Main St Shops
+upgrades-first,5,1,181.0,51,book given: Garage Row
+upgrades-first,5,1,211.5,66,bought autodialer level 3
+upgrades-first,5,1,255.2,51,bought line 5
+upgrades-first,5,1,282.1,81,book done: Garage Row
+upgrades-first,5,1,284.0,85,book given: Medical Plaza
+upgrades-first,5,1,352.9,5,bought autodialer level 4
+upgrades-first,5,1,379.9,47,book done: Medical Plaza
+upgrades-first,5,1,380.0,47,book given: Harbor Front
+upgrades-first,5,1,482.6,510,book done: Harbor Front
+upgrades-first,5,1,482.6,510,floor done
+upgrades-first,6,1,49.8,50,bought line 2
+upgrades-first,6,1,49.8,25,bought autodialer level 1
+upgrades-first,6,1,82.0,45,bought line 3
+upgrades-first,6,1,97.0,3,bought autodialer level 2
+upgrades-first,6,1,110.0,23,bought line 4
+upgrades-first,6,1,144.4,103,book done: Main St Shops
+upgrades-first,6,1,144.4,3,bought autodialer level 3
+upgrades-first,6,1,145.0,3,book given: Garage Row
+upgrades-first,6,1,202.3,78,bought line 5
+upgrades-first,6,1,241.6,138,book done: Garage Row
+upgrades-first,6,1,251.0,143,book given: Medical Plaza
+upgrades-first,6,1,260.6,59,bought autodialer level 4
+upgrades-first,6,1,341.0,663,book done: Medical Plaza
+upgrades-first,6,1,342.0,663,book given: Harbor Front
+upgrades-first,6,1,448.7,1725,book done: Harbor Front
+upgrades-first,6,1,448.8,1725,floor done
+upgrades-first,7,1,9.9,34,bought line 2
+upgrades-first,7,1,9.9,9,bought autodialer level 1
+upgrades-first,7,1,36.0,29,bought line 3
+upgrades-first,7,1,51.7,47,bought autodialer level 2
+upgrades-first,7,1,66.7,3,bought line 4
+upgrades-first,7,1,145.1,71,book done: Main St Shops
+upgrades-first,7,1,146.0,71,book given: Garage Row
+upgrades-first,7,1,158.6,61,bought autodialer level 3
+upgrades-first,7,1,229.6,1,bought line 5
+upgrades-first,7,1,244.8,106,book done: Garage Row
+upgrades-first,7,1,253.0,111,book given: Medical Plaza
+upgrades-first,7,1,273.3,45,bought autodialer level 4
+upgrades-first,7,1,338.8,645,book done: Medical Plaza
+upgrades-first,7,1,341.0,651,book given: Harbor Front
+upgrades-first,7,1,442.2,1981,book done: Harbor Front
+upgrades-first,7,1,442.2,1981,floor done
+upgrades-first,8,1,69.0,58,bought line 2
+upgrades-first,8,1,69.0,33,bought autodialer level 1
+upgrades-first,8,1,91.7,49,bought line 3
+upgrades-first,8,1,95.7,3,bought autodialer level 2
+upgrades-first,8,1,123.8,31,bought line 4
+upgrades-first,8,1,163.4,59,book done: Main St Shops
+upgrades-first,8,1,164.0,59,book given: Garage Row
+upgrades-first,8,1,205.7,84,bought autodialer level 3
+upgrades-first,8,1,232.8,44,bought line 5
+upgrades-first,8,1,257.9,79,book done: Garage Row
+upgrades-first,8,1,263.0,79,book given: Medical Plaza
+upgrades-first,8,1,288.7,31,bought autodialer level 4
+upgrades-first,8,1,346.3,151,book done: Medical Plaza
+upgrades-first,8,1,347.0,151,book given: Harbor Front
+upgrades-first,8,1,452.3,1205,book done: Harbor Front
+upgrades-first,8,1,452.3,1205,floor done
+upgrades-first,9,1,90.8,2,bought line 2
+upgrades-first,9,1,158.4,1,bought autodialer level 1
+upgrades-first,9,1,170.1,5,bought line 3
+upgrades-first,9,1,207.3,73,book done: Main St Shops
+upgrades-first,9,1,207.3,23,bought autodialer level 2
+upgrades-first,9,1,208.0,23,book given: Garage Row
+upgrades-first,9,1,261.9,38,bought line 4
+upgrades-first,9,1,301.4,67,bought autodialer level 3
+upgrades-first,9,1,326.2,92,book done: Garage Row
+upgrades-first,9,1,327.0,92,book given: Medical Plaza
+upgrades-first,9,1,355.1,4,bought line 5
+upgrades-first,9,1,409.6,4,bought autodialer level 4
+upgrades-first,9,1,424.1,34,book done: Medical Plaza
+upgrades-first,9,1,425.0,34,book given: Harbor Front
+upgrades-first,9,1,517.0,866,book done: Harbor Front
+upgrades-first,9,1,517.0,866,floor done
+upgrades-first,10,1,13.5,34,bought line 2
+upgrades-first,10,1,13.5,9,bought autodialer level 1
+upgrades-first,10,1,45.2,25,bought line 3
+upgrades-first,10,1,73.6,59,bought autodialer level 2
+upgrades-first,10,1,81.7,3,bought line 4
+upgrades-first,10,1,126.4,3,bought autodialer level 3
+upgrades-first,10,1,147.9,79,book done: Main St Shops
+upgrades-first,10,1,148.0,79,book given: Garage Row
+upgrades-first,10,1,164.9,24,bought line 5
+upgrades-first,10,1,183.6,9,bought autodialer level 4
+upgrades-first,10,1,228.4,164,book done: Garage Row
+upgrades-first,10,1,242.0,169,book given: Medical Plaza
+upgrades-first,10,1,326.9,557,book done: Medical Plaza
+upgrades-first,10,1,338.0,575,book given: Harbor Front
+upgrades-first,10,1,440.9,1305,book done: Harbor Front
+upgrades-first,10,1,441.0,1305,floor done
+upgrades-first,11,1,80.3,2,bought line 2
+upgrades-first,11,1,111.8,53,bought autodialer level 1
+upgrades-first,11,1,124.0,61,bought line 3
+upgrades-first,11,1,124.0,11,bought autodialer level 2
+upgrades-first,11,1,147.2,31,bought line 4
+upgrades-first,11,1,174.7,19,bought autodialer level 3
+upgrades-first,11,1,189.1,83,book done: Main St Shops
+upgrades-first,11,1,190.0,83,book given: Garage Row
+upgrades-first,11,1,230.8,58,bought line 5
+upgrades-first,11,1,252.3,48,bought autodialer level 4
+upgrades-first,11,1,274.0,253,book done: Garage Row
+upgrades-first,11,1,274.0,253,book given: Medical Plaza
+upgrades-first,11,1,359.2,523,book done: Medical Plaza
+upgrades-first,11,1,370.0,529,book given: Harbor Front
+upgrades-first,11,1,469.1,1535,book done: Harbor Front
+upgrades-first,11,1,469.1,1535,floor done
+upgrades-first,12,1,28.2,42,bought line 2
+upgrades-first,12,1,28.2,17,bought autodialer level 1
+upgrades-first,12,1,68.7,45,bought line 3
+upgrades-first,12,1,79.4,3,bought autodialer level 2
+upgrades-first,12,1,133.7,55,bought line 4
+upgrades-first,12,1,141.2,19,bought autodialer level 3
+upgrades-first,12,1,150.0,31,book done: Main St Shops
+upgrades-first,12,1,151.0,31,book given: Garage Row
+upgrades-first,12,1,196.8,21,bought line 5
+upgrades-first,12,1,220.4,6,bought autodialer level 4
+upgrades-first,12,1,238.2,201,book done: Garage Row
+upgrades-first,12,1,243.0,206,book given: Medical Plaza
+upgrades-first,12,1,309.7,40,bought book: Harbor Front
+upgrades-first,12,1,338.9,102,book done: Medical Plaza
+upgrades-first,12,1,430.9,986,book done: Harbor Front
+upgrades-first,12,1,430.9,986,floor done
+upgrades-first,13,1,25.9,38,bought line 2
+upgrades-first,13,1,25.9,13,bought autodialer level 1
+upgrades-first,13,1,89.9,53,bought line 3
+upgrades-first,13,1,89.9,3,bought autodialer level 2
+upgrades-first,13,1,117.5,27,bought line 4
+upgrades-first,13,1,145.3,51,book done: Main St Shops
+upgrades-first,13,1,146.0,51,book given: Garage Row
+upgrades-first,13,1,195.2,1,bought autodialer level 3
+upgrades-first,13,1,248.5,231,book done: Garage Row
+upgrades-first,13,1,249.0,231,book given: Medical Plaza
+upgrades-first,13,1,259.4,3,bought line 5
+upgrades-first,13,1,306.5,3,bought autodialer level 4
+upgrades-first,13,1,349.5,315,book done: Medical Plaza
+upgrades-first,13,1,350.0,315,book given: Harbor Front
+upgrades-first,13,1,456.0,1361,book done: Harbor Front
+upgrades-first,13,1,456.0,1361,floor done
+upgrades-first,14,1,17.2,38,bought line 2
+upgrades-first,14,1,17.2,13,bought autodialer level 1
+upgrades-first,14,1,43.3,29,bought line 3
+upgrades-first,14,1,52.2,43,bought autodialer level 2
+upgrades-first,14,1,82.2,7,bought line 4
+upgrades-first,14,1,92.5,39,bought autodialer level 3
+upgrades-first,14,1,132.6,131,book done: Main St Shops
+upgrades-first,14,1,133.0,131,book given: Garage Row
+upgrades-first,14,1,157.9,1,bought line 5
+upgrades-first,14,1,186.4,1,bought autodialer level 4
+upgrades-first,14,1,214.8,201,book done: Garage Row
+upgrades-first,14,1,220.0,206,book given: Medical Plaza
+upgrades-first,14,1,285.6,34,bought book: Harbor Front
+upgrades-first,14,1,316.3,226,book done: Medical Plaza
+upgrades-first,14,1,418.9,1090,book done: Harbor Front
+upgrades-first,14,1,418.9,1090,floor done
+upgrades-first,15,1,9.0,34,bought line 2
+upgrades-first,15,1,9.0,9,bought autodialer level 1
+upgrades-first,15,1,21.4,13,bought line 3
+upgrades-first,15,1,25.0,27,bought autodialer level 2
+upgrades-first,15,1,62.4,3,bought line 4
+upgrades-first,15,1,121.9,11,bought autodialer level 3
+upgrades-first,15,1,132.6,15,book done: Main St Shops
+upgrades-first,15,1,133.0,15,book given: Garage Row
+upgrades-first,15,1,178.9,0,bought line 5
+upgrades-first,15,1,202.2,0,bought autodialer level 4
+upgrades-first,15,1,223.7,20,book done: Garage Row
+upgrades-first,15,1,224.0,20,book given: Medical Plaza
+upgrades-first,15,1,306.1,4,bought book: Harbor Front
+upgrades-first,15,1,315.4,16,book done: Medical Plaza
+upgrades-first,15,1,405.6,1006,book done: Harbor Front
+upgrades-first,15,1,405.6,1006,floor done
+upgrades-first,16,1,24.6,42,bought line 2
+upgrades-first,16,1,24.6,17,bought autodialer level 1
+upgrades-first,16,1,55.4,33,bought line 3
+upgrades-first,16,1,82.4,3,bought autodialer level 2
+upgrades-first,16,1,143.2,107,book done: Main St Shops
+upgrades-first,16,1,144.0,107,book given: Garage Row
+upgrades-first,16,1,155.9,77,bought line 4
+upgrades-first,16,1,156.7,62,bought autodialer level 3
+upgrades-first,16,1,229.5,12,bought line 5
+upgrades-first,16,1,242.6,22,book done: Garage Row
+upgrades-first,16,1,250.0,27,book given: Medical Plaza
+upgrades-first,16,1,288.8,3,bought autodialer level 4
+upgrades-first,16,1,344.7,355,book done: Medical Plaza
+upgrades-first,16,1,345.0,355,book given: Harbor Front
+upgrades-first,16,1,440.1,1685,book done: Harbor Front
+upgrades-first,16,1,440.1,1685,floor done
+upgrades-first,17,1,37.6,46,bought line 2
+upgrades-first,17,1,37.6,21,bought autodialer level 1
+upgrades-first,17,1,87.1,57,bought line 3
+upgrades-first,17,1,87.1,7,bought autodialer level 2
+upgrades-first,17,1,106.1,23,bought line 4
+upgrades-first,17,1,146.1,23,bought autodialer level 3
+upgrades-first,17,1,157.4,31,book done: Main St Shops
+upgrades-first,17,1,169.0,35,book given: Garage Row
+upgrades-first,17,1,223.7,30,bought line 5
+upgrades-first,17,1,261.3,45,bought autodialer level 4
+upgrades-first,17,1,268.5,60,book done: Garage Row
+upgrades-first,17,1,275.0,70,book given: Medical Plaza
+upgrades-first,17,1,334.8,4,bought book: Harbor Front
+upgrades-first,17,1,373.8,310,book done: Medical Plaza
+upgrades-first,17,1,467.2,1466,book done: Harbor Front
+upgrades-first,17,1,467.3,1466,floor done
+upgrades-first,18,1,62.9,2,bought line 2
+upgrades-first,18,1,97.6,53,bought autodialer level 1
+upgrades-first,18,1,110.8,1,bought line 3
+upgrades-first,18,1,128.2,23,bought autodialer level 2
+upgrades-first,18,1,180.6,59,book done: Main St Shops
+upgrades-first,18,1,181.0,59,book given: Garage Row
+upgrades-first,18,1,192.9,34,bought line 4
+upgrades-first,18,1,197.0,19,bought autodialer level 3
+upgrades-first,18,1,282.1,204,book done: Garage Row
+upgrades-first,18,1,283.0,204,book given: Medical Plaza
+upgrades-first,18,1,307.4,0,bought line 5
+upgrades-first,18,1,320.2,38,bought autodialer level 4
+upgrades-first,18,1,378.7,398,book done: Medical Plaza
+upgrades-first,18,1,387.0,404,book given: Harbor Front
+upgrades-first,18,1,486.0,1276,book done: Harbor Front
+upgrades-first,18,1,486.0,1276,floor done
+upgrades-first,19,1,10.2,34,bought line 2
+upgrades-first,19,1,10.2,9,bought autodialer level 1
+upgrades-first,19,1,64.7,45,bought line 3
+upgrades-first,19,1,69.0,59,bought autodialer level 2
+upgrades-first,19,1,98.0,31,bought line 4
+upgrades-first,19,1,114.0,3,bought autodialer level 3
+upgrades-first,19,1,140.4,91,book done: Main St Shops
+upgrades-first,19,1,151.0,95,book given: Garage Row
+upgrades-first,19,1,196.5,0,bought line 5
+upgrades-first,19,1,248.3,155,book done: Garage Row
+upgrades-first,19,1,249.0,155,book given: Medical Plaza
+upgrades-first,19,1,269.8,95,bought autodialer level 4
+upgrades-first,19,1,340.8,471,book done: Medical Plaza
+upgrades-first,19,1,348.0,477,book given: Harbor Front
+upgrades-first,19,1,450.0,1341,book done: Harbor Front
+upgrades-first,19,1,450.0,1341,floor done
+upgrades-first,20,1,19.5,38,bought line 2
+upgrades-first,20,1,19.5,13,bought autodialer level 1
+upgrades-first,20,1,32.5,17,bought line 3
+upgrades-first,20,1,55.2,39,bought autodialer level 2
+upgrades-first,20,1,81.2,7,bought line 4
+upgrades-first,20,1,108.5,51,bought autodialer level 3
+upgrades-first,20,1,131.7,187,book done: Main St Shops
+upgrades-first,20,1,491.0,149,book given: Garage Row
+upgrades-first,20,1,507.1,9,bought line 5
+upgrades-first,20,1,543.4,19,bought autodialer level 4
+upgrades-first,20,1,581.5,324,book done: Garage Row
+upgrades-first,20,1,582.0,324,book given: Medical Plaza
+upgrades-first,20,1,633.5,12,bought book: Harbor Front
+upgrades-first,20,1,672.5,438,book done: Medical Plaza
+upgrades-first,20,1,773.6,1334,book done: Harbor Front
+upgrades-first,20,1,773.6,1334,floor done
+upgrades-first,1,2,19.6,0,bought line 2
+upgrades-first,1,2,29.2,310,bought autodialer level 1
+upgrades-first,1,2,29.2,250,bought line 3
+upgrades-first,1,2,29.2,200,bought autodialer level 2
+upgrades-first,1,2,29.2,80,bought line 4
+upgrades-first,1,2,41.5,330,bought autodialer level 3
+upgrades-first,1,2,41.5,90,bought line 5
+upgrades-first,1,2,42.2,225,bought autodialer level 4
+upgrades-first,1,2,80.0,710,book done: Midtown Towers
+upgrades-first,1,2,80.0,260,bought book: Union Exchange
+upgrades-first,1,2,139.7,2438,book done: Union Exchange
+upgrades-first,1,2,139.7,1338,bought book: Northgate Holdings
+upgrades-first,1,2,215.3,2586,book done: Northgate Holdings
+upgrades-first,1,2,215.3,2586,floor done
+upgrades-first,2,2,11.9,0,bought line 2
+upgrades-first,2,2,32.4,5,bought autodialer level 1
+upgrades-first,2,2,44.4,295,bought line 3
+upgrades-first,2,2,44.4,245,bought autodialer level 2
+upgrades-first,2,2,44.4,125,bought line 4
+upgrades-first,2,2,44.4,25,bought autodialer level 3
+upgrades-first,2,2,69.8,210,bought line 5
+upgrades-first,2,2,69.8,10,bought autodialer level 4
+upgrades-first,2,2,81.9,390,book done: Midtown Towers
+upgrades-first,2,2,93.0,405,book given: Union Exchange
+upgrades-first,2,2,161.2,801,book done: Union Exchange
+upgrades-first,2,2,166.0,819,book given: Northgate Holdings
+upgrades-first,2,2,237.5,3267,book done: Northgate Holdings
+upgrades-first,2,2,237.5,3267,floor done
+upgrades-first,3,2,19.4,0,bought line 2
+upgrades-first,3,2,36.0,5,bought autodialer level 1
+upgrades-first,3,2,48.0,295,bought line 3
+upgrades-first,3,2,48.0,245,bought autodialer level 2
+upgrades-first,3,2,48.0,125,bought line 4
+upgrades-first,3,2,48.0,25,bought autodialer level 3
+upgrades-first,3,2,88.9,205,book done: Midtown Towers
+upgrades-first,3,2,89.0,205,book given: Union Exchange
+upgrades-first,3,2,98.0,1,bought line 5
+upgrades-first,3,2,141.7,17,bought autodialer level 4
+upgrades-first,3,2,156.3,1025,book done: Union Exchange
+upgrades-first,3,2,165.0,1043,book given: Northgate Holdings
+upgrades-first,3,2,239.5,2851,book done: Northgate Holdings
+upgrades-first,3,2,239.5,2851,floor done
+upgrades-first,4,2,12.3,0,bought line 2
+upgrades-first,4,2,29.4,5,bought autodialer level 1
+upgrades-first,4,2,42.1,295,bought line 3
+upgrades-first,4,2,42.1,245,bought autodialer level 2
+upgrades-first,4,2,42.1,125,bought line 4
+upgrades-first,4,2,42.1,25,bought autodialer level 3
+upgrades-first,4,2,70.2,225,bought line 5
+upgrades-first,4,2,70.2,25,bought autodialer level 4
+upgrades-first,4,2,86.3,420,book done: Midtown Towers
+upgrades-first,4,2,96.0,435,book given: Union Exchange
+upgrades-first,4,2,164.5,2649,book done: Union Exchange
+upgrades-first,4,2,164.5,1549,bought book: Northgate Holdings
+upgrades-first,4,2,249.8,4743,book done: Northgate Holdings
+upgrades-first,4,2,249.8,4743,floor done
+upgrades-first,5,2,18.2,0,bought line 2
+upgrades-first,5,2,33.8,5,bought autodialer level 1
+upgrades-first,5,2,59.0,5,bought line 3
+upgrades-first,5,2,73.5,0,bought autodialer level 2
+upgrades-first,5,2,113.0,120,book done: Midtown Towers
+upgrades-first,5,2,113.0,0,bought line 4
+upgrades-first,5,2,113.0,0,book given: Union Exchange
+upgrades-first,5,2,138.4,440,bought autodialer level 3
+upgrades-first,5,2,138.4,200,bought line 5
+upgrades-first,5,2,138.4,0,bought autodialer level 4
+upgrades-first,5,2,181.8,270,book done: Union Exchange
+upgrades-first,5,2,187.0,288,book given: Northgate Holdings
+upgrades-first,5,2,262.9,838,book done: Northgate Holdings
+upgrades-first,5,2,262.9,838,floor done
+upgrades-first,6,2,15.8,0,bought line 2
+upgrades-first,6,2,37.6,5,bought autodialer level 1
+upgrades-first,6,2,63.6,5,bought line 3
+upgrades-first,6,2,81.1,0,bought autodialer level 2
+upgrades-first,6,2,111.3,105,book done: Midtown Towers
+upgrades-first,6,2,112.0,105,book given: Union Exchange
+upgrades-first,6,2,120.8,3,bought line 4
+upgrades-first,6,2,145.9,461,bought autodialer level 3
+upgrades-first,6,2,145.9,221,bought line 5
+upgrades-first,6,2,145.9,21,bought autodialer level 4
+upgrades-first,6,2,178.5,255,book done: Union Exchange
+upgrades-first,6,2,190.0,273,book given: Northgate Holdings
+upgrades-first,6,2,268.5,1485,book done: Northgate Holdings
+upgrades-first,6,2,268.5,1485,floor done
+upgrades-first,7,2,21.0,0,bought line 2
+upgrades-first,7,2,40.4,5,bought autodialer level 1
+upgrades-first,7,2,70.9,5,bought line 3
+upgrades-first,7,2,72.5,290,bought autodialer level 2
+upgrades-first,7,2,72.5,170,bought line 4
+upgrades-first,7,2,72.5,70,bought autodialer level 3
+upgrades-first,7,2,109.1,205,book done: Midtown Towers
+upgrades-first,7,2,110.0,205,book given: Union Exchange
+upgrades-first,7,2,123.1,1,bought line 5
+upgrades-first,7,2,159.8,17,bought autodialer level 4
+upgrades-first,7,2,176.8,107,book done: Union Exchange
+upgrades-first,7,2,189.0,143,book given: Northgate Holdings
+upgrades-first,7,2,259.2,2613,book done: Northgate Holdings
+upgrades-first,7,2,259.2,2613,floor done
+upgrades-first,8,2,16.4,0,bought line 2
+upgrades-first,8,2,35.2,5,bought autodialer level 1
+upgrades-first,8,2,48.0,295,bought line 3
+upgrades-first,8,2,48.0,245,bought autodialer level 2
+upgrades-first,8,2,48.0,125,bought line 4
+upgrades-first,8,2,48.0,25,bought autodialer level 3
+upgrades-first,8,2,76.0,225,bought line 5
+upgrades-first,8,2,76.0,25,bought autodialer level 4
+upgrades-first,8,2,89.6,100,book done: Midtown Towers
+upgrades-first,8,2,90.0,100,book given: Union Exchange
+upgrades-first,8,2,151.6,1378,book done: Union Exchange
+upgrades-first,8,2,151.6,278,bought book: Northgate Holdings
+upgrades-first,8,2,232.9,890,book done: Northgate Holdings
+upgrades-first,8,2,233.0,890,floor done
+upgrades-first,9,2,19.1,0,bought line 2
+upgrades-first,9,2,36.2,5,bought autodialer level 1
+upgrades-first,9,2,50.1,310,bought line 3
+upgrades-first,9,2,50.1,260,bought autodialer level 2
+upgrades-first,9,2,50.1,140,bought line 4
+upgrades-first,9,2,50.1,40,bought autodialer level 3
+upgrades-first,9,2,80.6,255,bought line 5
+upgrades-first,9,2,80.6,55,bought autodialer level 4
+upgrades-first,9,2,93.7,115,book done: Midtown Towers
+upgrades-first,9,2,102.0,130,book given: Union Exchange
+upgrades-first,9,2,164.5,454,book done: Union Exchange
+upgrades-first,9,2,168.0,472,book given: Northgate Holdings
+upgrades-first,9,2,248.9,1728,book done: Northgate Holdings
+upgrades-first,9,2,249.0,1728,floor done
+upgrades-first,10,2,10.4,305,bought line 2
+upgrades-first,10,2,10.4,280,bought autodialer level 1
+upgrades-first,10,2,10.4,220,bought line 3
+upgrades-first,10,2,10.4,170,bought autodialer level 2
+upgrades-first,10,2,10.4,50,bought line 4
+upgrades-first,10,2,26.3,10,bought autodialer level 3
+upgrades-first,10,2,37.6,135,bought line 5
+upgrades-first,10,2,54.6,10,bought autodialer level 4
+upgrades-first,10,2,76.0,420,book done: Midtown Towers
+upgrades-first,10,2,83.0,435,book given: Union Exchange
+upgrades-first,10,2,145.6,2145,book done: Union Exchange
+upgrades-first,10,2,145.6,1045,bought book: Northgate Holdings
+upgrades-first,10,2,225.4,2337,book done: Northgate Holdings
+upgrades-first,10,2,225.4,2337,floor done
+upgrades-first,11,2,22.5,0,bought line 2
+upgrades-first,11,2,37.5,5,bought autodialer level 1
+upgrades-first,11,2,62.8,5,bought line 3
+upgrades-first,11,2,76.2,0,bought autodialer level 2
+upgrades-first,11,2,113.0,425,book done: Midtown Towers
+upgrades-first,11,2,113.0,305,bought line 4
+upgrades-first,11,2,113.0,205,bought autodialer level 3
+upgrades-first,11,2,113.0,205,book given: Union Exchange
+upgrades-first,11,2,126.3,1,bought line 5
+upgrades-first,11,2,154.4,395,bought autodialer level 4
+upgrades-first,11,2,179.4,1475,book done: Union Exchange
+upgrades-first,11,2,179.4,375,bought book: Northgate Holdings
+upgrades-first,11,2,254.6,2819,book done: Northgate Holdings
+upgrades-first,11,2,254.6,2819,floor done
+upgrades-first,12,2,15.9,0,bought line 2
+upgrades-first,12,2,36.1,5,bought autodialer level 1
+upgrades-first,12,2,62.2,5,bought line 3
+upgrades-first,12,2,77.3,0,bought autodialer level 2
+upgrades-first,12,2,111.5,75,book done: Midtown Towers
+upgrades-first,12,2,112.0,75,book given: Union Exchange
+upgrades-first,12,2,122.3,9,bought line 4
+upgrades-first,12,2,130.7,377,bought autodialer level 3
+upgrades-first,12,2,130.7,137,bought line 5
+upgrades-first,12,2,139.5,9,bought autodialer level 4
+upgrades-first,12,2,185.9,1611,book done: Union Exchange
+upgrades-first,12,2,185.9,511,bought book: Northgate Holdings
+upgrades-first,12,2,258.4,2999,book done: Northgate Holdings
+upgrades-first,12,2,258.4,2999,floor done
+upgrades-first,13,2,19.7,320,bought line 2
+upgrades-first,13,2,19.7,295,bought autodialer level 1
+upgrades-first,13,2,19.7,235,bought line 3
+upgrades-first,13,2,19.7,185,bought autodialer level 2
+upgrades-first,13,2,19.7,65,bought line 4
+upgrades-first,13,2,33.3,10,bought autodialer level 3
+upgrades-first,13,2,80.2,190,book done: Midtown Towers
+upgrades-first,13,2,81.0,190,book given: Union Exchange
+upgrades-first,13,2,93.1,4,bought line 5
+upgrades-first,13,2,104.0,326,bought autodialer level 4
+upgrades-first,13,2,148.7,1928,book done: Union Exchange
+upgrades-first,13,2,148.7,828,bought book: Northgate Holdings
+upgrades-first,13,2,230.2,2742,book done: Northgate Holdings
+upgrades-first,13,2,230.2,2742,floor done
+upgrades-first,14,2,20.0,0,bought line 2
+upgrades-first,14,2,36.4,5,bought autodialer level 1
+upgrades-first,14,2,48.9,280,bought line 3
+upgrades-first,14,2,48.9,230,bought autodialer level 2
+upgrades-first,14,2,48.9,110,bought line 4
+upgrades-first,14,2,48.9,10,bought autodialer level 3
+upgrades-first,14,2,61.0,150,bought line 5
+upgrades-first,14,2,74.7,330,bought autodialer level 4
+upgrades-first,14,2,88.4,420,book done: Midtown Towers
+upgrades-first,14,2,99.7,305,bought book: Union Exchange
+upgrades-first,14,2,163.0,2537,book done: Union Exchange
+upgrades-first,14,2,163.0,1437,bought book: Northgate Holdings
+upgrades-first,14,2,233.1,3263,book done: Northgate Holdings
+upgrades-first,14,2,233.1,3263,floor done
+upgrades-first,15,2,11.5,305,bought line 2
+upgrades-first,15,2,11.5,280,bought autodialer level 1
+upgrades-first,15,2,11.5,220,bought line 3
+upgrades-first,15,2,11.5,170,bought autodialer level 2
+upgrades-first,15,2,11.5,50,bought line 4
+upgrades-first,15,2,23.7,300,bought autodialer level 3
+upgrades-first,15,2,23.7,60,bought line 5
+upgrades-first,15,2,52.7,10,bought autodialer level 4
+upgrades-first,15,2,75.7,100,book done: Midtown Towers
+upgrades-first,15,2,79.0,115,book given: Union Exchange
+upgrades-first,15,2,135.8,1375,book done: Union Exchange
+upgrades-first,15,2,135.8,275,bought book: Northgate Holdings
+upgrades-first,15,2,209.6,1509,book done: Northgate Holdings
+upgrades-first,15,2,209.6,1509,floor done
+upgrades-first,16,2,17.3,0,bought line 2
+upgrades-first,16,2,31.1,5,bought autodialer level 1
+upgrades-first,16,2,57.9,5,bought line 3
+upgrades-first,16,2,69.9,0,bought autodialer level 2
+upgrades-first,16,2,113.3,425,book done: Midtown Towers
+upgrades-first,16,2,113.4,305,bought line 4
+upgrades-first,16,2,113.4,205,bought autodialer level 3
+upgrades-first,16,2,114.0,205,book given: Union Exchange
+upgrades-first,16,2,124.5,1,bought line 5
+upgrades-first,16,2,128.8,287,bought autodialer level 4
+upgrades-first,16,2,185.0,1547,book done: Union Exchange
+upgrades-first,16,2,185.0,447,bought book: Northgate Holdings
+upgrades-first,16,2,263.2,2317,book done: Northgate Holdings
+upgrades-first,16,2,263.2,2317,floor done
+upgrades-first,17,2,22.1,0,bought line 2
+upgrades-first,17,2,40.1,5,bought autodialer level 1
+upgrades-first,17,2,51.4,295,bought line 3
+upgrades-first,17,2,51.4,245,bought autodialer level 2
+upgrades-first,17,2,51.4,125,bought line 4
+upgrades-first,17,2,51.4,25,bought autodialer level 3
+upgrades-first,17,2,83.9,225,bought line 5
+upgrades-first,17,2,83.9,25,bought autodialer level 4
+upgrades-first,17,2,90.3,55,book done: Midtown Towers
+upgrades-first,17,2,95.0,70,book given: Union Exchange
+upgrades-first,17,2,156.1,880,book done: Union Exchange
+upgrades-first,17,2,167.0,898,book given: Northgate Holdings
+upgrades-first,17,2,239.4,2750,book done: Northgate Holdings
+upgrades-first,17,2,239.4,2750,floor done
+upgrades-first,18,2,15.5,0,bought line 2
+upgrades-first,18,2,30.2,5,bought autodialer level 1
+upgrades-first,18,2,60.1,325,bought line 3
+upgrades-first,18,2,60.1,275,bought autodialer level 2
+upgrades-first,18,2,60.1,155,bought line 4
+upgrades-first,18,2,60.1,55,bought autodialer level 3
+upgrades-first,18,2,86.6,225,bought line 5
+upgrades-first,18,2,86.6,25,bought autodialer level 4
+upgrades-first,18,2,100.7,100,book done: Midtown Towers
+upgrades-first,18,2,105.0,130,book given: Union Exchange
+upgrades-first,18,2,167.2,958,book done: Union Exchange
+upgrades-first,18,2,176.0,994,book given: Northgate Holdings
+upgrades-first,18,2,251.3,2890,book done: Northgate Holdings
+upgrades-first,18,2,251.3,2890,floor done
+upgrades-first,19,2,24.5,0,bought line 2
+upgrades-first,19,2,41.4,5,bought autodialer level 1
+upgrades-first,19,2,64.0,5,bought line 3
+upgrades-first,19,2,79.4,305,bought autodialer level 2
+upgrades-first,19,2,79.4,185,bought line 4
+upgrades-first,19,2,79.4,85,bought autodialer level 3
+upgrades-first,19,2,89.6,225,bought line 5
+upgrades-first,19,2,89.6,25,bought autodialer level 4
+upgrades-first,19,2,105.2,85,book done: Midtown Towers
+upgrades-first,19,2,115.0,420,book given: Union Exchange
+upgrades-first,19,2,173.0,1230,book done: Union Exchange
+upgrades-first,19,2,173.0,130,bought book: Northgate Holdings
+upgrades-first,19,2,244.6,2644,book done: Northgate Holdings
+upgrades-first,19,2,244.6,2644,floor done
+upgrades-first,20,2,17.6,320,bought line 2
+upgrades-first,20,2,17.6,295,bought autodialer level 1
+upgrades-first,20,2,17.6,235,bought line 3
+upgrades-first,20,2,17.6,185,bought autodialer level 2
+upgrades-first,20,2,17.6,65,bought line 4
+upgrades-first,20,2,27.5,300,bought autodialer level 3
+upgrades-first,20,2,27.5,60,bought line 5
+upgrades-first,20,2,57.6,10,bought autodialer level 4
+upgrades-first,20,2,74.8,1030,book done: Midtown Towers
+upgrades-first,20,2,74.8,580,bought book: Union Exchange
+upgrades-first,20,2,143.0,2791,book done: Union Exchange
+upgrades-first,20,2,143.0,1691,bought book: Northgate Holdings
+upgrades-first,20,2,219.3,3561,book done: Northgate Holdings
+upgrades-first,20,2,219.3,3561,floor done
+upgrades-first,1,3,8.8,0,bought line 2
+upgrades-first,1,3,22.6,5,bought autodialer level 1
+upgrades-first,1,3,35.0,905,bought line 3
+upgrades-first,1,3,35.0,855,bought autodialer level 2
+upgrades-first,1,3,35.0,735,bought line 4
+upgrades-first,1,3,35.0,635,bought autodialer level 3
+upgrades-first,1,3,35.0,395,bought line 5
+upgrades-first,1,3,35.0,195,bought autodialer level 4
+upgrades-first,1,3,51.9,1275,book done: Corner Offices
+upgrades-first,1,3,51.9,725,bought book: The Board
+upgrades-first,1,3,90.7,2585,book done: The Board
+upgrades-first,1,3,90.7,1235,bought book: Private Lines
+upgrades-first,1,3,140.8,2075,book done: Private Lines
+upgrades-first,1,3,140.8,2075,floor done
+upgrades-first,2,3,6.2,0,bought line 2
+upgrades-first,2,3,11.9,5,bought autodialer level 1
+upgrades-first,2,3,21.4,5,bought line 3
+upgrades-first,2,3,32.5,15,bought autodialer level 2
+upgrades-first,2,3,49.5,15,bought line 4
+upgrades-first,2,3,62.0,45,book done: Corner Offices
+upgrades-first,2,3,63.0,45,book given: The Board
+upgrades-first,2,3,72.7,1285,bought autodialer level 3
+upgrades-first,2,3,72.7,1045,bought line 5
+upgrades-first,2,3,72.7,845,bought autodialer level 4
+upgrades-first,2,3,105.3,2665,book done: The Board
+upgrades-first,2,3,105.4,1315,bought book: Private Lines
+upgrades-first,2,3,149.9,2155,book done: Private Lines
+upgrades-first,2,3,149.9,2155,floor done
+upgrades-first,3,3,8.7,0,bought line 2
+upgrades-first,3,3,19.4,5,bought autodialer level 1
+upgrades-first,3,3,32.5,5,bought line 3
+upgrades-first,3,3,43.9,15,bought autodialer level 2
+upgrades-first,3,3,44.9,825,bought line 4
+upgrades-first,3,3,44.9,725,bought autodialer level 3
+upgrades-first,3,3,44.9,485,bought line 5
+upgrades-first,3,3,44.9,285,bought autodialer level 4
+upgrades-first,3,3,60.0,405,book done: Corner Offices
+upgrades-first,3,3,70.0,435,book given: The Board
+upgrades-first,3,3,110.8,4815,book done: The Board
+upgrades-first,3,3,110.8,3465,bought book: Private Lines
+upgrades-first,3,3,163.0,9195,book done: Private Lines
+upgrades-first,3,3,163.0,9195,floor done
+upgrades-first,4,3,6.0,0,bought line 2
+upgrades-first,4,3,15.4,5,bought autodialer level 1
+upgrades-first,4,3,26.3,5,bought line 3
+upgrades-first,4,3,42.3,15,bought autodialer level 2
+upgrades-first,4,3,64.8,15,bought line 4
+upgrades-first,4,3,72.0,45,book done: Corner Offices
+upgrades-first,4,3,72.0,45,book given: The Board
+upgrades-first,4,3,85.1,25,bought autodialer level 3
+upgrades-first,4,3,99.6,1245,bought line 5
+upgrades-first,4,3,99.6,1045,bought autodialer level 4
+upgrades-first,4,3,122.9,1365,book done: The Board
+upgrades-first,4,3,122.9,15,bought book: Private Lines
+upgrades-first,4,3,171.0,805,book done: Private Lines
+upgrades-first,4,3,171.1,805,floor done
+upgrades-first,5,3,10.7,0,bought line 2
+upgrades-first,5,3,21.3,5,bought autodialer level 1
+upgrades-first,5,3,32.0,5,bought line 3
+upgrades-first,5,3,43.0,15,bought autodialer level 2
+upgrades-first,5,3,68.4,15,bought line 4
+upgrades-first,5,3,71.0,45,book done: Corner Offices
+upgrades-first,5,3,71.0,45,book given: The Board
+upgrades-first,5,3,79.0,25,bought autodialer level 3
+upgrades-first,5,3,96.2,25,bought line 5
+upgrades-first,5,3,110.8,1285,bought autodialer level 4
+upgrades-first,5,3,121.2,1365,book done: The Board
+upgrades-first,5,3,121.2,15,bought book: Private Lines
+upgrades-first,5,3,165.4,895,book done: Private Lines
+upgrades-first,5,3,165.4,895,floor done
+upgrades-first,6,3,5.8,0,bought line 2
+upgrades-first,6,3,18.8,5,bought autodialer level 1
+upgrades-first,6,3,29.0,5,bought line 3
+upgrades-first,6,3,45.1,15,bought autodialer level 2
+upgrades-first,6,3,47.1,825,bought line 4
+upgrades-first,6,3,47.1,725,bought autodialer level 3
+upgrades-first,6,3,47.1,485,bought line 5
+upgrades-first,6,3,47.1,285,bought autodialer level 4
+upgrades-first,6,3,59.1,1305,book done: Corner Offices
+upgrades-first,6,3,59.1,755,bought book: The Board
+upgrades-first,6,3,101.0,1315,book done: The Board
+upgrades-first,6,3,110.9,5,bought book: Private Lines
+upgrades-first,6,3,154.1,2605,book done: Private Lines
+upgrades-first,6,3,154.2,2605,floor done
+upgrades-first,7,3,10.7,0,bought line 2
+upgrades-first,7,3,21.0,5,bought autodialer level 1
+upgrades-first,7,3,32.1,5,bought line 3
+upgrades-first,7,3,48.8,15,bought autodialer level 2
+upgrades-first,7,3,64.7,15,bought line 4
+upgrades-first,7,3,78.6,75,book done: Corner Offices
+upgrades-first,7,3,79.0,75,book given: The Board
+upgrades-first,7,3,86.8,15,bought autodialer level 3
+upgrades-first,7,3,104.0,15,bought line 5
+upgrades-first,7,3,117.4,15,bought autodialer level 4
+upgrades-first,7,3,128.8,55,book done: The Board
+upgrades-first,7,3,129.0,55,book given: Private Lines
+upgrades-first,7,3,166.2,755,book done: Private Lines
+upgrades-first,7,3,166.2,755,floor done
+upgrades-first,8,3,7.5,0,bought line 2
+upgrades-first,8,3,16.4,5,bought autodialer level 1
+upgrades-first,8,3,25.1,5,bought line 3
+upgrades-first,8,3,33.1,885,bought autodialer level 2
+upgrades-first,8,3,33.1,765,bought line 4
+upgrades-first,8,3,33.1,665,bought autodialer level 3
+upgrades-first,8,3,33.1,425,bought line 5
+upgrades-first,8,3,33.1,225,bought autodialer level 4
+upgrades-first,8,3,57.2,435,book done: Corner Offices
+upgrades-first,8,3,58.0,435,book given: The Board
+upgrades-first,8,3,100.3,2255,book done: The Board
+upgrades-first,8,3,100.3,905,bought book: Private Lines
+upgrades-first,8,3,148.6,5345,book done: Private Lines
+upgrades-first,8,3,148.6,5345,floor done
+upgrades-first,9,3,13.8,0,bought line 2
+upgrades-first,9,3,22.2,5,bought autodialer level 1
+upgrades-first,9,3,32.9,5,bought line 3
+upgrades-first,9,3,43.8,15,bought autodialer level 2
+upgrades-first,9,3,67.9,15,bought line 4
+upgrades-first,9,3,71.5,45,book done: Corner Offices
+upgrades-first,9,3,72.0,45,book given: The Board
+upgrades-first,9,3,84.0,25,bought autodialer level 3
+upgrades-first,9,3,84.2,1125,bought line 5
+upgrades-first,9,3,84.2,925,bought autodialer level 4
+upgrades-first,9,3,113.0,1285,book done: The Board
+upgrades-first,9,3,125.0,1325,book given: Private Lines
+upgrades-first,9,3,167.5,2075,book done: Private Lines
+upgrades-first,9,3,167.5,2075,floor done
+upgrades-first,10,3,8.9,0,bought line 2
+upgrades-first,10,3,15.8,5,bought autodialer level 1
+upgrades-first,10,3,27.0,5,bought line 3
+upgrades-first,10,3,40.5,15,bought autodialer level 2
+upgrades-first,10,3,53.0,855,bought line 4
+upgrades-first,10,3,53.0,755,bought autodialer level 3
+upgrades-first,10,3,53.0,515,bought line 5
+upgrades-first,10,3,53.0,315,bought autodialer level 4
+upgrades-first,10,3,65.8,465,book done: Corner Offices
+upgrades-first,10,3,74.0,495,book given: The Board
+upgrades-first,10,3,117.6,2355,book done: The Board
+upgrades-first,10,3,117.7,1005,bought book: Private Lines
+upgrades-first,10,3,171.0,3645,book done: Private Lines
+upgrades-first,10,3,171.0,3645,floor done
+upgrades-first,11,3,10.7,0,bought line 2
+upgrades-first,11,3,19.4,5,bought autodialer level 1
+upgrades-first,11,3,32.6,5,bought line 3
+upgrades-first,11,3,45.9,15,bought autodialer level 2
+upgrades-first,11,3,59.8,15,bought line 4
+upgrades-first,11,3,73.5,75,book done: Corner Offices
+upgrades-first,11,3,74.0,75,book given: The Board
+upgrades-first,11,3,84.9,15,bought autodialer level 3
+upgrades-first,11,3,86.4,1115,bought line 5
+upgrades-first,11,3,86.4,915,bought autodialer level 4
+upgrades-first,11,3,116.9,2655,book done: The Board
+upgrades-first,11,3,116.9,1305,bought book: Private Lines
+upgrades-first,11,3,158.8,3885,book done: Private Lines
+upgrades-first,11,3,158.8,3885,floor done
+upgrades-first,12,3,6.6,0,bought line 2
+upgrades-first,12,3,12.8,5,bought autodialer level 1
+upgrades-first,12,3,21.5,5,bought line 3
+upgrades-first,12,3,35.6,915,bought autodialer level 2
+upgrades-first,12,3,35.6,795,bought line 4
+upgrades-first,12,3,35.6,695,bought autodialer level 3
+upgrades-first,12,3,35.6,455,bought line 5
+upgrades-first,12,3,35.6,255,bought autodialer level 4
+upgrades-first,12,3,49.6,405,book done: Corner Offices
+upgrades-first,12,3,58.0,435,book given: The Board
+upgrades-first,12,3,97.5,955,book done: The Board
+upgrades-first,12,3,98.0,955,book given: Private Lines
+upgrades-first,12,3,139.7,5255,book done: Private Lines
+upgrades-first,12,3,139.7,5255,floor done
+upgrades-first,13,3,13.8,0,bought line 2
+upgrades-first,13,3,24.5,5,bought autodialer level 1
+upgrades-first,13,3,33.3,5,bought line 3
+upgrades-first,13,3,45.2,15,bought autodialer level 2
+upgrades-first,13,3,72.9,135,book done: Corner Offices
+upgrades-first,13,3,72.9,15,bought line 4
+upgrades-first,13,3,73.0,15,book given: The Board
+upgrades-first,13,3,83.7,35,bought autodialer level 3
+upgrades-first,13,3,101.5,35,bought line 5
+upgrades-first,13,3,126.3,235,book done: The Board
+upgrades-first,13,3,126.3,35,bought autodialer level 4
+upgrades-first,13,3,127.0,35,book given: Private Lines
+upgrades-first,13,3,168.1,785,book done: Private Lines
+upgrades-first,13,3,168.2,785,floor done
+upgrades-first,14,3,9.0,0,bought line 2
+upgrades-first,14,3,20.0,5,bought autodialer level 1
+upgrades-first,14,3,33.2,5,bought line 3
+upgrades-first,14,3,38.1,885,bought autodialer level 2
+upgrades-first,14,3,38.1,765,bought line 4
+upgrades-first,14,3,38.1,665,bought autodialer level 3
+upgrades-first,14,3,38.1,425,bought line 5
+upgrades-first,14,3,38.1,225,bought autodialer level 4
+upgrades-first,14,3,63.7,405,book done: Corner Offices
+upgrades-first,14,3,64.0,405,book given: The Board
+upgrades-first,14,3,106.2,2265,book done: The Board
+upgrades-first,14,3,106.2,915,bought book: Private Lines
+upgrades-first,14,3,150.7,1705,book done: Private Lines
+upgrades-first,14,3,150.7,1705,floor done
+upgrades-first,15,3,11.5,900,bought line 2
+upgrades-first,15,3,11.5,875,bought autodialer level 1
+upgrades-first,15,3,11.5,815,bought line 3
+upgrades-first,15,3,11.5,765,bought autodialer level 2
+upgrades-first,15,3,11.5,645,bought line 4
+upgrades-first,15,3,11.5,545,bought autodialer level 3
+upgrades-first,15,3,11.5,305,bought line 5
+upgrades-first,15,3,11.5,105,bought autodialer level 4
+upgrades-first,15,3,40.4,1335,book done: Corner Offices
+upgrades-first,15,3,40.4,785,bought book: The Board
+upgrades-first,15,3,79.0,2635,book done: The Board
+upgrades-first,15,3,79.0,1285,bought book: Private Lines
+upgrades-first,15,3,128.6,3875,book done: Private Lines
+upgrades-first,15,3,128.7,3875,floor done
+upgrades-first,16,3,8.8,0,bought line 2
+upgrades-first,16,3,17.3,5,bought autodialer level 1
+upgrades-first,16,3,26.1,5,bought line 3
+upgrades-first,16,3,45.1,15,bought autodialer level 2
+upgrades-first,16,3,61.5,15,bought line 4
+upgrades-first,16,3,72.2,45,book done: Corner Offices
+upgrades-first,16,3,73.0,45,book given: The Board
+upgrades-first,16,3,86.1,25,bought autodialer level 3
+upgrades-first,16,3,102.2,25,bought line 5
+upgrades-first,16,3,114.0,1205,bought autodialer level 4
+upgrades-first,16,3,124.4,2665,book done: The Board
+upgrades-first,16,3,124.4,1315,bought book: Private Lines
+upgrades-first,16,3,173.0,5795,book done: Private Lines
+upgrades-first,16,3,173.0,5795,floor done
+upgrades-first,17,3,11.3,0,bought line 2
+upgrades-first,17,3,22.1,5,bought autodialer level 1
+upgrades-first,17,3,34.4,905,bought line 3
+upgrades-first,17,3,34.4,855,bought autodialer level 2
+upgrades-first,17,3,34.4,735,bought line 4
+upgrades-first,17,3,34.4,635,bought autodialer level 3
+upgrades-first,17,3,34.4,395,bought line 5
+upgrades-first,17,3,34.4,195,bought autodialer level 4
+upgrades-first,17,3,61.1,2235,book done: Corner Offices
+upgrades-first,17,3,61.1,1685,bought book: The Board
+upgrades-first,17,3,103.1,6175,book done: The Board
+upgrades-first,17,3,103.1,4825,bought book: Private Lines
+upgrades-first,17,3,151.4,7465,book done: Private Lines
+upgrades-first,17,3,151.4,7465,floor done
+upgrades-first,18,3,8.7,0,bought line 2
+upgrades-first,18,3,15.5,5,bought autodialer level 1
+upgrades-first,18,3,24.2,5,bought line 3
+upgrades-first,18,3,40.3,15,bought autodialer level 2
+upgrades-first,18,3,52.3,855,bought line 4
+upgrades-first,18,3,52.3,755,bought autodialer level 3
+upgrades-first,18,3,52.3,515,bought line 5
+upgrades-first,18,3,52.3,315,bought autodialer level 4
+upgrades-first,18,3,63.4,435,book done: Corner Offices
+upgrades-first,18,3,75.0,465,book given: The Board
+upgrades-first,18,3,120.0,3625,book done: The Board
+upgrades-first,18,3,120.0,2275,bought book: Private Lines
+upgrades-first,18,3,169.2,3115,book done: Private Lines
+upgrades-first,18,3,169.2,3115,floor done
+upgrades-first,19,3,10.7,0,bought line 2
+upgrades-first,19,3,21.5,5,bought autodialer level 1
+upgrades-first,19,3,32.2,5,bought line 3
+upgrades-first,19,3,45.0,15,bought autodialer level 2
+upgrades-first,19,3,70.2,135,book done: Corner Offices
+upgrades-first,19,3,70.2,15,bought line 4
+upgrades-first,19,3,71.0,15,book given: The Board
+upgrades-first,19,3,79.5,35,bought autodialer level 3
+upgrades-first,19,3,99.9,35,bought line 5
+upgrades-first,19,3,123.0,235,book done: The Board
+upgrades-first,19,3,123.0,35,bought autodialer level 4
+upgrades-first,19,3,123.0,35,book given: Private Lines
+upgrades-first,19,3,165.3,2585,book done: Private Lines
+upgrades-first,19,3,165.4,2585,floor done
+upgrades-first,20,3,8.5,0,bought line 2
+upgrades-first,20,3,17.6,905,bought autodialer level 1
+upgrades-first,20,3,17.6,845,bought line 3
+upgrades-first,20,3,17.6,795,bought autodialer level 2
+upgrades-first,20,3,17.6,675,bought line 4
+upgrades-first,20,3,17.6,575,bought autodialer level 3
+upgrades-first,20,3,17.6,335,bought line 5
+upgrades-first,20,3,17.6,135,bought autodialer level 4
+upgrades-first,20,3,47.5,1305,book done: Corner Offices
+upgrades-first,20,3,47.5,755,bought book: The Board
+upgrades-first,20,3,94.0,8705,book done: The Board
+upgrades-first,20,3,94.0,7355,bought book: Private Lines
+upgrades-first,20,3,137.2,9985,book done: Private Lines
+upgrades-first,20,3,137.2,9985,floor done
+books-when-dry,1,0,111.8,24,book done: Elm Street
+books-when-dry,1,0,111.8,4,bought book: Oak Avenue
+books-when-dry,1,0,176.0,16,bought line 2
+books-when-dry,1,0,185.6,10,bought autodialer level 1
+books-when-dry,1,0,264.4,19,book done: Oak Avenue
+books-when-dry,1,0,265.0,19,book given: Maple Heights
+books-when-dry,1,0,367.1,21,bought line 3
+books-when-dry,1,0,440.6,37,book done: Maple Heights
+books-when-dry,1,0,441.0,37,book given: Pine Ridge
+books-when-dry,1,0,487.6,41,bought autodialer level 2
+books-when-dry,1,0,511.1,15,bought line 4
+books-when-dry,1,0,545.9,11,bought autodialer level 3
+books-when-dry,1,0,588.9,117,book done: Pine Ridge
+books-when-dry,1,0,589.0,117,floor done
+books-when-dry,2,0,54.3,0,bought line 2
+books-when-dry,2,0,121.8,19,book done: Elm Street
+books-when-dry,2,0,122.0,19,book given: Oak Avenue
+books-when-dry,2,0,170.8,18,bought autodialer level 1
+books-when-dry,2,0,258.2,27,book done: Oak Avenue
+books-when-dry,2,0,259.0,27,book given: Maple Heights
+books-when-dry,2,0,307.5,9,bought line 3
+books-when-dry,2,0,354.9,9,bought autodialer level 2
+books-when-dry,2,0,401.4,87,book done: Maple Heights
+books-when-dry,2,0,402.0,87,book given: Pine Ridge
+books-when-dry,2,0,418.3,15,bought line 4
+books-when-dry,2,0,481.6,25,bought autodialer level 3
+books-when-dry,2,0,543.3,175,book done: Pine Ridge
+books-when-dry,2,0,543.3,175,floor done
+books-when-dry,3,0,65.7,0,bought line 2
+books-when-dry,3,0,90.5,2,book done: Elm Street
+books-when-dry,3,0,91.0,2,book given: Oak Avenue
+books-when-dry,3,0,147.1,0,bought autodialer level 1
+books-when-dry,3,0,249.8,32,book done: Oak Avenue
+books-when-dry,3,0,250.0,32,book given: Maple Heights
+books-when-dry,3,0,259.8,2,bought line 3
+books-when-dry,3,0,310.0,24,bought autodialer level 2
+books-when-dry,3,0,375.7,24,bought book: Pine Ridge
+books-when-dry,3,0,378.6,24,book done: Maple Heights
+books-when-dry,3,0,456.8,22,bought line 4
+books-when-dry,3,0,489.2,18,bought autodialer level 3
+books-when-dry,3,0,524.2,116,book done: Pine Ridge
+books-when-dry,3,0,524.3,116,floor done
+books-when-dry,4,0,73.3,1,bought line 2
+books-when-dry,4,0,102.7,4,book done: Elm Street
+books-when-dry,4,0,103.0,4,book given: Oak Avenue
+books-when-dry,4,0,139.2,1,bought autodialer level 1
+books-when-dry,4,0,198.3,5,bought line 3
+books-when-dry,4,0,259.1,10,book done: Oak Avenue
+books-when-dry,4,0,260.0,10,book given: Maple Heights
+books-when-dry,4,0,286.2,22,bought autodialer level 2
+books-when-dry,4,0,352.4,28,bought line 4
+books-when-dry,4,0,364.9,0,bought book: Pine Ridge
+books-when-dry,4,0,380.6,6,book done: Maple Heights
+books-when-dry,4,0,409.4,0,bought autodialer level 3
+books-when-dry,4,0,475.5,0,bought line 5
+books-when-dry,4,0,510.1,140,book done: Pine Ridge
+books-when-dry,4,0,510.1,140,floor done
+books-when-dry,5,0,105.6,22,book done: Elm Street
+books-when-dry,5,0,105.6,2,bought book: Oak Avenue
+books-when-dry,5,0,155.6,14,bought line 2
+books-when-dry,5,0,196.5,10,bought autodialer level 1
+books-when-dry,5,0,274.8,55,book done: Oak Avenue
+books-when-dry,5,0,274.8,10,bought book: Maple Heights
+books-when-dry,5,0,340.2,28,bought line 3
+books-when-dry,5,0,354.3,14,bought autodialer level 2
+books-when-dry,5,0,414.7,66,book done: Maple Heights
+books-when-dry,5,0,415.0,66,book given: Pine Ridge
+books-when-dry,5,0,457.4,2,bought line 4
+books-when-dry,5,0,554.7,84,book done: Pine Ridge
+books-when-dry,5,0,554.8,84,floor done
+books-when-dry,6,0,67.3,0,bought line 2
+books-when-dry,6,0,111.2,28,book done: Elm Street
+books-when-dry,6,0,111.2,8,bought book: Oak Avenue
+books-when-dry,6,0,131.8,3,bought autodialer level 1
+books-when-dry,6,0,219.8,9,bought book: Maple Heights
+books-when-dry,6,0,251.3,33,book done: Oak Avenue
+books-when-dry,6,0,309.4,1,bought line 3
+books-when-dry,6,0,398.0,53,book done: Maple Heights
+books-when-dry,6,0,398.0,53,book given: Pine Ridge
+books-when-dry,6,0,398.0,3,bought autodialer level 2
+books-when-dry,6,0,448.8,23,bought line 4
+books-when-dry,6,0,495.9,23,bought autodialer level 3
+books-when-dry,6,0,541.3,127,book done: Pine Ridge
+books-when-dry,6,0,541.3,127,floor done
+books-when-dry,7,0,50.5,0,bought line 2
+books-when-dry,7,0,87.9,3,bought autodialer level 1
+books-when-dry,7,0,131.8,6,book done: Elm Street
+books-when-dry,7,0,132.0,6,book given: Oak Avenue
+books-when-dry,7,0,275.7,61,book done: Oak Avenue
+books-when-dry,7,0,275.8,16,bought book: Maple Heights
+books-when-dry,7,0,362.8,20,bought line 3
+books-when-dry,7,0,447.0,72,book done: Maple Heights
+books-when-dry,7,0,448.0,72,book given: Pine Ridge
+books-when-dry,7,0,448.0,22,bought autodialer level 2
+books-when-dry,7,0,485.3,0,bought line 4
+books-when-dry,7,0,572.2,26,bought autodialer level 3
+books-when-dry,7,0,595.6,116,book done: Pine Ridge
+books-when-dry,7,0,595.7,116,floor done
+books-when-dry,8,0,105.9,21,book done: Elm Street
+books-when-dry,8,0,105.9,1,bought book: Oak Avenue
+books-when-dry,8,0,161.1,13,bought line 2
+books-when-dry,8,0,183.6,8,bought autodialer level 1
+books-when-dry,8,0,272.4,37,book done: Oak Avenue
+books-when-dry,8,0,273.0,37,book given: Maple Heights
+books-when-dry,8,0,298.4,15,bought line 3
+books-when-dry,8,0,314.1,3,bought autodialer level 2
+books-when-dry,8,0,388.4,31,bought book: Pine Ridge
+books-when-dry,8,0,407.2,69,book done: Maple Heights
+books-when-dry,8,0,500.9,31,bought line 4
+books-when-dry,8,0,531.5,85,book done: Pine Ridge
+books-when-dry,8,0,531.5,85,floor done
+books-when-dry,9,0,103.2,10,book done: Elm Street
+books-when-dry,9,0,104.0,10,book given: Oak Avenue
+books-when-dry,9,0,171.9,4,bought line 2
+books-when-dry,9,0,196.4,18,bought autodialer level 1
+books-when-dry,9,0,271.1,44,book done: Oak Avenue
+books-when-dry,9,0,272.0,44,book given: Maple Heights
+books-when-dry,9,0,281.1,14,bought line 3
+books-when-dry,9,0,332.4,10,bought autodialer level 2
+books-when-dry,9,0,404.8,70,book done: Maple Heights
+books-when-dry,9,0,405.0,70,book given: Pine Ridge
+books-when-dry,9,0,418.0,36,bought line 4
+books-when-dry,9,0,463.8,0,bought autodialer level 3
+books-when-dry,9,0,535.7,156,book done: Pine Ridge
+books-when-dry,9,0,535.8,156,floor done
+books-when-dry,10,0,71.2,1,bought line 2
+books-when-dry,10,0,108.0,3,book done: Elm Street
+books-when-dry,10,0,108.0,3,book given: Oak Avenue
+books-when-dry,10,0,216.9,8,bought autodialer level 1
+books-when-dry,10,0,293.4,52,book done: Oak Avenue
+books-when-dry,10,0,293.4,7,bought book: Maple Heights
+books-when-dry,10,0,344.4,27,bought line 3
+books-when-dry,10,0,416.1,1,bought autodialer level 2
+books-when-dry,10,0,445.3,41,book done: Maple Heights
+books-when-dry,10,0,446.0,41,book given: Pine Ridge
+books-when-dry,10,0,535.9,1,bought line 4
+books-when-dry,10,0,601.5,83,book done: Pine Ridge
+books-when-dry,10,0,601.5,83,floor done
+books-when-dry,11,0,100.1,5,bought line 2
+books-when-dry,11,0,111.3,6,book done: Elm Street
+books-when-dry,11,0,112.0,6,book given: Oak Avenue
+books-when-dry,11,0,121.5,0,bought autodialer level 1
+books-when-dry,11,0,183.4,3,bought line 3
+books-when-dry,11,0,214.3,0,bought book: Maple Heights
+books-when-dry,11,0,234.9,1,bought autodialer level 2
+books-when-dry,11,0,245.4,32,book done: Oak Avenue
+books-when-dry,11,0,278.1,10,bought line 4
+books-when-dry,11,0,354.2,70,book done: Maple Heights
+books-when-dry,11,0,355.0,70,book given: Pine Ridge
+books-when-dry,11,0,410.4,40,bought autodialer level 3
+books-when-dry,11,0,484.3,80,book done: Pine Ridge
+books-when-dry,11,0,484.3,80,floor done
+books-when-dry,12,0,100.4,21,book done: Elm Street
+books-when-dry,12,0,100.4,1,bought book: Oak Avenue
+books-when-dry,12,0,182.9,16,bought line 2
+books-when-dry,12,0,264.6,0,bought autodialer level 1
+books-when-dry,12,0,291.5,2,book done: Oak Avenue
+books-when-dry,12,0,292.0,2,book given: Maple Heights
+books-when-dry,12,0,348.5,20,bought line 3
+books-when-dry,12,0,360.7,2,bought autodialer level 2
+books-when-dry,12,0,410.3,16,bought book: Pine Ridge
+books-when-dry,12,0,426.2,22,book done: Maple Heights
+books-when-dry,12,0,469.8,0,bought line 4
+books-when-dry,12,0,539.9,14,bought autodialer level 3
+books-when-dry,12,0,566.4,24,book done: Pine Ridge
+books-when-dry,12,0,566.4,24,floor done
+books-when-dry,13,0,58.1,0,bought line 2
+books-when-dry,13,0,117.3,18,book done: Elm Street
+books-when-dry,13,0,118.0,18,book given: Oak Avenue
+books-when-dry,13,0,139.1,13,bought autodialer level 1
+books-when-dry,13,0,270.1,30,book done: Oak Avenue
+books-when-dry,13,0,271.0,30,book given: Maple Heights
+books-when-dry,13,0,340.9,0,bought line 3
+books-when-dry,13,0,356.5,10,bought autodialer level 2
+books-when-dry,13,0,403.1,0,bought book: Pine Ridge
+books-when-dry,13,0,428.1,14,book done: Maple Heights
+books-when-dry,13,0,471.8,36,bought line 4
+books-when-dry,13,0,501.3,0,bought autodialer level 3
+books-when-dry,13,0,548.8,68,book done: Pine Ridge
+books-when-dry,13,0,548.9,68,floor done
+books-when-dry,14,0,66.8,1,bought line 2
+books-when-dry,14,0,99.1,4,bought autodialer level 1
+books-when-dry,14,0,138.1,31,book done: Elm Street
+books-when-dry,14,0,138.1,11,bought book: Oak Avenue
+books-when-dry,14,0,264.2,44,book done: Oak Avenue
+books-when-dry,14,0,265.0,44,book given: Maple Heights
+books-when-dry,14,0,322.0,0,bought line 3
+books-when-dry,14,0,358.6,28,bought autodialer level 2
+books-when-dry,14,0,413.2,76,book done: Maple Heights
+books-when-dry,14,0,414.0,76,book given: Pine Ridge
+books-when-dry,14,0,448.2,10,bought line 4
+books-when-dry,14,0,485.9,10,bought autodialer level 3
+books-when-dry,14,0,549.8,166,book done: Pine Ridge
+books-when-dry,14,0,549.8,166,floor done
+books-when-dry,15,0,31.9,9,bought line 2
+books-when-dry,15,0,106.7,16,book done: Elm Street
+books-when-dry,15,0,107.0,16,book given: Oak Avenue
+books-when-dry,15,0,124.0,11,bought autodialer level 1
+books-when-dry,15,0,194.2,0,bought line 3
+books-when-dry,15,0,249.6,6,book done: Oak Avenue
+books-when-dry,15,0,250.0,6,book given: Maple Heights
+books-when-dry,15,0,293.0,28,bought autodialer level 2
+books-when-dry,15,0,348.3,16,bought line 4
+books-when-dry,15,0,367.1,0,bought book: Pine Ridge
+books-when-dry,15,0,387.6,10,book done: Maple Heights
+books-when-dry,15,0,465.3,28,bought autodialer level 3
+books-when-dry,15,0,518.6,176,book done: Pine Ridge
+books-when-dry,15,0,518.6,176,floor done
+books-when-dry,16,0,126.2,26,book done: Elm Street
+books-when-dry,16,0,126.2,6,bought book: Oak Avenue
+books-when-dry,16,0,187.4,1,bought line 2
+books-when-dry,16,0,221.8,15,bought autodialer level 1
+books-when-dry,16,0,294.8,39,book done: Oak Avenue
+books-when-dry,16,0,296.0,43,book given: Maple Heights
+books-when-dry,16,0,315.0,17,bought line 3
+books-when-dry,16,0,387.1,17,bought autodialer level 2
+books-when-dry,16,0,437.2,37,book done: Maple Heights
+books-when-dry,16,0,438.0,37,book given: Pine Ridge
+books-when-dry,16,0,519.8,35,bought line 4
+books-when-dry,16,0,554.6,1,bought autodialer level 3
+books-when-dry,16,0,581.5,95,book done: Pine Ridge
+books-when-dry,16,0,581.6,95,floor done
+books-when-dry,17,0,117.8,23,book done: Elm Street
+books-when-dry,17,0,117.8,3,bought book: Oak Avenue
+books-when-dry,17,0,176.6,15,bought line 2
+books-when-dry,17,0,230.0,15,bought autodialer level 1
+books-when-dry,17,0,292.1,40,book done: Oak Avenue
+books-when-dry,17,0,293.0,40,book given: Maple Heights
+books-when-dry,17,0,342.6,0,bought line 3
+books-when-dry,17,0,361.6,14,bought autodialer level 2
+books-when-dry,17,0,432.3,74,book done: Maple Heights
+books-when-dry,17,0,433.0,74,book given: Pine Ridge
+books-when-dry,17,0,453.8,2,bought line 4
+books-when-dry,17,0,550.6,30,bought autodialer level 3
+books-when-dry,17,0,583.0,48,book done: Pine Ridge
+books-when-dry,17,0,583.0,48,floor done
+books-when-dry,18,0,97.0,22,book done: Elm Street
+books-when-dry,18,0,97.0,2,bought book: Oak Avenue
+books-when-dry,18,0,143.5,12,bought line 2
+books-when-dry,18,0,166.4,7,bought autodialer level 1
+books-when-dry,18,0,249.8,17,book done: Oak Avenue
+books-when-dry,18,0,250.0,17,book given: Maple Heights
+books-when-dry,18,0,294.2,1,bought line 3
+books-when-dry,18,0,347.9,27,bought autodialer level 2
+books-when-dry,18,0,396.1,41,book done: Maple Heights
+books-when-dry,18,0,397.0,41,book given: Pine Ridge
+books-when-dry,18,0,455.6,25,bought line 4
+books-when-dry,18,0,484.6,23,bought autodialer level 3
+books-when-dry,18,0,534.7,102,book done: Pine Ridge
+books-when-dry,18,0,534.7,102,floor done
+books-when-dry,19,0,109.1,34,book done: Elm Street
+books-when-dry,19,0,109.2,14,bought book: Oak Avenue
+books-when-dry,19,0,122.1,3,bought line 2
+books-when-dry,19,0,164.7,0,bought autodialer level 1
+books-when-dry,19,0,222.2,17,bought book: Maple Heights
+books-when-dry,19,0,262.7,27,book done: Oak Avenue
+books-when-dry,19,0,346.6,1,bought line 3
+books-when-dry,19,0,421.0,49,book done: Maple Heights
+books-when-dry,19,0,421.0,49,book given: Pine Ridge
+books-when-dry,19,0,427.8,1,bought autodialer level 2
+books-when-dry,19,0,525.6,3,bought line 4
+books-when-dry,19,0,580.6,75,book done: Pine Ridge
+books-when-dry,19,0,580.6,75,floor done
+books-when-dry,20,0,60.6,11,bought line 2
+books-when-dry,20,0,78.0,0,bought autodialer level 1
+books-when-dry,20,0,119.8,3,book done: Elm Street
+books-when-dry,20,0,120.0,3,book given: Oak Avenue
+books-when-dry,20,0,202.9,11,bought line 3
+books-when-dry,20,0,252.2,16,book done: Oak Avenue
+books-when-dry,20,0,253.0,16,book given: Maple Heights
+books-when-dry,20,0,271.9,0,bought autodialer level 2
+books-when-dry,20,0,349.3,6,bought line 4
+books-when-dry,20,0,378.6,46,book done: Maple Heights
+books-when-dry,20,0,379.0,46,book given: Pine Ridge
+books-when-dry,20,0,437.4,12,bought autodialer level 3
+books-when-dry,20,0,482.5,0,bought line 5
+books-when-dry,20,0,509.7,10,book done: Pine Ridge
+books-when-dry,20,0,509.7,10,floor done
+books-when-dry,1,1,24.2,42,bought line 2
+books-when-dry,1,1,24.2,17,bought autodialer level 1
+books-when-dry,1,1,52.1,29,bought line 3
+books-when-dry,1,1,82.3,63,bought autodialer level 2
+books-when-dry,1,1,106.5,23,bought line 4
+books-when-dry,1,1,121.9,55,bought autodialer level 3
+books-when-dry,1,1,143.4,195,book done: Main St Shops
+books-when-dry,1,1,143.4,15,bought book: Garage Row
+books-when-dry,1,1,204.6,20,bought line 5
+books-when-dry,1,1,238.9,150,book done: Garage Row
+books-when-dry,1,1,239.0,150,book given: Medical Plaza
+books-when-dry,1,1,268.8,4,bought autodialer level 4
+books-when-dry,1,1,325.8,564,book done: Medical Plaza
+books-when-dry,1,1,337.0,576,book given: Harbor Front
+books-when-dry,1,1,425.4,1258,book done: Harbor Front
+books-when-dry,1,1,425.4,1258,floor done
+books-when-dry,2,1,35.4,46,bought line 2
+books-when-dry,2,1,35.4,21,bought autodialer level 1
+books-when-dry,2,1,44.7,25,bought line 3
+books-when-dry,2,1,54.2,43,bought autodialer level 2
+books-when-dry,2,1,81.7,11,bought line 4
+books-when-dry,2,1,124.7,63,bought autodialer level 3
+books-when-dry,2,1,150.6,91,book done: Main St Shops
+books-when-dry,2,1,161.0,95,book given: Garage Row
+books-when-dry,2,1,205.3,0,bought line 5
+books-when-dry,2,1,245.0,50,book done: Garage Row
+books-when-dry,2,1,250.0,50,book given: Medical Plaza
+books-when-dry,2,1,274.5,2,bought autodialer level 4
+books-when-dry,2,1,345.7,476,book done: Medical Plaza
+books-when-dry,2,1,346.0,476,book given: Harbor Front
+books-when-dry,2,1,448.3,1340,book done: Harbor Front
+books-when-dry,2,1,448.3,1340,floor done
+books-when-dry,3,1,69.2,2,bought line 2
+books-when-dry,3,1,129.6,61,bought autodialer level 1
+books-when-dry,3,1,129.6,1,bought line 3
+books-when-dry,3,1,149.0,23,bought autodialer level 2
+books-when-dry,3,1,180.7,51,book done: Main St Shops
+books-when-dry,3,1,181.0,51,book given: Garage Row
+books-when-dry,3,1,199.8,26,bought line 4
+books-when-dry,3,1,202.9,11,bought autodialer level 3
+books-when-dry,3,1,251.4,1,bought line 5
+books-when-dry,3,1,287.1,126,book done: Garage Row
+books-when-dry,3,1,289.0,131,book given: Medical Plaza
+books-when-dry,3,1,326.7,89,bought autodialer level 4
+books-when-dry,3,1,387.1,639,book done: Medical Plaza
+books-when-dry,3,1,388.0,639,book given: Harbor Front
+books-when-dry,3,1,488.3,1353,book done: Harbor Front
+books-when-dry,3,1,488.3,1353,floor done
+books-when-dry,4,1,61.9,58,bought line 2
+books-when-dry,4,1,61.9,33,bought autodialer level 1
+books-when-dry,4,1,72.3,37,bought line 3
+books-when-dry,4,1,93.7,3,bought autodialer level 2
+books-when-dry,4,1,136.3,43,bought line 4
+books-when-dry,4,1,145.6,11,bought autodialer level 3
+books-when-dry,4,1,163.4,27,book done: Main St Shops
+books-when-dry,4,1,168.0,31,book given: Garage Row
+books-when-dry,4,1,211.2,81,bought line 5
+books-when-dry,4,1,264.1,151,book done: Garage Row
+books-when-dry,4,1,269.0,236,book given: Medical Plaza
+books-when-dry,4,1,269.0,36,bought autodialer level 4
+books-when-dry,4,1,346.2,4,bought book: Harbor Front
+books-when-dry,4,1,357.0,142,book done: Medical Plaza
+books-when-dry,4,1,455.7,888,book done: Harbor Front
+books-when-dry,4,1,455.7,888,floor done
+books-when-dry,5,1,73.6,2,bought line 2
+books-when-dry,5,1,118.0,57,bought autodialer level 1
+books-when-dry,5,1,127.6,61,bought line 3
+books-when-dry,5,1,127.6,11,bought autodialer level 2
+books-when-dry,5,1,180.7,171,book done: Main St Shops
+books-when-dry,5,1,181.0,171,book given: Garage Row
+books-when-dry,5,1,181.0,51,bought line 4
+books-when-dry,5,1,211.5,66,bought autodialer level 3
+books-when-dry,5,1,255.2,51,bought line 5
+books-when-dry,5,1,282.1,81,book done: Garage Row
+books-when-dry,5,1,284.0,85,book given: Medical Plaza
+books-when-dry,5,1,352.9,5,bought autodialer level 4
+books-when-dry,5,1,379.9,47,book done: Medical Plaza
+books-when-dry,5,1,380.0,47,book given: Harbor Front
+books-when-dry,5,1,482.6,510,book done: Harbor Front
+books-when-dry,5,1,482.6,510,floor done
+books-when-dry,6,1,49.8,50,bought line 2
+books-when-dry,6,1,49.8,25,bought autodialer level 1
+books-when-dry,6,1,82.0,45,bought line 3
+books-when-dry,6,1,97.0,3,bought autodialer level 2
+books-when-dry,6,1,110.0,23,bought line 4
+books-when-dry,6,1,144.4,103,book done: Main St Shops
+books-when-dry,6,1,145.0,103,book given: Garage Row
+books-when-dry,6,1,145.0,3,bought autodialer level 3
+books-when-dry,6,1,202.3,78,bought line 5
+books-when-dry,6,1,241.6,138,book done: Garage Row
+books-when-dry,6,1,251.0,143,book given: Medical Plaza
+books-when-dry,6,1,260.6,59,bought autodialer level 4
+books-when-dry,6,1,341.0,663,book done: Medical Plaza
+books-when-dry,6,1,342.0,663,book given: Harbor Front
+books-when-dry,6,1,448.7,1725,book done: Harbor Front
+books-when-dry,6,1,448.8,1725,floor done
+books-when-dry,7,1,9.9,34,bought line 2
+books-when-dry,7,1,9.9,9,bought autodialer level 1
+books-when-dry,7,1,36.0,29,bought line 3
+books-when-dry,7,1,51.7,47,bought autodialer level 2
+books-when-dry,7,1,66.7,3,bought line 4
+books-when-dry,7,1,145.1,71,book done: Main St Shops
+books-when-dry,7,1,146.0,71,book given: Garage Row
+books-when-dry,7,1,158.6,61,bought autodialer level 3
+books-when-dry,7,1,229.6,1,bought line 5
+books-when-dry,7,1,244.8,106,book done: Garage Row
+books-when-dry,7,1,253.0,111,book given: Medical Plaza
+books-when-dry,7,1,273.3,45,bought autodialer level 4
+books-when-dry,7,1,338.8,645,book done: Medical Plaza
+books-when-dry,7,1,341.0,651,book given: Harbor Front
+books-when-dry,7,1,442.2,1981,book done: Harbor Front
+books-when-dry,7,1,442.2,1981,floor done
+books-when-dry,8,1,69.0,58,bought line 2
+books-when-dry,8,1,69.0,33,bought autodialer level 1
+books-when-dry,8,1,91.7,49,bought line 3
+books-when-dry,8,1,95.7,3,bought autodialer level 2
+books-when-dry,8,1,123.8,31,bought line 4
+books-when-dry,8,1,163.4,59,book done: Main St Shops
+books-when-dry,8,1,164.0,59,book given: Garage Row
+books-when-dry,8,1,205.7,84,bought autodialer level 3
+books-when-dry,8,1,232.8,44,bought line 5
+books-when-dry,8,1,257.9,79,book done: Garage Row
+books-when-dry,8,1,263.0,79,book given: Medical Plaza
+books-when-dry,8,1,288.7,31,bought autodialer level 4
+books-when-dry,8,1,346.3,151,book done: Medical Plaza
+books-when-dry,8,1,347.0,151,book given: Harbor Front
+books-when-dry,8,1,452.3,1205,book done: Harbor Front
+books-when-dry,8,1,452.3,1205,floor done
+books-when-dry,9,1,90.8,2,bought line 2
+books-when-dry,9,1,158.4,1,bought autodialer level 1
+books-when-dry,9,1,207.3,133,book done: Main St Shops
+books-when-dry,9,1,208.0,133,book given: Garage Row
+books-when-dry,9,1,208.0,73,bought line 3
+books-when-dry,9,1,208.0,23,bought autodialer level 2
+books-when-dry,9,1,261.9,38,bought line 4
+books-when-dry,9,1,301.4,67,bought autodialer level 3
+books-when-dry,9,1,326.2,92,book done: Garage Row
+books-when-dry,9,1,327.0,92,book given: Medical Plaza
+books-when-dry,9,1,355.1,4,bought line 5
+books-when-dry,9,1,409.6,4,bought autodialer level 4
+books-when-dry,9,1,424.1,34,book done: Medical Plaza
+books-when-dry,9,1,425.0,34,book given: Harbor Front
+books-when-dry,9,1,517.0,866,book done: Harbor Front
+books-when-dry,9,1,517.0,866,floor done
+books-when-dry,10,1,13.5,34,bought line 2
+books-when-dry,10,1,13.5,9,bought autodialer level 1
+books-when-dry,10,1,45.2,25,bought line 3
+books-when-dry,10,1,73.6,59,bought autodialer level 2
+books-when-dry,10,1,81.7,3,bought line 4
+books-when-dry,10,1,150.6,179,book done: Main St Shops
+books-when-dry,10,1,151.0,179,book given: Garage Row
+books-when-dry,10,1,151.0,79,bought autodialer level 3
+books-when-dry,10,1,171.1,24,bought line 5
+books-when-dry,10,1,205.3,34,bought autodialer level 4
+books-when-dry,10,1,236.3,164,book done: Garage Row
+books-when-dry,10,1,244.0,169,book given: Medical Plaza
+books-when-dry,10,1,328.9,557,book done: Medical Plaza
+books-when-dry,10,1,337.0,575,book given: Harbor Front
+books-when-dry,10,1,443.1,1605,book done: Harbor Front
+books-when-dry,10,1,443.1,1605,floor done
+books-when-dry,11,1,80.3,2,bought line 2
+books-when-dry,11,1,111.8,53,bought autodialer level 1
+books-when-dry,11,1,124.0,61,bought line 3
+books-when-dry,11,1,124.0,11,bought autodialer level 2
+books-when-dry,11,1,147.2,31,bought line 4
+books-when-dry,11,1,189.6,183,book done: Main St Shops
+books-when-dry,11,1,189.6,3,bought book: Garage Row
+books-when-dry,11,1,223.6,18,bought autodialer level 3
+books-when-dry,11,1,244.5,53,bought line 5
+books-when-dry,11,1,267.7,38,bought autodialer level 4
+books-when-dry,11,1,289.2,73,book done: Garage Row
+books-when-dry,11,1,295.0,78,book given: Medical Plaza
+books-when-dry,11,1,375.1,458,book done: Medical Plaza
+books-when-dry,11,1,385.0,464,book given: Harbor Front
+books-when-dry,11,1,482.0,1478,book done: Harbor Front
+books-when-dry,11,1,482.0,1478,floor done
+books-when-dry,12,1,28.2,42,bought line 2
+books-when-dry,12,1,28.2,17,bought autodialer level 1
+books-when-dry,12,1,68.7,45,bought line 3
+books-when-dry,12,1,79.4,3,bought autodialer level 2
+books-when-dry,12,1,133.7,55,bought line 4
+books-when-dry,12,1,159.0,131,book done: Main St Shops
+books-when-dry,12,1,159.0,131,book given: Garage Row
+books-when-dry,12,1,159.0,31,bought autodialer level 3
+books-when-dry,12,1,204.8,21,bought line 5
+books-when-dry,12,1,228.4,6,bought autodialer level 4
+books-when-dry,12,1,246.2,201,book done: Garage Row
+books-when-dry,12,1,251.0,206,book given: Medical Plaza
+books-when-dry,12,1,317.7,40,bought book: Harbor Front
+books-when-dry,12,1,346.9,102,book done: Medical Plaza
+books-when-dry,12,1,436.3,828,book done: Harbor Front
+books-when-dry,12,1,436.3,828,floor done
+books-when-dry,13,1,25.9,38,bought line 2
+books-when-dry,13,1,25.9,13,bought autodialer level 1
+books-when-dry,13,1,89.9,53,bought line 3
+books-when-dry,13,1,89.9,3,bought autodialer level 2
+books-when-dry,13,1,117.5,27,bought line 4
+books-when-dry,13,1,145.3,51,book done: Main St Shops
+books-when-dry,13,1,146.0,51,book given: Garage Row
+books-when-dry,13,1,195.2,1,bought autodialer level 3
+books-when-dry,13,1,248.5,231,book done: Garage Row
+books-when-dry,13,1,249.0,231,book given: Medical Plaza
+books-when-dry,13,1,259.4,3,bought line 5
+books-when-dry,13,1,306.5,3,bought autodialer level 4
+books-when-dry,13,1,349.5,315,book done: Medical Plaza
+books-when-dry,13,1,350.0,315,book given: Harbor Front
+books-when-dry,13,1,456.0,1361,book done: Harbor Front
+books-when-dry,13,1,456.0,1361,floor done
+books-when-dry,14,1,17.2,38,bought line 2
+books-when-dry,14,1,17.2,13,bought autodialer level 1
+books-when-dry,14,1,43.3,29,bought line 3
+books-when-dry,14,1,52.2,43,bought autodialer level 2
+books-when-dry,14,1,82.2,7,bought line 4
+books-when-dry,14,1,92.5,39,bought autodialer level 3
+books-when-dry,14,1,132.6,131,book done: Main St Shops
+books-when-dry,14,1,133.0,131,book given: Garage Row
+books-when-dry,14,1,157.9,1,bought line 5
+books-when-dry,14,1,186.4,1,bought autodialer level 4
+books-when-dry,14,1,214.8,201,book done: Garage Row
+books-when-dry,14,1,220.0,206,book given: Medical Plaza
+books-when-dry,14,1,285.6,34,bought book: Harbor Front
+books-when-dry,14,1,316.3,226,book done: Medical Plaza
+books-when-dry,14,1,418.9,1090,book done: Harbor Front
+books-when-dry,14,1,418.9,1090,floor done
+books-when-dry,15,1,9.0,34,bought line 2
+books-when-dry,15,1,9.0,9,bought autodialer level 1
+books-when-dry,15,1,21.4,13,bought line 3
+books-when-dry,15,1,25.0,27,bought autodialer level 2
+books-when-dry,15,1,62.4,3,bought line 4
+books-when-dry,15,1,132.6,115,book done: Main St Shops
+books-when-dry,15,1,133.0,115,book given: Garage Row
+books-when-dry,15,1,133.0,15,bought autodialer level 3
+books-when-dry,15,1,178.9,0,bought line 5
+books-when-dry,15,1,202.2,0,bought autodialer level 4
+books-when-dry,15,1,223.7,20,book done: Garage Row
+books-when-dry,15,1,224.0,20,book given: Medical Plaza
+books-when-dry,15,1,306.1,4,bought book: Harbor Front
+books-when-dry,15,1,315.4,16,book done: Medical Plaza
+books-when-dry,15,1,405.6,1006,book done: Harbor Front
+books-when-dry,15,1,405.6,1006,floor done
+books-when-dry,16,1,24.6,42,bought line 2
+books-when-dry,16,1,24.6,17,bought autodialer level 1
+books-when-dry,16,1,55.4,33,bought line 3
+books-when-dry,16,1,82.4,3,bought autodialer level 2
+books-when-dry,16,1,143.2,107,book done: Main St Shops
+books-when-dry,16,1,144.0,107,book given: Garage Row
+books-when-dry,16,1,155.9,77,bought line 4
+books-when-dry,16,1,156.7,62,bought autodialer level 3
+books-when-dry,16,1,242.6,262,book done: Garage Row
+books-when-dry,16,1,250.0,267,book given: Medical Plaza
+books-when-dry,16,1,250.0,27,bought line 5
+books-when-dry,16,1,288.8,3,bought autodialer level 4
+books-when-dry,16,1,344.7,355,book done: Medical Plaza
+books-when-dry,16,1,345.0,355,book given: Harbor Front
+books-when-dry,16,1,440.1,1685,book done: Harbor Front
+books-when-dry,16,1,440.1,1685,floor done
+books-when-dry,17,1,37.6,46,bought line 2
+books-when-dry,17,1,37.6,21,bought autodialer level 1
+books-when-dry,17,1,87.1,57,bought line 3
+books-when-dry,17,1,87.1,7,bought autodialer level 2
+books-when-dry,17,1,106.1,23,bought line 4
+books-when-dry,17,1,157.4,131,book done: Main St Shops
+books-when-dry,17,1,158.0,131,book given: Garage Row
+books-when-dry,17,1,158.0,31,bought autodialer level 3
+books-when-dry,17,1,216.7,31,bought line 5
+books-when-dry,17,1,262.1,256,book done: Garage Row
+books-when-dry,17,1,272.0,261,book given: Medical Plaza
+books-when-dry,17,1,272.0,61,bought autodialer level 4
+books-when-dry,17,1,333.8,1,bought book: Harbor Front
+books-when-dry,17,1,367.1,301,book done: Medical Plaza
+books-when-dry,17,1,462.1,1157,book done: Harbor Front
+books-when-dry,17,1,462.2,1157,floor done
+books-when-dry,18,1,62.9,2,bought line 2
+books-when-dry,18,1,97.6,53,bought autodialer level 1
+books-when-dry,18,1,110.8,1,bought line 3
+books-when-dry,18,1,128.2,23,bought autodialer level 2
+books-when-dry,18,1,180.6,59,book done: Main St Shops
+books-when-dry,18,1,181.0,59,book given: Garage Row
+books-when-dry,18,1,192.9,34,bought line 4
+books-when-dry,18,1,197.0,19,bought autodialer level 3
+books-when-dry,18,1,282.1,204,book done: Garage Row
+books-when-dry,18,1,283.0,204,book given: Medical Plaza
+books-when-dry,18,1,307.4,0,bought line 5
+books-when-dry,18,1,320.2,38,bought autodialer level 4
+books-when-dry,18,1,378.7,398,book done: Medical Plaza
+books-when-dry,18,1,387.0,404,book given: Harbor Front
+books-when-dry,18,1,486.0,1276,book done: Harbor Front
+books-when-dry,18,1,486.0,1276,floor done
+books-when-dry,19,1,10.2,34,bought line 2
+books-when-dry,19,1,10.2,9,bought autodialer level 1
+books-when-dry,19,1,64.7,45,bought line 3
+books-when-dry,19,1,69.0,59,bought autodialer level 2
+books-when-dry,19,1,98.0,31,bought line 4
+books-when-dry,19,1,114.0,3,bought autodialer level 3
+books-when-dry,19,1,140.4,91,book done: Main St Shops
+books-when-dry,19,1,151.0,95,book given: Garage Row
+books-when-dry,19,1,196.5,0,bought line 5
+books-when-dry,19,1,248.3,155,book done: Garage Row
+books-when-dry,19,1,249.0,155,book given: Medical Plaza
+books-when-dry,19,1,269.8,95,bought autodialer level 4
+books-when-dry,19,1,340.8,471,book done: Medical Plaza
+books-when-dry,19,1,348.0,477,book given: Harbor Front
+books-when-dry,19,1,450.0,1341,book done: Harbor Front
+books-when-dry,19,1,450.0,1341,floor done
+books-when-dry,20,1,19.5,38,bought line 2
+books-when-dry,20,1,19.5,13,bought autodialer level 1
+books-when-dry,20,1,32.5,17,bought line 3
+books-when-dry,20,1,55.2,39,bought autodialer level 2
+books-when-dry,20,1,81.2,7,bought line 4
+books-when-dry,20,1,108.5,51,bought autodialer level 3
+books-when-dry,20,1,131.7,187,book done: Main St Shops
+books-when-dry,20,1,131.7,7,bought book: Garage Row
+books-when-dry,20,1,166.8,61,bought line 5
+books-when-dry,20,1,195.3,56,bought autodialer level 4
+books-when-dry,20,1,224.2,186,book done: Garage Row
+books-when-dry,20,1,233.0,271,book given: Medical Plaza
+books-when-dry,20,1,296.0,93,bought book: Harbor Front
+books-when-dry,20,1,328.0,397,book done: Medical Plaza
+books-when-dry,20,1,437.0,1127,book done: Harbor Front
+books-when-dry,20,1,437.0,1127,floor done
+books-when-dry,1,2,19.6,0,bought line 2
+books-when-dry,1,2,29.2,310,bought autodialer level 1
+books-when-dry,1,2,29.2,250,bought line 3
+books-when-dry,1,2,29.2,200,bought autodialer level 2
+books-when-dry,1,2,29.2,80,bought line 4
+books-when-dry,1,2,41.5,330,bought autodialer level 3
+books-when-dry,1,2,41.5,90,bought line 5
+books-when-dry,1,2,42.2,225,bought autodialer level 4
+books-when-dry,1,2,80.0,710,book done: Midtown Towers
+books-when-dry,1,2,80.0,260,bought book: Union Exchange
+books-when-dry,1,2,139.7,2438,book done: Union Exchange
+books-when-dry,1,2,139.7,1338,bought book: Northgate Holdings
+books-when-dry,1,2,215.3,2586,book done: Northgate Holdings
+books-when-dry,1,2,215.3,2586,floor done
+books-when-dry,2,2,11.9,0,bought line 2
+books-when-dry,2,2,32.4,5,bought autodialer level 1
+books-when-dry,2,2,44.4,295,bought line 3
+books-when-dry,2,2,44.4,245,bought autodialer level 2
+books-when-dry,2,2,44.4,125,bought line 4
+books-when-dry,2,2,44.4,25,bought autodialer level 3
+books-when-dry,2,2,69.8,210,bought line 5
+books-when-dry,2,2,69.8,10,bought autodialer level 4
+books-when-dry,2,2,81.9,390,book done: Midtown Towers
+books-when-dry,2,2,93.0,405,book given: Union Exchange
+books-when-dry,2,2,161.2,801,book done: Union Exchange
+books-when-dry,2,2,166.0,819,book given: Northgate Holdings
+books-when-dry,2,2,237.5,3267,book done: Northgate Holdings
+books-when-dry,2,2,237.5,3267,floor done
+books-when-dry,3,2,19.4,0,bought line 2
+books-when-dry,3,2,36.0,5,bought autodialer level 1
+books-when-dry,3,2,48.0,295,bought line 3
+books-when-dry,3,2,48.0,245,bought autodialer level 2
+books-when-dry,3,2,48.0,125,bought line 4
+books-when-dry,3,2,48.0,25,bought autodialer level 3
+books-when-dry,3,2,88.9,205,book done: Midtown Towers
+books-when-dry,3,2,89.0,205,book given: Union Exchange
+books-when-dry,3,2,98.0,1,bought line 5
+books-when-dry,3,2,141.7,17,bought autodialer level 4
+books-when-dry,3,2,156.3,1025,book done: Union Exchange
+books-when-dry,3,2,165.0,1043,book given: Northgate Holdings
+books-when-dry,3,2,239.5,2851,book done: Northgate Holdings
+books-when-dry,3,2,239.5,2851,floor done
+books-when-dry,4,2,12.3,0,bought line 2
+books-when-dry,4,2,29.4,5,bought autodialer level 1
+books-when-dry,4,2,42.1,295,bought line 3
+books-when-dry,4,2,42.1,245,bought autodialer level 2
+books-when-dry,4,2,42.1,125,bought line 4
+books-when-dry,4,2,42.1,25,bought autodialer level 3
+books-when-dry,4,2,70.2,225,bought line 5
+books-when-dry,4,2,70.2,25,bought autodialer level 4
+books-when-dry,4,2,86.3,420,book done: Midtown Towers
+books-when-dry,4,2,96.0,435,book given: Union Exchange
+books-when-dry,4,2,164.5,2649,book done: Union Exchange
+books-when-dry,4,2,164.5,1549,bought book: Northgate Holdings
+books-when-dry,4,2,249.8,4743,book done: Northgate Holdings
+books-when-dry,4,2,249.8,4743,floor done
+books-when-dry,5,2,18.2,0,bought line 2
+books-when-dry,5,2,33.8,5,bought autodialer level 1
+books-when-dry,5,2,59.0,5,bought line 3
+books-when-dry,5,2,73.5,0,bought autodialer level 2
+books-when-dry,5,2,113.0,120,book done: Midtown Towers
+books-when-dry,5,2,113.0,120,book given: Union Exchange
+books-when-dry,5,2,113.0,0,bought line 4
+books-when-dry,5,2,138.4,440,bought autodialer level 3
+books-when-dry,5,2,138.4,200,bought line 5
+books-when-dry,5,2,138.4,0,bought autodialer level 4
+books-when-dry,5,2,181.8,270,book done: Union Exchange
+books-when-dry,5,2,187.0,288,book given: Northgate Holdings
+books-when-dry,5,2,262.9,838,book done: Northgate Holdings
+books-when-dry,5,2,262.9,838,floor done
+books-when-dry,6,2,15.8,0,bought line 2
+books-when-dry,6,2,37.6,5,bought autodialer level 1
+books-when-dry,6,2,63.6,5,bought line 3
+books-when-dry,6,2,81.1,0,bought autodialer level 2
+books-when-dry,6,2,111.3,105,book done: Midtown Towers
+books-when-dry,6,2,112.0,105,book given: Union Exchange
+books-when-dry,6,2,120.8,3,bought line 4
+books-when-dry,6,2,145.9,461,bought autodialer level 3
+books-when-dry,6,2,145.9,221,bought line 5
+books-when-dry,6,2,145.9,21,bought autodialer level 4
+books-when-dry,6,2,178.5,255,book done: Union Exchange
+books-when-dry,6,2,190.0,273,book given: Northgate Holdings
+books-when-dry,6,2,268.5,1485,book done: Northgate Holdings
+books-when-dry,6,2,268.5,1485,floor done
+books-when-dry,7,2,21.0,0,bought line 2
+books-when-dry,7,2,40.4,5,bought autodialer level 1
+books-when-dry,7,2,70.9,5,bought line 3
+books-when-dry,7,2,72.5,290,bought autodialer level 2
+books-when-dry,7,2,72.5,170,bought line 4
+books-when-dry,7,2,72.5,70,bought autodialer level 3
+books-when-dry,7,2,109.1,205,book done: Midtown Towers
+books-when-dry,7,2,110.0,205,book given: Union Exchange
+books-when-dry,7,2,123.1,1,bought line 5
+books-when-dry,7,2,159.8,17,bought autodialer level 4
+books-when-dry,7,2,176.8,107,book done: Union Exchange
+books-when-dry,7,2,189.0,143,book given: Northgate Holdings
+books-when-dry,7,2,259.2,2613,book done: Northgate Holdings
+books-when-dry,7,2,259.2,2613,floor done
+books-when-dry,8,2,16.4,0,bought line 2
+books-when-dry,8,2,35.2,5,bought autodialer level 1
+books-when-dry,8,2,48.0,295,bought line 3
+books-when-dry,8,2,48.0,245,bought autodialer level 2
+books-when-dry,8,2,48.0,125,bought line 4
+books-when-dry,8,2,48.0,25,bought autodialer level 3
+books-when-dry,8,2,76.0,225,bought line 5
+books-when-dry,8,2,76.0,25,bought autodialer level 4
+books-when-dry,8,2,89.6,100,book done: Midtown Towers
+books-when-dry,8,2,90.0,100,book given: Union Exchange
+books-when-dry,8,2,151.6,1378,book done: Union Exchange
+books-when-dry,8,2,151.6,278,bought book: Northgate Holdings
+books-when-dry,8,2,232.9,890,book done: Northgate Holdings
+books-when-dry,8,2,233.0,890,floor done
+books-when-dry,9,2,19.1,0,bought line 2
+books-when-dry,9,2,36.2,5,bought autodialer level 1
+books-when-dry,9,2,50.1,310,bought line 3
+books-when-dry,9,2,50.1,260,bought autodialer level 2
+books-when-dry,9,2,50.1,140,bought line 4
+books-when-dry,9,2,50.1,40,bought autodialer level 3
+books-when-dry,9,2,80.6,255,bought line 5
+books-when-dry,9,2,80.6,55,bought autodialer level 4
+books-when-dry,9,2,93.7,115,book done: Midtown Towers
+books-when-dry,9,2,102.0,130,book given: Union Exchange
+books-when-dry,9,2,164.5,454,book done: Union Exchange
+books-when-dry,9,2,168.0,472,book given: Northgate Holdings
+books-when-dry,9,2,248.9,1728,book done: Northgate Holdings
+books-when-dry,9,2,249.0,1728,floor done
+books-when-dry,10,2,10.4,305,bought line 2
+books-when-dry,10,2,10.4,280,bought autodialer level 1
+books-when-dry,10,2,10.4,220,bought line 3
+books-when-dry,10,2,10.4,170,bought autodialer level 2
+books-when-dry,10,2,10.4,50,bought line 4
+books-when-dry,10,2,26.3,10,bought autodialer level 3
+books-when-dry,10,2,37.6,135,bought line 5
+books-when-dry,10,2,54.6,10,bought autodialer level 4
+books-when-dry,10,2,76.0,420,book done: Midtown Towers
+books-when-dry,10,2,83.0,435,book given: Union Exchange
+books-when-dry,10,2,145.6,2145,book done: Union Exchange
+books-when-dry,10,2,145.6,1045,bought book: Northgate Holdings
+books-when-dry,10,2,225.4,2337,book done: Northgate Holdings
+books-when-dry,10,2,225.4,2337,floor done
+books-when-dry,11,2,22.5,0,bought line 2
+books-when-dry,11,2,37.5,5,bought autodialer level 1
+books-when-dry,11,2,62.8,5,bought line 3
+books-when-dry,11,2,76.2,0,bought autodialer level 2
+books-when-dry,11,2,113.0,425,book done: Midtown Towers
+books-when-dry,11,2,113.0,425,book given: Union Exchange
+books-when-dry,11,2,113.0,305,bought line 4
+books-when-dry,11,2,113.0,205,bought autodialer level 3
+books-when-dry,11,2,126.3,1,bought line 5
+books-when-dry,11,2,154.4,395,bought autodialer level 4
+books-when-dry,11,2,179.4,1475,book done: Union Exchange
+books-when-dry,11,2,179.4,375,bought book: Northgate Holdings
+books-when-dry,11,2,254.6,2819,book done: Northgate Holdings
+books-when-dry,11,2,254.6,2819,floor done
+books-when-dry,12,2,15.9,0,bought line 2
+books-when-dry,12,2,36.1,5,bought autodialer level 1
+books-when-dry,12,2,62.2,5,bought line 3
+books-when-dry,12,2,77.3,0,bought autodialer level 2
+books-when-dry,12,2,111.5,75,book done: Midtown Towers
+books-when-dry,12,2,112.0,75,book given: Union Exchange
+books-when-dry,12,2,122.3,9,bought line 4
+books-when-dry,12,2,130.7,377,bought autodialer level 3
+books-when-dry,12,2,130.7,137,bought line 5
+books-when-dry,12,2,139.5,9,bought autodialer level 4
+books-when-dry,12,2,185.9,1611,book done: Union Exchange
+books-when-dry,12,2,185.9,511,bought book: Northgate Holdings
+books-when-dry,12,2,258.4,2999,book done: Northgate Holdings
+books-when-dry,12,2,258.4,2999,floor done
+books-when-dry,13,2,19.7,320,bought line 2
+books-when-dry,13,2,19.7,295,bought autodialer level 1
+books-when-dry,13,2,19.7,235,bought line 3
+books-when-dry,13,2,19.7,185,bought autodialer level 2
+books-when-dry,13,2,19.7,65,bought line 4
+books-when-dry,13,2,33.3,10,bought autodialer level 3
+books-when-dry,13,2,80.2,190,book done: Midtown Towers
+books-when-dry,13,2,81.0,190,book given: Union Exchange
+books-when-dry,13,2,93.1,4,bought line 5
+books-when-dry,13,2,104.0,326,bought autodialer level 4
+books-when-dry,13,2,148.7,1928,book done: Union Exchange
+books-when-dry,13,2,148.7,828,bought book: Northgate Holdings
+books-when-dry,13,2,230.2,2742,book done: Northgate Holdings
+books-when-dry,13,2,230.2,2742,floor done
+books-when-dry,14,2,20.0,0,bought line 2
+books-when-dry,14,2,36.4,5,bought autodialer level 1
+books-when-dry,14,2,48.9,280,bought line 3
+books-when-dry,14,2,48.9,230,bought autodialer level 2
+books-when-dry,14,2,48.9,110,bought line 4
+books-when-dry,14,2,48.9,10,bought autodialer level 3
+books-when-dry,14,2,61.0,150,bought line 5
+books-when-dry,14,2,74.7,330,bought autodialer level 4
+books-when-dry,14,2,88.4,420,book done: Midtown Towers
+books-when-dry,14,2,99.7,305,bought book: Union Exchange
+books-when-dry,14,2,163.0,2537,book done: Union Exchange
+books-when-dry,14,2,163.0,1437,bought book: Northgate Holdings
+books-when-dry,14,2,233.1,3263,book done: Northgate Holdings
+books-when-dry,14,2,233.1,3263,floor done
+books-when-dry,15,2,11.5,305,bought line 2
+books-when-dry,15,2,11.5,280,bought autodialer level 1
+books-when-dry,15,2,11.5,220,bought line 3
+books-when-dry,15,2,11.5,170,bought autodialer level 2
+books-when-dry,15,2,11.5,50,bought line 4
+books-when-dry,15,2,23.7,300,bought autodialer level 3
+books-when-dry,15,2,23.7,60,bought line 5
+books-when-dry,15,2,52.7,10,bought autodialer level 4
+books-when-dry,15,2,75.7,100,book done: Midtown Towers
+books-when-dry,15,2,79.0,115,book given: Union Exchange
+books-when-dry,15,2,135.8,1375,book done: Union Exchange
+books-when-dry,15,2,135.8,275,bought book: Northgate Holdings
+books-when-dry,15,2,209.6,1509,book done: Northgate Holdings
+books-when-dry,15,2,209.6,1509,floor done
+books-when-dry,16,2,17.3,0,bought line 2
+books-when-dry,16,2,31.1,5,bought autodialer level 1
+books-when-dry,16,2,57.9,5,bought line 3
+books-when-dry,16,2,69.9,0,bought autodialer level 2
+books-when-dry,16,2,113.3,425,book done: Midtown Towers
+books-when-dry,16,2,114.0,425,book given: Union Exchange
+books-when-dry,16,2,114.0,305,bought line 4
+books-when-dry,16,2,114.0,205,bought autodialer level 3
+books-when-dry,16,2,124.5,1,bought line 5
+books-when-dry,16,2,128.8,287,bought autodialer level 4
+books-when-dry,16,2,185.0,1547,book done: Union Exchange
+books-when-dry,16,2,185.0,447,bought book: Northgate Holdings
+books-when-dry,16,2,263.2,2317,book done: Northgate Holdings
+books-when-dry,16,2,263.2,2317,floor done
+books-when-dry,17,2,22.1,0,bought line 2
+books-when-dry,17,2,40.1,5,bought autodialer level 1
+books-when-dry,17,2,51.4,295,bought line 3
+books-when-dry,17,2,51.4,245,bought autodialer level 2
+books-when-dry,17,2,51.4,125,bought line 4
+books-when-dry,17,2,51.4,25,bought autodialer level 3
+books-when-dry,17,2,90.3,495,book done: Midtown Towers
+books-when-dry,17,2,90.3,45,bought book: Union Exchange
+books-when-dry,17,2,130.5,0,bought line 5
+books-when-dry,17,2,140.0,322,bought autodialer level 4
+books-when-dry,17,2,160.9,430,book done: Union Exchange
+books-when-dry,17,2,172.0,466,book given: Northgate Holdings
+books-when-dry,17,2,243.8,3598,book done: Northgate Holdings
+books-when-dry,17,2,243.9,3598,floor done
+books-when-dry,18,2,15.5,0,bought line 2
+books-when-dry,18,2,30.2,5,bought autodialer level 1
+books-when-dry,18,2,60.1,325,bought line 3
+books-when-dry,18,2,60.1,275,bought autodialer level 2
+books-when-dry,18,2,60.1,155,bought line 4
+books-when-dry,18,2,60.1,55,bought autodialer level 3
+books-when-dry,18,2,86.6,225,bought line 5
+books-when-dry,18,2,86.6,25,bought autodialer level 4
+books-when-dry,18,2,100.7,100,book done: Midtown Towers
+books-when-dry,18,2,105.0,130,book given: Union Exchange
+books-when-dry,18,2,167.2,958,book done: Union Exchange
+books-when-dry,18,2,176.0,994,book given: Northgate Holdings
+books-when-dry,18,2,251.3,2890,book done: Northgate Holdings
+books-when-dry,18,2,251.3,2890,floor done
+books-when-dry,19,2,24.5,0,bought line 2
+books-when-dry,19,2,41.4,5,bought autodialer level 1
+books-when-dry,19,2,64.0,5,bought line 3
+books-when-dry,19,2,79.4,305,bought autodialer level 2
+books-when-dry,19,2,79.4,185,bought line 4
+books-when-dry,19,2,79.4,85,bought autodialer level 3
+books-when-dry,19,2,89.6,225,bought line 5
+books-when-dry,19,2,89.6,25,bought autodialer level 4
+books-when-dry,19,2,105.2,85,book done: Midtown Towers
+books-when-dry,19,2,115.0,420,book given: Union Exchange
+books-when-dry,19,2,173.0,1230,book done: Union Exchange
+books-when-dry,19,2,173.0,130,bought book: Northgate Holdings
+books-when-dry,19,2,244.6,2644,book done: Northgate Holdings
+books-when-dry,19,2,244.6,2644,floor done
+books-when-dry,20,2,17.6,320,bought line 2
+books-when-dry,20,2,17.6,295,bought autodialer level 1
+books-when-dry,20,2,17.6,235,bought line 3
+books-when-dry,20,2,17.6,185,bought autodialer level 2
+books-when-dry,20,2,17.6,65,bought line 4
+books-when-dry,20,2,27.5,300,bought autodialer level 3
+books-when-dry,20,2,27.5,60,bought line 5
+books-when-dry,20,2,57.6,10,bought autodialer level 4
+books-when-dry,20,2,74.8,1030,book done: Midtown Towers
+books-when-dry,20,2,74.8,580,bought book: Union Exchange
+books-when-dry,20,2,143.0,2791,book done: Union Exchange
+books-when-dry,20,2,143.0,1691,bought book: Northgate Holdings
+books-when-dry,20,2,219.3,3561,book done: Northgate Holdings
+books-when-dry,20,2,219.3,3561,floor done
+books-when-dry,1,3,8.8,0,bought line 2
+books-when-dry,1,3,22.6,5,bought autodialer level 1
+books-when-dry,1,3,35.0,905,bought line 3
+books-when-dry,1,3,35.0,855,bought autodialer level 2
+books-when-dry,1,3,35.0,735,bought line 4
+books-when-dry,1,3,35.0,635,bought autodialer level 3
+books-when-dry,1,3,35.0,395,bought line 5
+books-when-dry,1,3,35.0,195,bought autodialer level 4
+books-when-dry,1,3,51.9,1275,book done: Corner Offices
+books-when-dry,1,3,51.9,725,bought book: The Board
+books-when-dry,1,3,90.7,2585,book done: The Board
+books-when-dry,1,3,90.7,1235,bought book: Private Lines
+books-when-dry,1,3,140.8,2075,book done: Private Lines
+books-when-dry,1,3,140.8,2075,floor done
+books-when-dry,2,3,6.2,0,bought line 2
+books-when-dry,2,3,11.9,5,bought autodialer level 1
+books-when-dry,2,3,21.4,5,bought line 3
+books-when-dry,2,3,32.5,15,bought autodialer level 2
+books-when-dry,2,3,62.0,165,book done: Corner Offices
+books-when-dry,2,3,63.0,165,book given: The Board
+books-when-dry,2,3,63.0,45,bought line 4
+books-when-dry,2,3,72.7,1285,bought autodialer level 3
+books-when-dry,2,3,72.7,1045,bought line 5
+books-when-dry,2,3,72.7,845,bought autodialer level 4
+books-when-dry,2,3,105.3,2665,book done: The Board
+books-when-dry,2,3,105.4,1315,bought book: Private Lines
+books-when-dry,2,3,149.9,2155,book done: Private Lines
+books-when-dry,2,3,149.9,2155,floor done
+books-when-dry,3,3,8.7,0,bought line 2
+books-when-dry,3,3,19.4,5,bought autodialer level 1
+books-when-dry,3,3,32.5,5,bought line 3
+books-when-dry,3,3,43.9,15,bought autodialer level 2
+books-when-dry,3,3,76.0,1065,book done: Corner Offices
+books-when-dry,3,3,76.1,515,bought book: The Board
+books-when-dry,3,3,76.1,395,bought line 4
+books-when-dry,3,3,76.1,295,bought autodialer level 3
+books-when-dry,3,3,76.1,55,bought line 5
+books-when-dry,3,3,88.0,1235,bought autodialer level 4
+books-when-dry,3,3,118.1,4235,book done: The Board
+books-when-dry,3,3,118.1,2885,bought book: Private Lines
+books-when-dry,3,3,166.2,7275,book done: Private Lines
+books-when-dry,3,3,166.2,7275,floor done
+books-when-dry,4,3,6.0,0,bought line 2
+books-when-dry,4,3,15.4,5,bought autodialer level 1
+books-when-dry,4,3,26.3,5,bought line 3
+books-when-dry,4,3,42.3,15,bought autodialer level 2
+books-when-dry,4,3,72.0,165,book done: Corner Offices
+books-when-dry,4,3,72.0,165,book given: The Board
+books-when-dry,4,3,72.0,45,bought line 4
+books-when-dry,4,3,85.1,25,bought autodialer level 3
+books-when-dry,4,3,99.6,1245,bought line 5
+books-when-dry,4,3,99.6,1045,bought autodialer level 4
+books-when-dry,4,3,122.9,1365,book done: The Board
+books-when-dry,4,3,122.9,15,bought book: Private Lines
+books-when-dry,4,3,171.0,805,book done: Private Lines
+books-when-dry,4,3,171.1,805,floor done
+books-when-dry,5,3,10.7,0,bought line 2
+books-when-dry,5,3,21.3,5,bought autodialer level 1
+books-when-dry,5,3,32.0,5,bought line 3
+books-when-dry,5,3,43.0,15,bought autodialer level 2
+books-when-dry,5,3,71.0,165,book done: Corner Offices
+books-when-dry,5,3,71.0,165,book given: The Board
+books-when-dry,5,3,71.0,45,bought line 4
+books-when-dry,5,3,79.0,25,bought autodialer level 3
+books-when-dry,5,3,96.2,25,bought line 5
+books-when-dry,5,3,121.2,1565,book done: The Board
+books-when-dry,5,3,121.2,215,bought book: Private Lines
+books-when-dry,5,3,121.2,15,bought autodialer level 4
+books-when-dry,5,3,162.7,855,book done: Private Lines
+books-when-dry,5,3,162.7,855,floor done
+books-when-dry,6,3,5.8,0,bought line 2
+books-when-dry,6,3,18.8,5,bought autodialer level 1
+books-when-dry,6,3,29.0,5,bought line 3
+books-when-dry,6,3,45.1,15,bought autodialer level 2
+books-when-dry,6,3,71.2,1965,book done: Corner Offices
+books-when-dry,6,3,71.2,1415,bought book: The Board
+books-when-dry,6,3,71.2,1295,bought line 4
+books-when-dry,6,3,71.2,1195,bought autodialer level 3
+books-when-dry,6,3,71.2,955,bought line 5
+books-when-dry,6,3,71.2,755,bought autodialer level 4
+books-when-dry,6,3,117.7,1315,book done: The Board
+books-when-dry,6,3,124.5,5,bought book: Private Lines
+books-when-dry,6,3,167.6,2605,book done: Private Lines
+books-when-dry,6,3,167.6,2605,floor done
+books-when-dry,7,3,10.7,0,bought line 2
+books-when-dry,7,3,21.0,5,bought autodialer level 1
+books-when-dry,7,3,32.1,5,bought line 3
+books-when-dry,7,3,48.8,15,bought autodialer level 2
+books-when-dry,7,3,78.6,195,book done: Corner Offices
+books-when-dry,7,3,79.0,195,book given: The Board
+books-when-dry,7,3,79.0,75,bought line 4
+books-when-dry,7,3,86.8,15,bought autodialer level 3
+books-when-dry,7,3,104.0,15,bought line 5
+books-when-dry,7,3,128.8,255,book done: The Board
+books-when-dry,7,3,129.0,255,book given: Private Lines
+books-when-dry,7,3,129.0,55,bought autodialer level 4
+books-when-dry,7,3,166.2,755,book done: Private Lines
+books-when-dry,7,3,166.2,755,floor done
+books-when-dry,8,3,7.5,0,bought line 2
+books-when-dry,8,3,16.4,5,bought autodialer level 1
+books-when-dry,8,3,25.1,5,bought line 3
+books-when-dry,8,3,33.1,885,bought autodialer level 2
+books-when-dry,8,3,33.1,765,bought line 4
+books-when-dry,8,3,33.1,665,bought autodialer level 3
+books-when-dry,8,3,33.1,425,bought line 5
+books-when-dry,8,3,33.1,225,bought autodialer level 4
+books-when-dry,8,3,57.2,435,book done: Corner Offices
+books-when-dry,8,3,58.0,435,book given: The Board
+books-when-dry,8,3,100.3,2255,book done: The Board
+books-when-dry,8,3,100.3,905,bought book: Private Lines
+books-when-dry,8,3,148.6,5345,book done: Private Lines
+books-when-dry,8,3,148.6,5345,floor done
+books-when-dry,9,3,13.8,0,bought line 2
+books-when-dry,9,3,22.2,5,bought autodialer level 1
+books-when-dry,9,3,32.9,5,bought line 3
+books-when-dry,9,3,43.8,15,bought autodialer level 2
+books-when-dry,9,3,71.5,165,book done: Corner Offices
+books-when-dry,9,3,72.0,165,book given: The Board
+books-when-dry,9,3,72.0,45,bought line 4
+books-when-dry,9,3,84.0,25,bought autodialer level 3
+books-when-dry,9,3,84.2,1125,bought line 5
+books-when-dry,9,3,84.2,925,bought autodialer level 4
+books-when-dry,9,3,113.0,1285,book done: The Board
+books-when-dry,9,3,125.0,1325,book given: Private Lines
+books-when-dry,9,3,167.5,2075,book done: Private Lines
+books-when-dry,9,3,167.5,2075,floor done
+books-when-dry,10,3,8.9,0,bought line 2
+books-when-dry,10,3,15.8,5,bought autodialer level 1
+books-when-dry,10,3,27.0,5,bought line 3
+books-when-dry,10,3,40.5,15,bought autodialer level 2
+books-when-dry,10,3,53.0,855,bought line 4
+books-when-dry,10,3,53.0,755,bought autodialer level 3
+books-when-dry,10,3,53.0,515,bought line 5
+books-when-dry,10,3,53.0,315,bought autodialer level 4
+books-when-dry,10,3,65.8,465,book done: Corner Offices
+books-when-dry,10,3,74.0,495,book given: The Board
+books-when-dry,10,3,117.6,2355,book done: The Board
+books-when-dry,10,3,117.7,1005,bought book: Private Lines
+books-when-dry,10,3,171.0,3645,book done: Private Lines
+books-when-dry,10,3,171.0,3645,floor done
+books-when-dry,11,3,10.7,0,bought line 2
+books-when-dry,11,3,19.4,5,bought autodialer level 1
+books-when-dry,11,3,32.6,5,bought line 3
+books-when-dry,11,3,45.9,15,bought autodialer level 2
+books-when-dry,11,3,73.5,195,book done: Corner Offices
+books-when-dry,11,3,74.0,195,book given: The Board
+books-when-dry,11,3,74.0,75,bought line 4
+books-when-dry,11,3,84.9,15,bought autodialer level 3
+books-when-dry,11,3,86.4,1115,bought line 5
+books-when-dry,11,3,86.4,915,bought autodialer level 4
+books-when-dry,11,3,116.9,2655,book done: The Board
+books-when-dry,11,3,116.9,1305,bought book: Private Lines
+books-when-dry,11,3,158.8,3885,book done: Private Lines
+books-when-dry,11,3,158.8,3885,floor done
+books-when-dry,12,3,6.6,0,bought line 2
+books-when-dry,12,3,12.8,5,bought autodialer level 1
+books-when-dry,12,3,21.5,5,bought line 3
+books-when-dry,12,3,35.6,915,bought autodialer level 2
+books-when-dry,12,3,35.6,795,bought line 4
+books-when-dry,12,3,35.6,695,bought autodialer level 3
+books-when-dry,12,3,35.6,455,bought line 5
+books-when-dry,12,3,35.6,255,bought autodialer level 4
+books-when-dry,12,3,49.6,405,book done: Corner Offices
+books-when-dry,12,3,58.0,435,book given: The Board
+books-when-dry,12,3,97.5,955,book done: The Board
+books-when-dry,12,3,98.0,955,book given: Private Lines
+books-when-dry,12,3,139.7,5255,book done: Private Lines
+books-when-dry,12,3,139.7,5255,floor done
+books-when-dry,13,3,13.8,0,bought line 2
+books-when-dry,13,3,24.5,5,bought autodialer level 1
+books-when-dry,13,3,33.3,5,bought line 3
+books-when-dry,13,3,45.2,15,bought autodialer level 2
+books-when-dry,13,3,72.9,135,book done: Corner Offices
+books-when-dry,13,3,73.0,135,book given: The Board
+books-when-dry,13,3,73.0,15,bought line 4
+books-when-dry,13,3,83.7,35,bought autodialer level 3
+books-when-dry,13,3,101.5,35,bought line 5
+books-when-dry,13,3,126.3,235,book done: The Board
+books-when-dry,13,3,127.0,235,book given: Private Lines
+books-when-dry,13,3,127.0,35,bought autodialer level 4
+books-when-dry,13,3,168.1,785,book done: Private Lines
+books-when-dry,13,3,168.2,785,floor done
+books-when-dry,14,3,9.0,0,bought line 2
+books-when-dry,14,3,20.0,5,bought autodialer level 1
+books-when-dry,14,3,33.2,5,bought line 3
+books-when-dry,14,3,38.1,885,bought autodialer level 2
+books-when-dry,14,3,38.1,765,bought line 4
+books-when-dry,14,3,38.1,665,bought autodialer level 3
+books-when-dry,14,3,38.1,425,bought line 5
+books-when-dry,14,3,38.1,225,bought autodialer level 4
+books-when-dry,14,3,63.7,405,book done: Corner Offices
+books-when-dry,14,3,64.0,405,book given: The Board
+books-when-dry,14,3,106.2,2265,book done: The Board
+books-when-dry,14,3,106.2,915,bought book: Private Lines
+books-when-dry,14,3,150.7,1705,book done: Private Lines
+books-when-dry,14,3,150.7,1705,floor done
+books-when-dry,15,3,11.5,900,bought line 2
+books-when-dry,15,3,11.5,875,bought autodialer level 1
+books-when-dry,15,3,11.5,815,bought line 3
+books-when-dry,15,3,11.5,765,bought autodialer level 2
+books-when-dry,15,3,11.5,645,bought line 4
+books-when-dry,15,3,11.5,545,bought autodialer level 3
+books-when-dry,15,3,11.5,305,bought line 5
+books-when-dry,15,3,11.5,105,bought autodialer level 4
+books-when-dry,15,3,40.4,1335,book done: Corner Offices
+books-when-dry,15,3,40.4,785,bought book: The Board
+books-when-dry,15,3,79.0,2635,book done: The Board
+books-when-dry,15,3,79.0,1285,bought book: Private Lines
+books-when-dry,15,3,128.6,3875,book done: Private Lines
+books-when-dry,15,3,128.7,3875,floor done
+books-when-dry,16,3,8.8,0,bought line 2
+books-when-dry,16,3,17.3,5,bought autodialer level 1
+books-when-dry,16,3,26.1,5,bought line 3
+books-when-dry,16,3,45.1,15,bought autodialer level 2
+books-when-dry,16,3,72.2,165,book done: Corner Offices
+books-when-dry,16,3,73.0,165,book given: The Board
+books-when-dry,16,3,73.0,45,bought line 4
+books-when-dry,16,3,86.1,25,bought autodialer level 3
+books-when-dry,16,3,102.2,25,bought line 5
+books-when-dry,16,3,126.2,2865,book done: The Board
+books-when-dry,16,3,126.2,1515,bought book: Private Lines
+books-when-dry,16,3,126.2,1315,bought autodialer level 4
+books-when-dry,16,3,173.9,5755,book done: Private Lines
+books-when-dry,16,3,174.0,5755,floor done
+books-when-dry,17,3,11.3,0,bought line 2
+books-when-dry,17,3,22.1,5,bought autodialer level 1
+books-when-dry,17,3,34.4,905,bought line 3
+books-when-dry,17,3,34.4,855,bought autodialer level 2
+books-when-dry,17,3,34.4,735,bought line 4
+books-when-dry,17,3,34.4,635,bought autodialer level 3
+books-when-dry,17,3,34.4,395,bought line 5
+books-when-dry,17,3,34.4,195,bought autodialer level 4
+books-when-dry,17,3,61.1,2235,book done: Corner Offices
+books-when-dry,17,3,61.1,1685,bought book: The Board
+books-when-dry,17,3,103.1,6175,book done: The Board
+books-when-dry,17,3,103.1,4825,bought book: Private Lines
+books-when-dry,17,3,151.4,7465,book done: Private Lines
+books-when-dry,17,3,151.4,7465,floor done
+books-when-dry,18,3,8.7,0,bought line 2
+books-when-dry,18,3,15.5,5,bought autodialer level 1
+books-when-dry,18,3,24.2,5,bought line 3
+books-when-dry,18,3,40.3,15,bought autodialer level 2
+books-when-dry,18,3,52.3,855,bought line 4
+books-when-dry,18,3,52.3,755,bought autodialer level 3
+books-when-dry,18,3,52.3,515,bought line 5
+books-when-dry,18,3,52.3,315,bought autodialer level 4
+books-when-dry,18,3,63.4,435,book done: Corner Offices
+books-when-dry,18,3,75.0,465,book given: The Board
+books-when-dry,18,3,120.0,3625,book done: The Board
+books-when-dry,18,3,120.0,2275,bought book: Private Lines
+books-when-dry,18,3,169.2,3115,book done: Private Lines
+books-when-dry,18,3,169.2,3115,floor done
+books-when-dry,19,3,10.7,0,bought line 2
+books-when-dry,19,3,21.5,5,bought autodialer level 1
+books-when-dry,19,3,32.2,5,bought line 3
+books-when-dry,19,3,45.0,15,bought autodialer level 2
+books-when-dry,19,3,70.2,135,book done: Corner Offices
+books-when-dry,19,3,71.0,135,book given: The Board
+books-when-dry,19,3,71.0,15,bought line 4
+books-when-dry,19,3,79.5,35,bought autodialer level 3
+books-when-dry,19,3,99.9,35,bought line 5
+books-when-dry,19,3,123.0,235,book done: The Board
+books-when-dry,19,3,123.0,235,book given: Private Lines
+books-when-dry,19,3,123.0,35,bought autodialer level 4
+books-when-dry,19,3,165.3,2585,book done: Private Lines
+books-when-dry,19,3,165.4,2585,floor done
+books-when-dry,20,3,8.5,0,bought line 2
+books-when-dry,20,3,17.6,905,bought autodialer level 1
+books-when-dry,20,3,17.6,845,bought line 3
+books-when-dry,20,3,17.6,795,bought autodialer level 2
+books-when-dry,20,3,17.6,675,bought line 4
+books-when-dry,20,3,17.6,575,bought autodialer level 3
+books-when-dry,20,3,17.6,335,bought line 5
+books-when-dry,20,3,17.6,135,bought autodialer level 4
+books-when-dry,20,3,47.5,1305,book done: Corner Offices
+books-when-dry,20,3,47.5,755,bought book: The Board
+books-when-dry,20,3,94.0,8705,book done: The Board
+books-when-dry,20,3,94.0,7355,bought book: Private Lines
+books-when-dry,20,3,137.2,9985,book done: Private Lines
+books-when-dry,20,3,137.2,9985,floor done
