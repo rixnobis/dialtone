@@ -13,6 +13,15 @@ sold. A supervisor you never see rings to check your numbers.
 The building has four floors and you start on the bottom one. Each floor calls a different kind of
 number, and each floor has someone on it who wants out.
 
+## Tone
+
+The model is Hotline Miami's answering machine: a phone message that sounds like an ordinary errand
+and is an order. The corp line in this game works the same way. Its quota calls stay cheerful and
+dull on the surface (a customer at an address "is expecting to hear from us", a book "needs closing
+out by Friday"), and what a call or a "sale" actually does to the person on the other end is never
+said. The player works it out from what changes: a number that bought comes back later as a click,
+a name from one floor turns up in the next floor's book. No character ever explains the company.
+
 ## The cast
 
 - **You.** Never speak on the line; the pitch happens off screen, in the gap before the caller's
@@ -54,10 +63,12 @@ that clicks used to be somebody's line on this floor. Ends when the insider's la
 out, and asks you to follow.
 
 **Act 3, the third floor: large business.** Switchboards and receptionists who have heard every
-pitch. Few numbers per book, slow pick-ups, big sales. Here you learn what the company sells: the
-calls themselves. Every number that answers, every number that buys, goes into a book that somebody
-on another floor is made to call. The books you buy were written by people like you. The quota is
-not about money; it is about keeping the books full. Ends on the third promotion.
+pitch. Few numbers per book, slow pick-ups, big sales. The corp line starts giving errands with each
+quota: call this firm before noon, make sure this office hears the offer twice. They read as sales
+targets. What the player can see is the after: a firm you were told to call twice stops answering,
+and its number shows up in the next book as a click. What the company sells is the calls themselves,
+and the books you buy were written by people like you; nobody says so, the books and the corp line
+show it. Ends on the third promotion.
 
 **Act 4, the top floor: the executives.** Direct lines, assistants, and one unlisted number that the
 last insider leaves you. It rings at the end of the long corridor. The supervisor answers ("Pick up.
