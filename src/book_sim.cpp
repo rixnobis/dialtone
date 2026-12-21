@@ -26,9 +26,15 @@ const eastl::array<Book, BOOK_COUNT> BookSim::c_books = {{
 	 .fee = 6, .bonus = 110, .price = 400, .unlockAfter = 1},
 	{.name = "Harbor Front", .category = 1, .entries = 40, .dudPercent = 15, .pickupPercent = 38, .salePercent = 35,
 	 .fee = 8, .bonus = 150, .price = 750, .unlockAfter = 2},
+	{.name = "Midtown Towers", .category = 2, .entries = 20, .dudPercent = 10, .pickupPercent = 30, .salePercent = 34,
+	 .fee = 15, .bonus = 320, .price = 0, .unlockAfter = 0},
+	{.name = "Union Exchange", .category = 2, .entries = 24, .dudPercent = 10, .pickupPercent = 28, .salePercent = 34,
+	 .fee = 18, .bonus = 450, .price = 1500, .unlockAfter = 1},
+	{.name = "Northgate Holdings", .category = 2, .entries = 28, .dudPercent = 8, .pickupPercent = 26, .salePercent = 33,
+	 .fee = 22, .bonus = 640, .price = 3500, .unlockAfter = 2},
 }};
 
-const char* const BookSim::c_categories[CATEGORY_COUNT] = {"RESIDENTIAL", "SMALL BUSINESS"};
+const char* const BookSim::c_categories[CATEGORY_COUNT] = {"RESIDENTIAL", "SMALL BUSINESS", "LARGE BUSINESS"};
 const char* const BookSim::c_perkNames[PERK_COUNT] = {"Fast talker", "Warm voice", "Bulk buyer"};
 
 // all in vsync ticks
@@ -1071,8 +1077,10 @@ void BookSim::Load(const BookSave& in) {
 	}
 	m_category = eastl::min<uint8_t>(in.category, CATEGORY_COUNT - 1);
 	m_owned = in.owned & ((1u << BOOK_COUNT) - 1);
-	if (!m_owned) {
-		m_owned = 1u << (m_category == 0 ? 0 : RESIDENTIAL_BOOKS);
+	for (uint8_t b = 0; b < BOOK_COUNT && !m_owned; b++) {
+		if (c_books[b].category == m_category && c_books[b].price == 0) {
+			m_owned = 1u << b; // the category's first book
+		}
 	}
 	m_lineCount = eastl::clamp<uint8_t>(in.lines, 1, BOOK_MAX_LINES);
 	for (uint8_t i = 0; i < BOOK_MAX_LINES; i++) {

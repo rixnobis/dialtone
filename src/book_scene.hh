@@ -68,6 +68,7 @@ class BookScene final : public DeskScene, public BookListener {
 	void RequestSave(void) { m_savePending = true; }
 	void Toast(uint16_t ticks, const char* fmt, ...);
 	void InsiderCall(uint8_t booksDone);
+	VoiceLines::Tier CallerTier(uint8_t book) const;
 	void Banner(uint16_t ticks, psyqo::Color colour, const char* top, const char* bottom);
 	uint8_t PanelCount(void) const; // entries in the panel's book, plus the note once it is there
 	uint8_t ShopCount(void);		// fills m_shopItems: the fixed items, then the books for sale

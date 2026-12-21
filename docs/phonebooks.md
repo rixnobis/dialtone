@@ -181,8 +181,10 @@ and unspent standing stays for the next time.
 Start puts you in small business with Main St Shops and a new desk; Garage Row, Medical Plaza and
 Harbor Front are for sale as you finish books there. After each small business book the insider
 rings your line once it is free, with a line on the bottom row. Once all four are done the office
-offers a promotion again (small business again, fresh books and a fresh desk, more standing). Large
-business and the executives are later.
+offers a promotion up to large business: Midtown Towers, then Union Exchange and Northgate
+Holdings, few numbers, slow pick-ups, big sales, and a line board that lights for calls that are not
+yours. Its callers are the small business voices for now. After large business the office offers
+large business again; the executives are later.
 
 ![The promotion](img/books-promo.png)
 
