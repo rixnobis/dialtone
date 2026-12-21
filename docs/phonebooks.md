@@ -6,7 +6,7 @@ pays a little for every call that rings and a bonus for a sale. Buy phone books 
 them, number by number. Somebody higher up is watching your numbers.
 
 What is in: the four residential books, lines, an autodialer that grows into a bank of calls, the
-corp on the phone, the first note, and the promotion to small business, which has one book so far.
+corp on the phone, the first note, and the promotion to small business and its four books.
 Large business and CEOs are later; the office shows them locked.
 
 ![The open book](img/books-panel.png)
@@ -178,9 +178,11 @@ and unspent standing stays for the next time.
 | Warm voice | pick-up chance +4 points in every book | 5 | the same |
 | Bulk buyer | autodialer, motor and tray 10% cheaper | 5 | the same |
 
-Start puts you in small business with Main St Shops and a new desk. For now its book is the only
-one: once it is done, the office offers a promotion again (small business again, a fresh book and a
-fresh desk, more standing). Large business and CEOs are later.
+Start puts you in small business with Main St Shops and a new desk; Garage Row, Medical Plaza and
+Harbor Front are for sale as you finish books there. After each small business book the insider
+rings your line once it is free, with a line on the bottom row. Once all four are done the office
+offers a promotion again (small business again, fresh books and a fresh desk, more standing). Large
+business and the executives are later.
 
 ![The promotion](img/books-promo.png)
 

@@ -1135,3 +1135,20 @@ void BookSim::DebugPredial(uint8_t leave) {
 	printf("DIALTONE: predialed, %d left in the last book\n", leave);
 	CheckNote();
 }
+
+void BookSim::DebugSmallBusiness(uint8_t books, uint8_t leave) {
+	m_category = 1;
+	ResetRun();
+	for (uint8_t b = RESIDENTIAL_BOOKS; b < RESIDENTIAL_BOOKS + books && b < BOOK_COUNT; b++) {
+		m_owned |= 1u << b;
+		uint8_t n = c_books[b].entries;
+		if (b == RESIDENTIAL_BOOKS + books - 1) {
+			n = n > leave ? n - leave : 0;
+		}
+		for (uint8_t i = 0; i < n; i++) {
+			m_status[b][i] = uint8_t(m_duds[b][i] ? Entry::Dud : Entry::NoAnswer);
+			m_calls++;
+		}
+	}
+	printf("DIALTONE: small business, %d books, %d left in the last\n", books, leave);
+}
