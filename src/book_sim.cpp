@@ -19,7 +19,9 @@ const eastl::array<Book, BOOK_COUNT> BookSim::c_books = {{
 	 .fee = 2, .bonus = 40, .price = 90, .unlockAfter = 2},
 	{.name = "Main St Shops", .category = 1, .entries = 32, .dudPercent = 20, .pickupPercent = 50, .salePercent = 36,
 	 .fee = 4, .bonus = 60, .price = 0, .unlockAfter = 0},
-	// prices and odds below are first guesses, not tuned by a playthrough yet
+	// upstairs prices: each book costs about half of what the category's earlier books pay on
+	// average (expected per call = (1 - dud) * (fee + pickup * sale * bonus)), the ratio small
+	// business already had. A model, not a measured playthrough: tools/book_economy.py prints it
 	{.name = "Garage Row", .category = 1, .entries = 32, .dudPercent = 22, .pickupPercent = 46, .salePercent = 36,
 	 .fee = 5, .bonus = 80, .price = 180, .unlockAfter = 1},
 	{.name = "Medical Plaza", .category = 1, .entries = 36, .dudPercent = 18, .pickupPercent = 42, .salePercent = 35,
@@ -29,15 +31,15 @@ const eastl::array<Book, BOOK_COUNT> BookSim::c_books = {{
 	{.name = "Midtown Towers", .category = 2, .entries = 20, .dudPercent = 10, .pickupPercent = 30, .salePercent = 34,
 	 .fee = 15, .bonus = 320, .price = 0, .unlockAfter = 0},
 	{.name = "Union Exchange", .category = 2, .entries = 24, .dudPercent = 10, .pickupPercent = 28, .salePercent = 34,
-	 .fee = 18, .bonus = 450, .price = 1500, .unlockAfter = 1},
+	 .fee = 18, .bonus = 450, .price = 450, .unlockAfter = 1},
 	{.name = "Northgate Holdings", .category = 2, .entries = 28, .dudPercent = 8, .pickupPercent = 26, .salePercent = 33,
-	 .fee = 22, .bonus = 640, .price = 3500, .unlockAfter = 2},
+	 .fee = 22, .bonus = 640, .price = 1100, .unlockAfter = 2},
 	{.name = "Corner Offices", .category = 3, .entries = 12, .dudPercent = 5, .pickupPercent = 22, .salePercent = 32,
 	 .fee = 30, .bonus = 900, .price = 0, .unlockAfter = 0},
 	{.name = "The Board", .category = 3, .entries = 14, .dudPercent = 5, .pickupPercent = 20, .salePercent = 32,
-	 .fee = 40, .bonus = 1300, .price = 6000, .unlockAfter = 1},
+	 .fee = 40, .bonus = 1300, .price = 550, .unlockAfter = 1},
 	{.name = "Private Lines", .category = 3, .entries = 16, .dudPercent = 4, .pickupPercent = 18, .salePercent = 31,
-	 .fee = 50, .bonus = 1800, .price = 12000, .unlockAfter = 2},
+	 .fee = 50, .bonus = 1800, .price = 1350, .unlockAfter = 2},
 }};
 
 const char* const BookSim::c_categories[CATEGORY_COUNT] = {"RESIDENTIAL", "SMALL BUSINESS", "LARGE BUSINESS", "EXECUTIVES"};
