@@ -185,8 +185,10 @@ offers a promotion up to large business: Midtown Towers, then Union Exchange and
 Holdings, few numbers, slow pick-ups, big sales, and a line board that lights for calls that are not
 yours. Its callers are the small business voices for now. There the corp line also names a number
 that "expects us. Twice, today.": call it twice before the next corp call and the corp pays the
-book's sale bonus on top, and marks the number closed. After large business the office offers
-large business again; the executives are later.
+book's sale bonus on top, and marks the number closed. After large business comes the top
+floor, the executives: Corner Offices, The Board and Private Lines. Finish all three and the corp
+line gives you one more number that is in no book. What happens when you call it is the ending;
+after it the office starts you again on the ground floor with your standing and perks.
 
 ![The promotion](img/books-promo.png)
 

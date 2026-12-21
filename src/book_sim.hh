@@ -11,11 +11,11 @@ class Rand;
 // open one after the other by promotion.
 
 static constexpr uint8_t RESIDENTIAL_BOOKS = 4;
-static constexpr uint8_t BOOK_COUNT = 11; // residential, small business, large business
+static constexpr uint8_t BOOK_COUNT = 14; // residential, small business, large business, executives
 // room in the save for every book the finished game will have, so adding one needs no new format
 static constexpr uint8_t BOOK_SLOTS = 16;
 static_assert(BOOK_COUNT <= BOOK_SLOTS);
-static constexpr uint8_t CATEGORY_COUNT = 3;
+static constexpr uint8_t CATEGORY_COUNT = 4;
 static constexpr uint8_t BOOK_MAX_ENTRIES = 40;
 static constexpr uint8_t BOOK_MAX_LINES = 10;
 static constexpr uint8_t BOOK_NUMBER_LENGTH = 7;
@@ -111,7 +111,7 @@ struct BookSave {
 	uint8_t queueLength, queueCursor;
 	QueueItem queue[QUEUE_MAX];
 	uint8_t noteState;
-	uint8_t pad0;
+	uint8_t endState; // act 4: 0, 1 the last number given, 2 called
 	uint16_t owned; // a bit per book
 	uint16_t supervisorCalls;
 	uint16_t quota;
@@ -250,6 +250,11 @@ class BookSim final {
 	// 0 none, 1 the note is in the book, 2 its number answered, 3 the scene is over
 	uint8_t NoteState(void) const { return m_noteState; }
 	void NoteSceneOver(void) { m_noteState = 3; }
+	// act 4: the unlisted number, once every executive book is done
+	uint8_t EndState(void) const { return m_endState; }
+	void EndNumber(char* out) const;
+	// after the ending: back to the ground floor with a new building, standing and perks kept
+	void NewGame(void);
 
 	// test builds only (DIALTONE_START_CASH, DIALTONE_PREDIAL, DIALTONE_START_STANDING)
 	void DebugCash(uint32_t amount) { Pay(amount); }
@@ -285,6 +290,7 @@ class BookSim final {
 	uint16_t m_numbers[BOOK_COUNT][BOOK_MAX_ENTRIES] = {{0}};
 	uint8_t m_duds[BOOK_COUNT][BOOK_MAX_ENTRIES] = {{0}};
 	uint16_t m_noteNumber = 0;
+	uint16_t m_endNumber = 0;
 	uint8_t m_status[BOOK_COUNT][BOOK_MAX_ENTRIES] = {{0}};
 	uint16_t m_owned = 1;
 
@@ -315,6 +321,7 @@ class BookSim final {
 	uint16_t m_corpIdle = 0;
 
 	uint8_t m_noteState = 0;
+	uint8_t m_endState = 0;
 
 	uint32_t m_standing = 0;
 	uint8_t m_perks[PERK_COUNT] = {0};

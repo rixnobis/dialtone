@@ -32,9 +32,15 @@ const eastl::array<Book, BOOK_COUNT> BookSim::c_books = {{
 	 .fee = 18, .bonus = 450, .price = 1500, .unlockAfter = 1},
 	{.name = "Northgate Holdings", .category = 2, .entries = 28, .dudPercent = 8, .pickupPercent = 26, .salePercent = 33,
 	 .fee = 22, .bonus = 640, .price = 3500, .unlockAfter = 2},
+	{.name = "Corner Offices", .category = 3, .entries = 12, .dudPercent = 5, .pickupPercent = 22, .salePercent = 32,
+	 .fee = 30, .bonus = 900, .price = 0, .unlockAfter = 0},
+	{.name = "The Board", .category = 3, .entries = 14, .dudPercent = 5, .pickupPercent = 20, .salePercent = 32,
+	 .fee = 40, .bonus = 1300, .price = 6000, .unlockAfter = 1},
+	{.name = "Private Lines", .category = 3, .entries = 16, .dudPercent = 4, .pickupPercent = 18, .salePercent = 31,
+	 .fee = 50, .bonus = 1800, .price = 12000, .unlockAfter = 2},
 }};
 
-const char* const BookSim::c_categories[CATEGORY_COUNT] = {"RESIDENTIAL", "SMALL BUSINESS", "LARGE BUSINESS"};
+const char* const BookSim::c_categories[CATEGORY_COUNT] = {"RESIDENTIAL", "SMALL BUSINESS", "LARGE BUSINESS", "EXECUTIVES"};
 const char* const BookSim::c_perkNames[PERK_COUNT] = {"Fast talker", "Warm voice", "Bulk buyer"};
 
 // all in vsync ticks
@@ -122,6 +128,23 @@ void BookSim::Generate(void) {
 	for (uint8_t b = RESIDENTIAL_BOOKS; b < BOOK_COUNT; b++) {
 		generate(b);
 	}
+	k = 0;
+	do {
+		m_endNumber = Hash(0xe9d, k++) % 10000;
+	} while (m_endNumber < 100 || m_endNumber == m_noteNumber || used(m_endNumber, BOOK_COUNT - 1, c_books[BOOK_COUNT - 1].entries));
+}
+
+void BookSim::EndNumber(char* out) const { snprintf(out, BOOK_NUMBER_LENGTH + 1, "555%04d", m_endNumber); }
+
+void BookSim::NewGame(void) {
+	m_category = 0;
+	m_noteState = 0;
+	m_endState = 0;
+	m_seed = m_seed * 1664525u + 1013904223u;
+	Generate();
+	ResetRun();
+	SetCorp("Welcome. Sit down. Not that chair.");
+	printf("DIALTONE: new game standing=%d promotions=%d\n", m_standing, m_promotions);
 }
 
 void BookSim::ResetRun(void) {
@@ -410,6 +433,9 @@ void BookSim::StartCall(uint8_t index) {
 	if (ours && m_noteState >= 1 && m_noteState < 3 && suffix == m_noteNumber && !line.byMachine) {
 		line.entry = ENTRY_NOTE;
 	}
+	if (ours && m_endState == 1 && suffix == m_endNumber && !line.byMachine) {
+		line.entry = ENTRY_NOTE; // the same kind of call: it rings, then the scene takes over
+	}
 	m_calls++;
 
 	line.state = BookLineState::Ringing;
@@ -511,6 +537,16 @@ void BookSim::EndCall(uint8_t index, CallOutcome outcome) {
 }
 
 void BookSim::CheckNote(void) {
+	if (m_category == CATEGORY_COUNT - 1) {
+		// the top floor: every executive book done gives the last number
+		if (m_endState == 0 && BooksIn(m_category) && BooksDoneIn(m_category) == BooksIn(m_category)) {
+			m_endState = 1;
+			SetCorp("One more call. 555-%04d.", m_endNumber);
+			printf("DIALTONE: end number 555%04d calls=%d\n", m_endNumber, m_calls);
+			m_listener->OnNote();
+		}
+		return;
+	}
 	for (uint8_t b = 0; b < RESIDENTIAL_BOOKS; b++) {
 		if (!Owned(b) || !BookDone(b)) {
 			return;
@@ -569,7 +605,11 @@ void BookSim::TickLine(uint8_t index) {
 				line.timer = HANG_UP_TALK_TICKS;
 				m_listener->OnHangUp(index);
 			} else if (line.pending == CallOutcome::Note) {
-				m_noteState = 2;
+				if (m_endState == 1) {
+					m_endState = 2;
+				} else {
+					m_noteState = 2;
+				}
 				line.state = BookLineState::Idle;
 				line.outcome = CallOutcome::Note;
 				if (index == m_handLine) {
@@ -740,7 +780,7 @@ bool BookSim::ToggleQueued(uint8_t book, uint8_t entry) {
 }
 
 void BookSim::TickSupervisor(void) {
-	if (m_noteState == 2) {
+	if (m_noteState == 2 || m_endState == 2) {
 		return; // the note's call has the room to itself
 	}
 	// someone listening on your own line holds the corp's clock: their call never comes mid-pitch
@@ -894,6 +934,9 @@ bool BookSim::PromotionReady(void) const {
 	if (m_category == 0) {
 		return m_noteState == 3;
 	}
+	if (m_category == CATEGORY_COUNT - 1) {
+		return false; // the top floor ends on a call, not a promotion
+	}
 	return BooksDoneIn(m_category) == BooksIn(m_category);
 }
 
@@ -1016,6 +1059,7 @@ void BookSim::Save(BookSave& out) const {
 		out.queue[i] = m_queue[i];
 	}
 	out.noteState = m_noteState == 2 ? 1 : m_noteState; // a call cut off by the save is not over
+	out.endState = m_endState == 2 ? 1 : m_endState;
 	out.owned = m_owned;
 	out.supervisorCalls = m_supervisorCalls;
 	out.quota = m_quota;
@@ -1145,6 +1189,7 @@ void BookSim::Load(const BookSave& in) {
 	m_queueCursor = m_queueLength ? in.queueCursor % m_queueLength : 0;
 	PruneQueue();
 	m_noteState = eastl::min<uint8_t>(in.noteState, 3);
+	m_endState = m_category == CATEGORY_COUNT - 1 ? eastl::min<uint8_t>(in.endState, 1) : 0;
 	m_supervisorCalls = in.supervisorCalls;
 	m_quota = in.quota;
 	m_quotaFrom = eastl::min(in.quotaFrom, m_calls);
