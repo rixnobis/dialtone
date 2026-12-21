@@ -81,8 +81,29 @@ It's me. Obviously."): there is nobody above him, there never was, the top floor
 he has been calling himself through you. The last call is yours to make: hang up every line, and the
 game ends on a dial tone.
 
-After the end, the office offers a new game with your standing kept, for anyone who wants to run the
-building again faster.
+## Three endings
+
+The branch is one errand. On the third floor the corp line's first errand names the insider's own
+number, the one from the sticky note, and says nothing about whose it is. It reads like every other
+errand. Call it twice and the insider is "taken care of" like any other closed number; let it lapse
+and they are still out there. The game never asks the question and never points at it.
+
+- **The chair (bad).** You closed the insider's number. At the end of the corridor the supervisor
+  answers, and he is pleased for once: the chair is yours, he is going home. There is no L2. Your
+  phone rings, a new hire's voice says hello, and the game ends with you on the supervisor's line.
+- **The dial tone (good).** You let the insider's errand lapse. The call at the end of the corridor
+  plays as it does now, and before the supervisor picks up the insider gets one line in: they are out.
+  You hang up every line and the game ends on a dial tone.
+- **The street (secret).** Only for a player who let the insider live and still remembers the number
+  on the sticky note from the ground floor. Dialled from the top floor, it is in no book and on no
+  line of the corp's, and it rings outside the building. The insider answers and tells you about the
+  door on the ground floor nobody uses. You never make the last call: the game ends with the building
+  ringing behind you, unanswered.
+
+Nothing on screen marks which ending is coming, and the office never shows the insider's number again.
+
+After any ending, the office offers a new game with your standing kept, for anyone who wants to run
+the building again faster, or differently.
 
 ## What each act adds
 
