@@ -1,0 +1,38 @@
+[upgrades-first] floor 0 RESIDENTIAL: finished 20/20 seeds, minutes median 11.8 min 8.3 max 20.9 (0 timed out at 240 min)
+  Oak Avenue           handed over by the corp in 20 seeds, minutes median 2.0
+  Maple Heights        handed over by the corp in 20 seeds, minutes median 4.6
+  Pine Ridge           handed over by the corp in 20 seeds, minutes median 9.7
+[upgrades-first] floor 1 SMALL BUSINESS: finished 20/20 seeds, minutes median 11.2 min 10.0 max 21.3 (0 timed out at 240 min)
+  Garage Row           handed over by the corp in 20 seeds, minutes median 3.9
+  Medical Plaza        handed over by the corp in 20 seeds, minutes median 6.7
+  Harbor Front         handed over by the corp in 20 seeds, minutes median 9.0
+[upgrades-first] floor 2 LARGE BUSINESS: finished 20/20 seeds, minutes median 10.4 min 7.7 max 52.1 (0 timed out at 240 min)
+  Union Exchange       handed over by the corp in 20 seeds, minutes median 4.1
+  Northgate Holdings   handed over by the corp in 20 seeds, minutes median 7.5
+[upgrades-first] floor 3 EXECUTIVES: finished 20/20 seeds, minutes median 46.6 min 9.7 max 217.8 (0 timed out at 240 min)
+  The Board            handed over by the corp in 20 seeds, minutes median 39.5
+  Private Lines        handed over by the corp in 20 seeds, minutes median 43.4
+[books-when-dry] floor 0 RESIDENTIAL: finished 20/20 seeds, minutes median 9.1 min 8.1 max 10.0 (0 timed out at 240 min)
+  Oak Avenue           bought in 10/20 seeds, minutes median 1.8 min 1.6 max 2.3
+  Oak Avenue           handed over by the corp in 10 seeds, minutes median 1.8
+  Maple Heights        bought in 6/20 seeds, minutes median 4.1 min 3.6 max 4.9
+  Maple Heights        handed over by the corp in 14 seeds, minutes median 4.4
+  Pine Ridge           bought in 6/20 seeds, minutes median 6.4 min 6.1 max 6.8
+  Pine Ridge           handed over by the corp in 14 seeds, minutes median 6.9
+[books-when-dry] floor 1 SMALL BUSINESS: finished 20/20 seeds, minutes median 11.0 min 10.0 max 12.2 (0 timed out at 240 min)
+  Garage Row           bought in 8/20 seeds, minutes median 3.9 min 3.6 max 4.5
+  Garage Row           handed over by the corp in 12 seeds, minutes median 3.7
+  Medical Plaza        bought in 2/20 seeds, minutes median 5.5 min 5.2 max 5.7
+  Medical Plaza        handed over by the corp in 18 seeds, minutes median 6.6
+  Harbor Front         handed over by the corp in 20 seeds, minutes median 8.7
+[books-when-dry] floor 2 LARGE BUSINESS: finished 20/20 seeds, minutes median 10.0 min 7.7 max 11.6 (0 timed out at 240 min)
+  Union Exchange       bought in 5/20 seeds, minutes median 4.0 min 3.9 max 4.2
+  Union Exchange       handed over by the corp in 15 seeds, minutes median 4.0
+  Northgate Holdings   handed over by the corp in 20 seeds, minutes median 7.2
+[books-when-dry] floor 3 EXECUTIVES: finished 20/20 seeds, minutes median 11.2 min 9.8 max 12.8 (0 timed out at 240 min)
+  The Board            bought in 11/20 seeds, minutes median 3.9 min 3.6 max 4.3
+  The Board            handed over by the corp in 9 seeds, minutes median 4.1
+  Private Lines        bought in 3/20 seeds, minutes median 7.5 min 6.7 max 7.6
+  Private Lines        handed over by the corp in 17 seeds, minutes median 8.1
+control, residential, hand only, 1 line, no shop items, dialled as fast as 3 keys a second, median over 20 seeds: minutes 13.9, sales 14.0 (min 9 max 19), calls 112, earned $550 (min 343 max 770), spent on books $155, cash left $394
+control, residential, hand only, 1 line, no shop items, a number every 900 ticks, median over 20 seeds: minutes 28.1, sales 13.0 (min 7 max 19), calls 112, earned $554 (min 338 max 733), spent on books $155, cash left $398

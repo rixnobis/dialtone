@@ -181,7 +181,8 @@ class BookSim final {
 	const char* CorpLine(void) const { return m_corpLine; }
 
 	// the shop's fixed items
-	uint32_t ShopPrice(uint8_t item) const; // 0: nothing more to buy there
+	uint32_t ShopPrice(uint8_t item) const;
+	uint32_t ShopBasePrice(uint8_t item) const; // the ground floor's price // 0: nothing more to buy there
 	bool ShopLocked(uint8_t item) const;	// the next level needs a promotion
 	bool ShopNeedsLine(uint8_t item) const; // the first autodialer needs a second line to use
 	bool Buy(uint8_t item);
