@@ -39,7 +39,8 @@ struct Book {
 };
 
 // what the book shows next to a number, the last thing that happened when it was called; Sold sticks
-enum class Entry : uint8_t { Unknown, Dud, NoAnswer, HungUp, Sold, NoSale };
+// Closed: the corp's errand on that number is done; it never rings again
+enum class Entry : uint8_t { Unknown, Dud, NoAnswer, HungUp, Sold, NoSale, Closed };
 
 enum class BookLineState : uint8_t { Locked, Idle, Dialing, Ringing, Talking };
 
@@ -55,7 +56,7 @@ struct BookLine {
 	uint16_t rest = 0;						 // an autodialer line waits this long after its call
 	CallOutcome pending = CallOutcome::None; // what the call is going to be, rolled when it starts ringing
 	CallOutcome outcome = CallOutcome::None; // what the last call was
-	uint8_t paid = 0;
+	uint32_t paid = 0;
 };
 
 struct QueueItem {
@@ -255,8 +256,9 @@ class BookSim final {
 	void DebugStanding(uint32_t amount) { m_standing += amount; }
 	// owns every residential book and marks every number called but the last `leave` of the last one
 	void DebugPredial(uint8_t leave);
-	// test builds: promoted to small business, the first `books` books yours, the last with `leave` left
-	void DebugSmallBusiness(uint8_t books, uint8_t leave);
+	// test builds: promoted to `category` (small business by default), its first `books` books yours, the
+	// last with `leave` left
+	void DebugSmallBusiness(uint8_t books, uint8_t leave, uint8_t category = 1);
 	// test builds (DIALTONE_FIRSTDONE): the first book called to the end, nothing else yours, no cash
 	void DebugFirstDone(void);
 
@@ -306,6 +308,9 @@ class BookSim final {
 	uint32_t m_simTick = 0; // ticks since the scene started, for the log
 	uint16_t m_quota = 0;
 	uint32_t m_quotaFrom = 0;
+	// large business up: the number the corp line wants called twice before its next call
+	uint8_t m_errandBook = 0, m_errandEntry = ENTRY_NONE, m_errandCalls = 0;
+	void SetErrand(void);
 	char m_corpLine[40] = {0};
 	uint16_t m_corpIdle = 0;
 
