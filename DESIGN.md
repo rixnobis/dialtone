@@ -44,6 +44,11 @@ lines, the autodialer, the books), pays you standing for the calls and sales beh
 you to where the next note is. Standing buys perks that stay with you from floor to floor, so each
 floor's first hour goes faster than the last.
 
+Each floor also shows more of the machine and never its edge. The line board on your desk lights
+for calls that are not yours, a few on the ground floor and more on every floor after; the corp's
+money does not run out, whatever the quota says. That is why the ending is a choice and not a win:
+nobody stops the company, you only stop answering it.
+
 ## The acts
 
 Each act is one floor, one category of phone book, one insider and one promotion.
