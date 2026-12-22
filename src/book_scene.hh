@@ -60,6 +60,7 @@ class BookScene final : public DeskScene, public BookListener {
 	void DrawHud(uint32_t deltaTime);
 	void DrawPage(void);
 	void DrawIntro(void);
+	void Demo(uint32_t deltaTime);
 	void TickClock(void);
 	void SaveNow(void);
 	void RequestSave(void) { m_savePending = true; }

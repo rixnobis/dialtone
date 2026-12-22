@@ -929,10 +929,10 @@ void BookScene::UpdateShop(void) {
 					}
 					break;
 				case 2:
-					snprintf(name, sizeof(name), "Faster motor %d", m_sim.Motor() + next);
+					snprintf(name, sizeof(name), m_sim.HasAutodialer() ? "Faster motor %d" : "Faster motor", m_sim.Motor() + next);
 					break;
 				default:
-					snprintf(name, sizeof(name), "Bigger tray %d", m_sim.Tray() + next);
+					snprintf(name, sizeof(name), m_sim.HasAutodialer() ? "Bigger tray %d" : "Bigger tray", m_sim.Tray() + next);
 					break;
 			}
 			why = i >= 2 && !m_sim.HasAutodialer() ? "needs the autodialer"
@@ -1104,7 +1104,7 @@ void BookScene::DrawIntro(void) {
 	}
 	static constexpr const char* keys[][2] = {
 		{UI_CROSS " Dial", UI_CIRCLE " Undo a digit"},		   {UI_TRIANGLE " The book", UI_SQUARE " List a number"},
-		{UI_L2 " Hang up", UI_R2 " Answer, next number"}, {UI_START " The office", UI_SELECT " Supplies"}};
+		{UI_L2 " Hang up", UI_R2 " Answer, or next"}, {UI_START " The office", UI_SELECT " Supplies"}};
 	for (uint8_t i = 0; i < 4; i++) {
 		Say(40, 108 + i * 20, c_white, Align::LEFT, "%s", keys[i][0]);
 		Say(150, 108 + i * 20, c_white, Align::LEFT, "%s", keys[i][1]);
@@ -1393,6 +1393,40 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 	}
 }
 
+#ifdef DIALTONE_DEMO
+// test builds: the game plays itself, for a console with nobody at the pad, and writes no saves
+// (DIALTONE_DEMO=2 draws the desk without the UI, to time it).
+// Each screen's frame cost goes to the log: vsyncs per frame times 100
+void BookScene::Demo(uint32_t deltaTime) {
+	using Button = psyqo::AdvancedPad::Button;
+	struct Press {
+		uint16_t at;
+		Button button;
+	};
+	static constexpr Press presses[] = {
+		{360, Button::Cross},	  // the intro away
+		{700, Button::Start},	  {1060, Button::Circle}, // the office
+		{1100, Button::Select},	  {1200, Button::Cross},  {1260, Button::R1},	 {1320, Button::Cross}, {1600, Button::Circle},
+		{1660, Button::Triangle}, {1720, Button::Square}, {1760, Button::R2},	 {1800, Button::Square}, {2060, Button::Triangle},
+		// 555-7465, from the 1
+		{2100, Button::Right},	  {2112, Button::Down},	  {2124, Button::Cross}, {2148, Button::Cross}, {2172, Button::Cross},
+		{2196, Button::Left},	  {2208, Button::Down},	  {2220, Button::Cross}, {2232, Button::Up},	{2244, Button::Cross},
+		{2256, Button::Right},	  {2268, Button::Right},  {2280, Button::Cross}, {2292, Button::Left},	{2304, Button::Cross},
+		{3000, Button::Triangle}};
+	static uint32_t now = 0, frames = 0, ticks = 0;
+	static uint8_t next = 0;
+	m_savePending = false;
+	now += deltaTime;
+	frames++;
+	ticks += deltaTime;
+	if (next < sizeof(presses) / sizeof(presses[0]) && now >= presses[next].at) {
+		printf("DIALTONE: demo at=%d vsyncs/frame x100=%d\n", now, ticks * 100 / frames);
+		frames = ticks = 0;
+		HandleButton(presses[next++].button);
+	}
+}
+#endif
+
 void BookScene::frame() {
 	auto& renderer = Renderer::Instance();
 	uint32_t deltaTime = renderer.Process();
@@ -1400,6 +1434,9 @@ void BookScene::frame() {
 		return;
 	}
 
+#ifdef DIALTONE_DEMO
+	Demo(deltaTime);
+#endif
 	m_flashTimer += deltaTime;
 	m_saidTimer = m_saidTimer > deltaTime ? m_saidTimer - deltaTime : 0;
 	TickClock();
@@ -1488,6 +1525,9 @@ void BookScene::frame() {
 
 	UpdateDesk();
 	renderer.Render(deltaTime);
+#if DIALTONE_DEMO == 2
+	return; // the desk alone, to time it
+#endif
 	if (!page) {
 		DrawKeyDigits();
 		DrawReadout();

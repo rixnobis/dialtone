@@ -98,17 +98,12 @@ static constexpr uint16_t IconCode(char c) {
 	return 0x20 + (i <= 8 ? i : i <= 0x0c ? i - 2 : i - 3);
 }
 
-// the baker widens an outlined glyph by its outline; neighbours share that pixel instead
-static constexpr int16_t Advance(Font font, bool icon, int16_t advance) {
-	return font == Font::LABEL && !icon && advance ? advance - 1 : advance;
-}
-
 int16_t Width(Font font, const char* text) {
 	int16_t w = 0;
 	for (const char* c = text; *c; c++) {
 		FontBin* f = Get(IsIcon(*c) ? ICON_FONT : uint8_t(font));
 		const auto* g = f ? Find(f, IsIcon(*c) ? IconCode(*c) : uint8_t(*c)) : nullptr;
-		w += g ? Advance(font, IsIcon(*c), g->advance) : 0;
+		w += g ? g->advance : 0;
 	}
 	return w;
 }
@@ -147,7 +142,7 @@ static int16_t Draw(Font font, const char* text, int16_t x, int16_t y, psyqo::Co
 			}
 			gpu.chain(s);
 		}
-		x += Advance(font, icon, g->advance);
+		x += g->advance;
 	}
 	return x;
 }
