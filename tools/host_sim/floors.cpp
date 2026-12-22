@@ -51,6 +51,7 @@ static constexpr Arm c_arms[] = {{"never", ""},			{"after the first book", "e"},
 
 struct Game {
 	double minutes[CATEGORY_COUNT] = {};
+	int floors = 0; // how many it got to the end of
 	Amount standing[CATEGORY_COUNT], cash[CATEGORY_COUNT];
 	int doublings[CATEGORY_COUNT] = {}, transfers[CATEGORY_COUNT] = {}, advances = 0;
 	bool done = false;
@@ -74,7 +75,12 @@ static void BuyPerks(BookSim& sim) {
 	}
 }
 
+static int g_handBook = -1, g_handEntry = -1; // what the handset is dialing: its line only knows once it is dialed
+
 static bool Taken(const BookSim& sim, uint8_t b, uint8_t e) {
+	if (b == g_handBook && e == g_handEntry) {
+		return true;
+	}
 	for (uint8_t i = 0; i < sim.Lines(); i++) {
 		const auto& l = sim.GetLine(i);
 		if (l.state != BookLineState::Idle && l.book == b && l.entry == e) {
@@ -175,9 +181,14 @@ static Game Play(uint32_t seed, const Arm* arms[CATEGORY_COUNT], uint32_t spacin
 		// the handset
 		if (sim.HandLine() < 0) {
 			digits = 0;
+			g_handBook = g_handEntry = -1;
 			if (now >= nextCall && sim.Ringing() == Incoming::None && !sim.InsiderTalking()) {
 				uint8_t b, e;
 				bool have = Pick(sim, false, turn++, b, e);
+				if (have) {
+					g_handBook = b;
+					g_handEntry = e;
+				}
 				if (sim.NoteState() == 1 && floor == 0) {
 					sim.NoteNumber(number);
 				} else if (have) {
@@ -215,6 +226,7 @@ static Game Play(uint32_t seed, const Arm* arms[CATEGORY_COUNT], uint32_t spacin
 			game.standing[floor] = sim.Standing();
 			game.cash[floor] = sim.Cash();
 			game.doublings[floor] = sim.PerkLevel(BookSim::PERK_RATE) + sim.PerkLevel(BookSim::PERK_CLOSER);
+			game.floors += promotion;
 			if (!promotion || floor == CATEGORY_COUNT - 1) {
 				game.done = promotion;
 				return game;
@@ -253,11 +265,17 @@ int main(int argc, char** argv) {
 				const Arm* plan[CATEGORY_COUNT] = {once, once, once, once};
 				plan[f] = &arm;
 				Game g = Play(seed, plan, spacing);
-				minutes.push_back(g.minutes[f]);
-				doublings.push_back(g.doublings[f]);
+				if (g.floors > int(f)) {
+					minutes.push_back(g.minutes[f]);
+					doublings.push_back(g.doublings[f]);
+				}
 			}
 			char cell[32];
-			snprintf(cell, sizeof(cell), "%.1f (%.0f)", Median(minutes), Median(doublings));
+			if (minutes.size() * 2 > seeds) {
+				snprintf(cell, sizeof(cell), "%.1f (%.0f)", Median(minutes), Median(doublings));
+			} else {
+				snprintf(cell, sizeof(cell), "-");
+			}
 			fprintf(out, "%-18s", cell);
 			fflush(out);
 		}
@@ -270,10 +288,16 @@ int main(int argc, char** argv) {
 			for (double m : g.minutes) {
 				sum += m;
 			}
-			all.push_back(sum);
+			if (g.done) {
+				all.push_back(sum);
+			}
 			failed += !g.done;
 		}
-		fprintf(out, failed ? "%.0f (%u gave up)\n" : "%.0f\n", Median(all), failed);
+		if (failed * 2 >= seeds) {
+			fprintf(out, "- (%u gave up)\n", failed);
+		} else {
+			fprintf(out, "%.0f\n", Median(all));
+		}
 		fflush(out);
 	}
 	return 0;

@@ -209,6 +209,7 @@ void BookSim::ResetRun(void) {
 		}
 	}
 	NewDesk();
+	m_errandEntry = ENTRY_NONE;
 	m_insiderCalls = 0;
 }
 
@@ -217,7 +218,6 @@ void BookSim::NewDesk(void) {
 	m_cash = HeadStart(m_perks[PERK_HEAD_START]);
 	m_earned = Amount();
 	m_calls = m_connects = m_dudCalls = 0;
-	m_errandEntry = ENTRY_NONE;
 	// the category's first book is handed to you
 	m_owned = 0;
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
@@ -1101,6 +1101,7 @@ void BookSim::AnswerCorp(void) {
 	m_quota = next;
 	m_quotaFrom = m_calls;
 	m_supTimer = (180 + m_rand->rand(61)) * 60;
+	CheckNote(); // the bonus may have been what was missing
 }
 
 void BookSim::SetErrand(void) {
@@ -1508,7 +1509,12 @@ void BookSim::Migrate(const BookSaveV4& in, BookSave& out) {
 		out.earned = eastl::max(out.earned, Amount::Of(rule.target, rule.targetPower));
 		out.debt = Amount();
 	}
+	// a game from before transfers never got to take one. It has the share it would have by now: this floor's, and
+	// the target of every floor below. The first transfer pays for all of it
 	out.share = out.earned.Scale(rule.share, rule.sharePower);
+	for (uint8_t f = 0; f < floor; f++) {
+		out.share += Amount::Of(c_floors[f].target, c_floors[f].targetPower).Scale(c_floors[f].share, c_floors[f].sharePower);
+	}
 	CarryOver(in, out);
 	out.endState = in.endState;
 	out.firstNote = in.firstNote;
@@ -1579,6 +1585,9 @@ void BookSim::Load(const BookSave& in) {
 		m_insiderState = INSIDER_SPARED; // the errand did not survive the save
 	}
 	m_firstNote = in.firstNote < 10000 ? in.firstNote : 0;
+	if (m_category == 0 && m_firstNote) {
+		m_noteNumber = m_firstNote; // the same note, whatever the books' lengths make of the seed now
+	}
 	m_supervisorCalls = in.supervisorCalls;
 	m_quota = in.quota;
 	m_quotaFrom = eastl::min(in.quotaFrom, m_calls);

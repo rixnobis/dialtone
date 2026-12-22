@@ -221,6 +221,7 @@ static void OldSave(int seed) {
 		phone.voice -= phone.voice > 0;
 	}
 	Check(sim.PromotionReady(), "old save: no promotion", 1, seed);
+	Check(sim.TransferStanding() > Amount(100) && sim.Standing().IsZero(), "old save: nothing for its floors at the first transfer", 1, seed);
 	Check(phone.order.size() == 2 && phone.order[0] == Incoming::Insider && phone.order[1] == Incoming::Promotion,
 		  "old save: expected her last call, then the promotion", 1, seed);
 	Check(sim.InsiderCalls() == 4, "old save: her call count", 1, seed);
