@@ -1,5 +1,6 @@
 #pragma once
 
+#include "backdrop.hh"
 #include "book_sim.hh"
 #include "desk_scene.hh"
 #include "key_glyphs.hh"
@@ -77,6 +78,13 @@ class BookScene final : public DeskScene, public BookListener {
 	void AfterPromotion(void);
 
 	BookSim m_sim;
+	Backdrop m_backdrop;
+	uint16_t m_backdropOf = 0; // which set of still objects the backdrop shows, 0 for none yet
+	uint16_t m_stillSet = 0;
+	void ShowStill(bool shown);
+	void ShowMoving(bool shown);
+	GameObject* m_furniture[4] = {nullptr};
+
 	Tones m_tones;
 	Musak m_musak;
 
