@@ -708,6 +708,17 @@ void BookScene::OnDigit(uint8_t line, char digit) {
 	}
 }
 
+// a tone for a line, if it is one you hear: the autodialer's give way to whoever is on your phone
+bool BookScene::LineTone(uint8_t line, Tones::Cue cue) {
+	uint8_t slot = m_sim.GetLine(line).byMachine ? 1 : 0;
+	if (!Audible(line) || (slot == 1 && (m_sim.Ringing() != Incoming::None || m_sim.InsiderTalking()))) {
+		return false;
+	}
+	m_toneStop[slot] = 0;
+	m_tones.Line(slot, cue);
+	return true;
+}
+
 void BookScene::OnRing(uint8_t line) {
 	const auto& ringing = m_sim.GetLine(line);
 	if (ringing.byMachine && (ringing.pending == CallOutcome::Sold || ringing.pending == CallOutcome::NoSale ||
@@ -720,15 +731,9 @@ void BookScene::OnRing(uint8_t line) {
 								CallerTier(ringing.book), closing,
 								m_sim.EntryStatus(ringing.book, ringing.entry) != Entry::Unknown);
 	}
-	if (!Audible(line)) {
+	if (!LineTone(line, Tones::Cue::RingbackUS)) {
 		return;
 	}
-	uint8_t slot = m_sim.GetLine(line).byMachine ? 1 : 0;
-	if (slot == 1 && (m_sim.Ringing() != Incoming::None || m_sim.InsiderTalking())) {
-		return;
-	}
-	m_toneStop[slot] = 0;
-	m_tones.Line(slot, Tones::Cue::RingbackUS);
 	if (m_sim.GetLine(line).pending == CallOutcome::Desk) {
 		DeskSays(m_sim.GetLine(line).book, false);
 		return;
@@ -741,7 +746,7 @@ void BookScene::OnRing(uint8_t line) {
 								   : call.pending == CallOutcome::NoSale ? VoiceLines::NOSALE
 																		 : VoiceLines::HANGUP;
 		bool again = m_sim.EntryStatus(call.book, call.entry) != Entry::Unknown;
-		g_voiceLines.Ring(slot, line, uint16_t(call.book) << 8 | call.entry,
+		g_voiceLines.Ring(0, line, uint16_t(call.book) << 8 | call.entry,
 						  CallerTier(call.book), closing, again);
 	}
 }
@@ -757,17 +762,7 @@ bool BookScene::HoldTalk(uint8_t line) {
 											   : g_voiceLines.HoldTalk(line);
 }
 
-void BookScene::OnDead(uint8_t line) {
-	if (!Audible(line)) {
-		return;
-	}
-	uint8_t slot = m_sim.GetLine(line).byMachine ? 1 : 0;
-	if (slot == 1 && (m_sim.Ringing() != Incoming::None || m_sim.InsiderTalking())) {
-		return;
-	}
-	m_toneStop[slot] = 0;
-	m_tones.Line(slot, Tones::Cue::Busy);
-}
+void BookScene::OnDead(uint8_t line) { LineTone(line, Tones::Cue::Busy); }
 
 void BookScene::OnHangUp(uint8_t line) {
 	if (m_sim.GetLine(line).byMachine && m_sim.GetLine(line).state == BookLineState::Talking) {

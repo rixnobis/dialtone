@@ -85,6 +85,7 @@ class BookScene final : public DeskScene, public BookListener {
 	bool ShopCategoryAffordable(uint8_t cat) const;
 	bool NeedsBook(void) const;
 	static constexpr uint8_t SHOP_CATS = 3;
+	bool LineTone(uint8_t line, Tones::Cue cue);
 	bool Audible(uint8_t line) const; // the hand line, and the one autodialer call its readout shows
 	void AfterPromotion(void);
 
