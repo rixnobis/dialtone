@@ -1199,8 +1199,8 @@ void BookScene::UpdateEndScene(void) {
 			Say(MID, 34 + i * 19, c_white, Align::CENTRE, "%s", m_hireTimer && (i == 4 || i == 5) ? "" : card[i]);
 		}
 		ui::Text(ui::Font::TITLE, card[6], MID, 158, c_white, Align::CENTRE);
-		Say(LEFT, 211, c_grey, Align::LEFT, "%d calls, %d promotions", m_sim.Calls(), m_sim.Promotions());
-		Say(RIGHT, 211, (m_flashTimer & 32) ? c_amber : c_white, Align::RIGHT, UI_CROSS " Again, standing kept");
+		Say(MID, 192, c_grey, Align::CENTRE, "%d calls, %d promotions", m_sim.Calls(), m_sim.Promotions());
+		Say(MID, 211, (m_flashTimer & 32) ? c_amber : c_white, Align::CENTRE, UI_CROSS " Again, standing kept");
 		return;
 	}
 	static constexpr const char* good[6] = {
