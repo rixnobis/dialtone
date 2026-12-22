@@ -1475,7 +1475,7 @@ void BookScene::UpdateEndScene(void) {
 			// a save from before the floors were added up: no total is better than one floor's
 			Say(MID, 192, c_grey, Align::CENTRE, "%d promotions", m_sim.Promotions());
 		}
-		Say(MID, 211, (m_flashTimer & 32) ? c_amber : c_white, Align::CENTRE, UI_CROSS " Again, standing kept");
+		Say(MID, 211, (m_flashTimer & 32) ? c_amber : c_white, Align::CENTRE, UI_CROSS " Again, perks kept");
 		return;
 	}
 	static constexpr const char* good[6] = {
