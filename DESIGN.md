@@ -40,16 +40,15 @@ a name from one floor turns up in the next floor's book. No character ever expla
 Promotion is the prestige reset, and the story is the reason to take it: **the only way out of the
 building is up.** Every floor's insider tells you the same thing in a different way, and a floor's
 last note can only be answered from the floor above. Taking the promotion costs you your desk (cash,
-lines, the autodialer, the books), pays you standing for the calls and sales behind you, and moves
-you to where the next note is. Standing buys perks that stay with you from floor to floor, so each
-floor's first hour goes faster than the last.
+lines, the autodialer, the books) and moves you to where the next note is. Perks, bought with the standing a
+transfer pays, stay with you from floor to floor.
 
 Each floor also shows more of the machine and never its edge. The line board on your desk lights
 for calls that are not yours, a few on the ground floor and more on every floor after; the corp's
 money does not run out, whatever the quota says. That is why the ending is a choice and not a win:
 nobody stops the company, you only stop answering it.
 
-## Transfers and big numbers (next release, not in the game yet)
+## Transfers and big numbers
 
 The first person to finish the game found no reason to ever start a floor over. That is the hole this fills. Two
 resets, two jobs:
@@ -64,10 +63,10 @@ resets, two jobs:
 **The game never says when.** The office shows what a transfer pays now, a plain number that grows with what you
 earn. No colour, no prompt, no line from the supervisor. Working it out is the game.
 
-**The wall.** Today the length of a floor is its count of numbers, because the corp advances any book you cannot
-pay for: money only buys gear. So a floor also gets a target, the money it wants earned at this desk before
+**The wall.** The length of a floor was its count of numbers, because the corp advances any book you cannot
+pay for: money only bought gear. So a floor also has a target, the money it wants earned at this desk before
 anyone is promoted, and nobody goes up in debt. One pass through the books does not reach it without perks.
-Past the last book you can go on: a finished book can be listed and dialed again for less. That works, slowly.
+Past the last book you can go on: a number already called can be listed and dialed again for a quarter of the pay. That works, slowly.
 A transfer and a second pass is faster.
 
 **Perks multiply.** A few percent was not worth noticing.
@@ -81,9 +80,10 @@ A transfer and a second pass is faster.
 | Own autodialer | one level: every desk starts with one |
 | Fast talker, Warm voice, Bulk buyer | as they are, and levels already bought stay |
 
-Standing is the square root of what was earned, as a share of the floor's target: four times the money is twice
-the standing, so a desk pays less and less for staying. Each floor up pays eight times as much standing. The
-price of a doubling grows five times a level. Standing held in an older save can be spent at
+Standing is the square root of everything earned in the game so far, less what earlier transfers paid: four times
+the money is twice the standing, and many quick transfers pay no more than one. A dollar counts for less on each
+floor up, but there are so many more of them that a floor pays about ten times the standing of the one below. A
+doubling costs five times as much each time. Standing held in an older save can be spent at
 the first transfer.
 
 **Money grows by floor**: dollars on the ground floor, thousands on the second, millions and billions on the
@@ -96,10 +96,9 @@ number stay where they were. No beat plays twice, and none needs a player who ne
 
 **After an ending** the perks go back down to the ground floor with you, and there is more than one ending.
 
-**Proof before code**: `tools/host_sim` plays each floor five ways, 200 seeds each: never transfer, once at the
-wall, too early, right before the promotion, and twice. Once at the wall has to beat never by a clear margin, and
-right before the promotion must not be the best on any floor. A whole first game, transfers included, stays within
-1 to 1.5 hours for somebody who dials a number every 15 seconds, so the books get shorter.
+**The lengths** come from `make run` in `tools/host_sim`: a bot plays whole games in eight ways, from never
+transferring to transferring at every chance. A game with transfers takes it 1 to 1.7 hours. Never doing it does
+not get anyone to the top. Running it spoils the answer to "when", so the table is not in here.
 
 ## The acts
 
@@ -212,10 +211,10 @@ What exists in [dialtone-assets](https://github.com/rixnobis/dialtone-assets) an
    Gatekeepers came after it. Large business still has no voices of its own.
 6. Act 4: the executive books, the unlisted number, the ending, new game with standing kept: v3-pre4.
 7. The first person's playthrough, start to an ending (v3-pre8): v3-pre9 is what it turned up. The target for the
-   whole game is 1 to 1.5 hours; `tools/host_sim` puts it at 91 minutes for somebody who dials a number every
-   15 seconds.
-8. Still to do before a release: making autodialer upgrades worth their price later in a floor, and booting the
-   disc itself on a PlayStation.
+   whole game is 1 to 1.5 hours.
+8. Transfers, and money past what 32 bits hold: v3-pre10.
+9. Still to do before a release: a person's opinion of the lengths above, and booting the disc itself on a
+   PlayStation.
 
 Every step is checked in pcsx-redux before it ships. A development build, loaded over serial and without
 voices, runs on an SCPH-5501 and an SCPH-7001.

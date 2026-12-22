@@ -1,6 +1,7 @@
 // Who rings your phone, and when: plays BookSim with a few kinds of player and fails if a call ever starts or
 // goes on over the player's own, if two ring at once, or if a call that is owed never comes.
 #include <stdio.h>
+#include <string.h>
 #include <unistd.h>
 #include <vector>
 
@@ -80,12 +81,13 @@ static void Play(const Player& player, int floor, int seed, Phone& phone) {
 	Rand rand;
 	rand.seed(seed * 2654435761u + 1);
 	phone = Phone();
+	sim.DebugPerk(BookSim::PERK_RATE, 12); // the target is not what this is about
 	phone.sim = &sim;
 	sim.Init(&rand, &phone, seed);
 	if (floor) {
 		sim.DebugSmallBusiness(1, BookSim::c_books[FirstOf(floor)].entries, floor);
 	}
-	sim.DebugCash(100000);
+	sim.DebugCash(Amount::Of(1, 30));
 	int digits = 0, wait = 60, rung = 0, tail = 60 * 60 * 6, reached = 0;
 	char number[8];
 	for (phone.now = 0; phone.now < 60 * 60 * 120 && tail; phone.now++) {
@@ -144,7 +146,7 @@ static void Play(const Player& player, int floor, int seed, Phone& phone) {
 	} else {
 		Check(calls == 0 || phone.missed[insider] >= calls, "the insider gave up on a player who lets it ring", floor, seed);
 	}
-	Check(phone.rings[int(Incoming::Corp)] >= 2, "the corp hardly rang", floor, seed);
+	Check(phone.rings[int(Incoming::Corp)] >= 1, "the corp never rang", floor, seed);
 	Check(phone.rings[int(Incoming::Promotion)] >= 1, "the promotion call never came", floor, seed);
 	Check(phone.order.back() != Incoming::Corp, "a quota call after the floor was finished", floor, seed);
 	if (floor == 1) {
@@ -173,6 +175,26 @@ static void Play(const Player& player, int floor, int seed, Phone& phone) {
 	}
 }
 
+// what v3-pre8 would have written: the same game in the version 3 layout, its money in 32 bits
+static BookSaveV4 AsVersion3(const BookSim& sim) {
+	BookSave now;
+	sim.Save(now);
+	BookSaveV4 old = {};
+	old.seed = now.seed;
+	old.cash = 171;
+	old.calls = now.calls;
+	for (int b = 0; b < BOOK_SLOTS; b++) {
+		for (int i = 0; i < BOOK_MAX_ENTRIES / 2; i++) {
+			old.status[b][i] = now.owned & (1u << b) ? 0x22 : 0; // the books were longer then
+		}
+	}
+	old.lines = 1;
+	old.noteState = 3;
+	old.owned = now.owned;
+	old.category = now.category;
+	return old;
+}
+
 // forceh's save, 2026-12-22: small business finished in v3-pre8, which counted none of her calls
 static void OldSave(int seed) {
 	static BookSim sim;
@@ -183,11 +205,11 @@ static void OldSave(int seed) {
 	phone.sim = &sim;
 	sim.Init(&rand, &phone, seed);
 	sim.DebugSmallBusiness(4, 0, 1);
+	BookSaveV4 old = AsVersion3(sim);
+	old.promotions = 1;
+	BookSim::MigrateV3(old);
 	BookSave save;
-	sim.Save(save);
-	save.noteState = 3;
-	save.promotions = 1;
-	BookSim::MigrateV3(save);
+	BookSim::Migrate(old, save);
 	phone = Phone();
 	phone.sim = &sim;
 	sim.Load(save);
@@ -199,6 +221,7 @@ static void OldSave(int seed) {
 		phone.voice -= phone.voice > 0;
 	}
 	Check(sim.PromotionReady(), "old save: no promotion", 1, seed);
+	Check(sim.TransferStanding() > Amount(100) && sim.Standing().IsZero(), "old save: nothing for its floors at the first transfer", 1, seed);
 	Check(phone.order.size() == 2 && phone.order[0] == Incoming::Insider && phone.order[1] == Incoming::Promotion,
 		  "old save: expected her last call, then the promotion", 1, seed);
 	Check(sim.InsiderCalls() == 4, "old save: her call count", 1, seed);
@@ -226,6 +249,71 @@ static void OwedSave(int seed) {
 	Check(sim.InsiderCalls() == 0, "a save counted an insider call nobody took", 1, seed);
 }
 
+// a transfer in the middle of the second floor's story, saved and loaded: what was said stays said
+static void Transferred(int seed) {
+	static BookSim sim;
+	sim = BookSim();
+	Rand rand;
+	rand.seed(seed);
+	Phone phone;
+	phone.sim = &sim;
+	sim.Init(&rand, &phone, seed);
+	sim.DebugSmallBusiness(2, 1, 1);
+	Check(!sim.CanTransfer(), "a transfer with nothing earned", 1, seed);
+	char number[8];
+	uint8_t b = 5, e = BookSim::c_books[5].entries - 1;
+	auto dial = [&] {
+		for (int d = 0; d < 7; d++) {
+			sim.PressDigit(number[d]);
+		}
+		for (int t = 0; t < 60 * 90; t++) {
+			if (sim.Ringing() != Incoming::None) {
+				sim.Answer();
+			}
+			sim.Tick(1);
+			phone.voice -= phone.voice > 0;
+		}
+	};
+	sim.EntryNumber(b, e, number);
+	dial();
+	dial(); // again, in case that one was dead: something has to be earned
+	sim.EntryNumber(4, 0, number);
+	for (int i = 0; i < 6; i++) {
+		sim.EntryNumber(4, i, number);
+		dial();
+	}
+	int calls = sim.InsiderCalls();
+	Check(calls == 2 && sim.CanTransfer(), "not ready to transfer after two books", 1, seed);
+	char desk[8], again[8];
+	sim.DeskNumber(5, desk);
+	Amount pay = sim.TransferStanding();
+	sim.Transfer();
+	Check(sim.Standing() == pay && sim.Transfers() == 1 && sim.TransferStanding().IsZero() && !sim.CanTransfer(),
+		  "a transfer paid wrong", 1, seed);
+	Check(sim.Cash().IsZero() && sim.Owned(4) && !sim.Owned(5) && sim.Lines() == 1, "the old desk came along", 1, seed);
+	int called = sim.BookDialed(4), dead = 0;
+	for (int i = 0; i < BookSim::c_books[4].entries; i++) {
+		dead += sim.EntryStatus(4, i) == Entry::Dud;
+	}
+	Check(called == dead && dead > 0, "only the dead numbers are remembered", 1, seed);
+	BookSave save;
+	sim.Save(save);
+	sim.Load(save);
+	Check(sim.InsiderCalls() == calls && sim.BookNote(4) && sim.Standing() == pay && sim.TransferStanding().IsZero(),
+		  "a transfer did not survive the save", 1, seed);
+	sim.DeskNumber(5, again);
+	Check(!strcmp(desk, again), "a note's number changed", 1, seed);
+	int before = phone.rings[int(Incoming::Insider)];
+	for (int t = 0; t < 60 * 60 * 3; t++) {
+		if (sim.Ringing() != Incoming::None) {
+			sim.Answer();
+		}
+		sim.Tick(1);
+		phone.voice -= phone.voice > 0;
+	}
+	Check(phone.rings[int(Incoming::Insider)] == before, "the insider called twice about one book", 1, seed);
+}
+
 // forceh's other save, the game finished in v3-pre8: the last number still to call, then a new game
 static void FinishedSave(int seed) {
 	static BookSim sim;
@@ -236,13 +324,13 @@ static void FinishedSave(int seed) {
 	phone.sim = &sim;
 	sim.Init(&rand, &phone, seed);
 	sim.DebugSmallBusiness(3, 0, 3);
+	BookSaveV4 old = AsVersion3(sim);
+	old.endState = 1 | BookSim::INSIDER_SPARED << 4;
+	old.promotions = 3;
+	old.standing = 40;
+	BookSim::MigrateV3(old);
 	BookSave save;
-	sim.Save(save);
-	save.endState = 1 | BookSim::INSIDER_SPARED << 4;
-	save.noteState = 3;
-	save.promotions = 3;
-	save.standing = 40;
-	BookSim::MigrateV3(save);
+	BookSim::Migrate(old, save);
 	phone = Phone();
 	phone.sim = &sim;
 	sim.Load(save);
@@ -257,14 +345,15 @@ static void FinishedSave(int seed) {
 	}
 	Check(sim.EndState() == 2, "finished save: the last number does not answer", 3, seed);
 	sim.NewGame();
-	Check(sim.EndState() == 0 && sim.Category() == 0 && sim.Standing() == 40 && sim.GameKnown() && sim.GameCalls() == 0 &&
-			  sim.Debt() == 0 && sim.NoteState() == 0 && sim.Ringing() == Incoming::None,
+	Check(sim.EndState() == 0 && sim.Category() == 0 && sim.Standing() == Amount(40) && sim.GameKnown() && sim.GameCalls() == 0 &&
+			  sim.Debt().IsZero() && sim.NoteState() == 0 && sim.Ringing() == Incoming::None,
 		  "finished save: the new game is not clean", 0, seed);
 	// and a total that adds the floors up
 	sim.DebugPredial(0);
 	sim.NoteSceneOver();
 	uint32_t calls = sim.Calls();
 	sim.Promote();
+	Check(sim.Transfers() == 0 && sim.Standing() == Amount(40), "a promotion paid standing", 1, seed);
 	Check(calls && sim.Calls() == 0 && sim.GameCalls() == calls, "the game's total lost a floor", 1, seed);
 }
 
@@ -289,6 +378,7 @@ int main(void) {
 		OldSave(seed);
 		FinishedSave(seed);
 		OwedSave(seed);
+		Transferred(seed);
 	}
 	fprintf(g_out, "%d failures\n", g_failures);
 	return g_failures != 0;

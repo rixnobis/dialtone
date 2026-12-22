@@ -6,13 +6,13 @@ INC := -Ishim -I$(ROOT)/src -I$(ENG)/src -I$(TP)/EASTL/include -I$(TP)/EABase/in
 CXXFLAGS := -std=c++20 -O2 -Wall -Wno-unused-variable -Wno-format-truncation -DEA_COMPILER_HAS_INTTYPES $(INC)
 BUILD := build
 
-$(BUILD)/play: play.cpp $(ROOT)/src/book_sim.cpp $(ROOT)/src/book_sim.hh $(ENG)/src/rand.cpp
+$(BUILD)/floors: floors.cpp $(ROOT)/src/book_sim.cpp $(ROOT)/src/book_sim.hh $(ROOT)/src/amount.cpp $(ROOT)/src/amount.hh $(ENG)/src/rand.cpp
 	@mkdir -p $(BUILD)
-	g++ $(CXXFLAGS) -o $@ play.cpp $(ROOT)/src/book_sim.cpp $(ENG)/src/rand.cpp
+	g++ $(CXXFLAGS) -o $@ floors.cpp $(ROOT)/src/book_sim.cpp $(ROOT)/src/amount.cpp $(ENG)/src/rand.cpp
 
-$(BUILD)/rings: rings.cpp $(ROOT)/src/book_sim.cpp $(ROOT)/src/book_sim.hh $(ENG)/src/rand.cpp
+$(BUILD)/rings: rings.cpp $(ROOT)/src/book_sim.cpp $(ROOT)/src/book_sim.hh $(ROOT)/src/amount.cpp $(ROOT)/src/amount.hh $(ENG)/src/rand.cpp
 	@mkdir -p $(BUILD)
-	g++ $(CXXFLAGS) -o $@ rings.cpp $(ROOT)/src/book_sim.cpp $(ENG)/src/rand.cpp
+	g++ $(CXXFLAGS) -o $@ rings.cpp $(ROOT)/src/book_sim.cpp $(ROOT)/src/amount.cpp $(ENG)/src/rand.cpp
 
 # who rings your phone and when; fails on a call over the player's own or one that never comes
 rings: $(BUILD)/rings
@@ -26,9 +26,11 @@ $(BUILD)/amounts: amounts.cpp $(ROOT)/src/amount.cpp $(ROOT)/src/amount.hh
 amounts: $(BUILD)/amounts
 	$(BUILD)/amounts
 
-run: $(BUILD)/play
-	@mkdir -p out
-	$(BUILD)/play
+# how long each floor takes and whether a transfer pays, by when it is taken (SEEDS=, SPACING= seconds)
+SEEDS ?= 20
+SPACING ?= 15
+run: $(BUILD)/floors
+	$(BUILD)/floors $(SEEDS) $(SPACING)
 
 clean:
 	rm -rf $(BUILD)

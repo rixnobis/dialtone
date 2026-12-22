@@ -151,38 +151,46 @@ void SaveSlot::Save(const void* payload, uint16_t size, uint32_t playSeconds) {
 	});
 }
 
-// version 4 is version 3 with the debt and the game's totals after it. Version 3: room for every book, two entries to a byte. Version 2 (bought books, the multi-line
-// autodialer, promotions) and version 1 (phase 1) saves are read and migrated, and the next save
-// writes them back as version 4
-static constexpr uint16_t V3_SIZE = __builtin_offsetof(BookSave, debt);
-static_assert(sizeof(BookSave) == V3_SIZE + 12);
+// version 5: amounts instead of 32 bit money, and transfers. Version 4 is version 3 with the debt and the game's
+// totals after it. Version 3: room for every book, two entries to a byte. Version 2 (bought books, the multi-line
+// autodialer, promotions) and version 1 (phase 1). Older ones are migrated a step at a time, and the next save
+// writes them back as version 5
+static constexpr uint16_t V3_SIZE = __builtin_offsetof(BookSaveV4, debt);
+static_assert(sizeof(BookSaveV4) == V3_SIZE + 12);
 static_assert(sizeof(BookSave) + 16 <= 512, "the save must fit SaveSlot's file buffer");
-BookSaveGame::BookSaveGame() : SaveSlot("BASCUS-00000DIALBOOK", 0x4b424c44 /* "DLBK" */, 4) {}
+BookSaveGame::BookSaveGame() : SaveSlot("BASCUS-00000DIALBOOK", 0x4b424c44 /* "DLBK" */, 5) {}
 
 SaveSlot::Status BookSaveGame::Load(BookSim& sim, uint32_t& playSeconds) {
-	static constexpr Format formats[] = {{.version = 4, .size = sizeof(BookSave)},
+	static constexpr Format formats[] = {{.version = 5, .size = sizeof(BookSave)},
+										 {.version = 4, .size = sizeof(BookSaveV4)},
 										 {.version = 3, .size = V3_SIZE},
 										 {.version = 2, .size = sizeof(BookSaveV2)},
 										 {.version = 1, .size = sizeof(BookSaveV1)}};
-	union {
+	union Data {
 		BookSave now;
+		BookSaveV4 v4;
 		BookSaveV2 v2;
 		BookSaveV1 v1;
+		Data() {}
 	} data;
 	uint8_t which = 0;
-	Status status = SaveSlot::Load(formats, 4, &data, playSeconds, which);
+	Status status = SaveSlot::Load(formats, 5, &data, playSeconds, which);
 	if (status != Status::Loaded) {
 		return status;
 	}
-	if (which == 1) {
-		BookSim::MigrateV3(data.now);
-	}
-	if (which == 3) {
+	if (which == 4) {
 		BookSaveV1 old = data.v1;
 		BookSim::Migrate(old, data.v2);
 	}
-	if (which >= 2) {
+	if (which >= 3) {
 		BookSaveV2 old = data.v2;
+		BookSim::Migrate(old, data.v4);
+	}
+	if (which == 2) {
+		BookSim::MigrateV3(data.v4);
+	}
+	if (which >= 1) {
+		BookSaveV4 old = data.v4;
 		BookSim::Migrate(old, data.now);
 	}
 	sim.Load(data.now);

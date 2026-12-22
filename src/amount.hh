@@ -49,9 +49,23 @@ class Amount {
 
 	// times a factor in hundredths: 250 is two and a half times. Up to 4294 (six digits times it fit 32 bits);
 	// a bigger one is several of these
-	constexpr Amount Percent(uint32_t hundredths) const {
-		uint32_t product = m_digits * hundredths;
-		return m_exponent >= 2 ? Amount(product, m_exponent - 2) : Amount(product / (m_exponent ? 10 : 100), 0);
+	constexpr Amount Percent(uint32_t hundredths) const { return Scale(hundredths, -2); }
+	// times factor * 10^power, the factor up to 4294 again. Rounds down
+	constexpr Amount Scale(uint32_t factor, int16_t power) const {
+		uint32_t product = m_digits * factor;
+		int32_t exponent = int32_t(m_exponent) + power;
+		for (; exponent < 0 && product; exponent++) {
+			product /= 10;
+		}
+		return Amount(product, exponent < 0 ? 0 : exponent);
+	}
+	// times two, `times` times
+	constexpr Amount Doubled(uint8_t times) const {
+		Amount a = *this;
+		for (; times >= 10; times -= 10) {
+			a = a.Scale(1024, 0);
+		}
+		return a.Scale(1u << times, 0);
 	}
 	constexpr Amount Half(void) const { return Percent(50); }
 
@@ -115,4 +129,10 @@ class Amount {
 
 	uint32_t m_digits = 0;
 	uint16_t m_exponent = 0;
+};
+
+// for a printf: AmountText(cash).text
+struct AmountText {
+	char text[12];
+	explicit AmountText(const Amount& a) { a.Print(text, sizeof(text)); }
 };

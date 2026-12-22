@@ -130,7 +130,7 @@ class BookScene final : public DeskScene, public BookListener {
 	uint8_t m_shopCat = 0; // 0 lines, 1 autodialer, 2 books
 	uint8_t m_shopItems[SHOP_MAX] = {0}; // < SHOP_ENTRIES: a fixed item, else SHOP_ENTRIES + book
 	bool m_menu = false;
-	uint8_t m_promo = 0; // 1 the offer, 2 the perks (the promotion has happened)
+	uint8_t m_promo = 0; // 1 a promotion's page, 2 the perks (the transfer has happened), 3 a transfer's page
 	uint8_t m_promoSel = 0;
 
 	uint16_t m_toastTimer = 0;
@@ -142,7 +142,7 @@ class BookScene final : public DeskScene, public BookListener {
 	uint16_t m_bannerTimer = 0;
 	psyqo::Color m_bannerColour;
 	char m_banner[2][40] = {{0}};
-	uint32_t m_shownCash = 0;
+	Amount m_shownCash;
 	bool m_wasPaused = false;
 	uint8_t m_ringLine = 0;	 // what the supervisor opens with, picked when he starts to ring
 	uint8_t m_letRing = 0;	 // his calls you let ring, in a row
