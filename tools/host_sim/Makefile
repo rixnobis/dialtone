@@ -18,6 +18,14 @@ $(BUILD)/rings: rings.cpp $(ROOT)/src/book_sim.cpp $(ROOT)/src/book_sim.hh $(ENG
 rings: $(BUILD)/rings
 	$(BUILD)/rings
 
+$(BUILD)/amounts: amounts.cpp $(ROOT)/src/amount.cpp $(ROOT)/src/amount.hh
+	@mkdir -p $(BUILD)
+	g++ $(CXXFLAGS) -fsanitize=undefined,address -o $@ amounts.cpp $(ROOT)/src/amount.cpp
+
+# the number type for money and standing, against 128 bit integers
+amounts: $(BUILD)/amounts
+	$(BUILD)/amounts
+
 run: $(BUILD)/play
 	@mkdir -p out
 	$(BUILD)/play
@@ -25,4 +33,4 @@ run: $(BUILD)/play
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: run rings clean
+.PHONY: run rings amounts clean
