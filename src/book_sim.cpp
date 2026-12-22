@@ -9,41 +9,42 @@
 // four residential books, each longer and better paid than the last, then small business. About a
 // third of the people who listen buy; the rest waste your time and pay only the fee
 const eastl::array<Book, BOOK_COUNT> BookSim::c_books = {{
-	{.name = "Elm Street", .category = 0, .entries = 16, .dudPercent = 30, .pickupPercent = 60, .salePercent = 34,
+	{.name = "Elm Street", .category = 0, .entries = 10, .dudPercent = 30, .pickupPercent = 60, .salePercent = 34,
 	 .fee = 1, .bonus = 12, .price = 0, .unlockAfter = 0},
-	{.name = "Oak Avenue", .category = 0, .entries = 24, .dudPercent = 25, .pickupPercent = 54, .salePercent = 34,
-	 .fee = 1, .bonus = 18, .price = 20, .unlockAfter = 1},
-	{.name = "Maple Heights", .category = 0, .entries = 32, .dudPercent = 20, .pickupPercent = 48, .salePercent = 33,
-	 .fee = 2, .bonus = 28, .price = 45, .unlockAfter = 1},
-	{.name = "Pine Ridge", .category = 0, .entries = 40, .dudPercent = 15, .pickupPercent = 42, .salePercent = 33,
-	 .fee = 2, .bonus = 40, .price = 90, .unlockAfter = 2},
-	{.name = "Main St Shops", .category = 1, .entries = 32, .dudPercent = 20, .pickupPercent = 50, .salePercent = 36,
+	{.name = "Oak Avenue", .category = 0, .entries = 14, .dudPercent = 25, .pickupPercent = 54, .salePercent = 34,
+	 .fee = 1, .bonus = 18, .price = 12, .unlockAfter = 1},
+	{.name = "Maple Heights", .category = 0, .entries = 19, .dudPercent = 20, .pickupPercent = 48, .salePercent = 33,
+	 .fee = 2, .bonus = 28, .price = 27, .unlockAfter = 1},
+	{.name = "Pine Ridge", .category = 0, .entries = 24, .dudPercent = 15, .pickupPercent = 42, .salePercent = 33,
+	 .fee = 2, .bonus = 40, .price = 54, .unlockAfter = 2},
+	{.name = "Main St Shops", .category = 1, .entries = 19, .dudPercent = 20, .pickupPercent = 50, .salePercent = 36,
 	 .fee = 4, .bonus = 60, .price = 0, .unlockAfter = 0},
 	// upstairs prices: each book costs about half of what the category's earlier books pay on
 	// average (expected per call = (1 - dud) * (fee + pickup * sale * bonus)), the ratio small
 	// business already had. A model, not a measured playthrough: tools/book_economy.py prints it
-	{.name = "Garage Row", .category = 1, .entries = 32, .dudPercent = 22, .pickupPercent = 46, .salePercent = 36,
-	 .fee = 5, .bonus = 80, .price = 180, .unlockAfter = 1},
-	{.name = "Medical Plaza", .category = 1, .entries = 36, .dudPercent = 18, .pickupPercent = 42, .salePercent = 35,
-	 .fee = 6, .bonus = 110, .price = 400, .unlockAfter = 1},
-	{.name = "Harbor Front", .category = 1, .entries = 40, .dudPercent = 15, .pickupPercent = 38, .salePercent = 35,
-	 .fee = 8, .bonus = 150, .price = 750, .unlockAfter = 2},
-	{.name = "Midtown Towers", .category = 2, .entries = 30, .dudPercent = 10, .pickupPercent = 30, .salePercent = 34,
+	{.name = "Garage Row", .category = 1, .entries = 19, .dudPercent = 22, .pickupPercent = 46, .salePercent = 36,
+	 .fee = 5, .bonus = 80, .price = 108, .unlockAfter = 1},
+	{.name = "Medical Plaza", .category = 1, .entries = 22, .dudPercent = 18, .pickupPercent = 42, .salePercent = 35,
+	 .fee = 6, .bonus = 110, .price = 240, .unlockAfter = 1},
+	{.name = "Harbor Front", .category = 1, .entries = 24, .dudPercent = 15, .pickupPercent = 38, .salePercent = 35,
+	 .fee = 8, .bonus = 150, .price = 450, .unlockAfter = 2},
+	{.name = "Midtown Towers", .category = 2, .entries = 18, .dudPercent = 10, .pickupPercent = 30, .salePercent = 34,
 	 .fee = 15, .bonus = 320, .price = 0, .unlockAfter = 0},
-	{.name = "Union Exchange", .category = 2, .entries = 34, .dudPercent = 10, .pickupPercent = 28, .salePercent = 34,
-	 .fee = 18, .bonus = 450, .price = 650, .unlockAfter = 1},
-	{.name = "Northgate Holdings", .category = 2, .entries = 38, .dudPercent = 8, .pickupPercent = 26, .salePercent = 33,
-	 .fee = 22, .bonus = 640, .price = 1600, .unlockAfter = 2},
-	{.name = "Corner Offices", .category = 3, .entries = 28, .dudPercent = 5, .pickupPercent = 22, .salePercent = 32,
+	{.name = "Union Exchange", .category = 2, .entries = 20, .dudPercent = 10, .pickupPercent = 28, .salePercent = 34,
+	 .fee = 18, .bonus = 450, .price = 390, .unlockAfter = 1},
+	{.name = "Northgate Holdings", .category = 2, .entries = 23, .dudPercent = 8, .pickupPercent = 26, .salePercent = 33,
+	 .fee = 22, .bonus = 640, .price = 960, .unlockAfter = 2},
+	{.name = "Corner Offices", .category = 3, .entries = 17, .dudPercent = 5, .pickupPercent = 22, .salePercent = 32,
 	 .fee = 30, .bonus = 900, .price = 0, .unlockAfter = 0},
-	{.name = "The Board", .category = 3, .entries = 32, .dudPercent = 5, .pickupPercent = 20, .salePercent = 32,
-	 .fee = 40, .bonus = 1300, .price = 1250, .unlockAfter = 1},
-	{.name = "Private Lines", .category = 3, .entries = 36, .dudPercent = 4, .pickupPercent = 18, .salePercent = 31,
-	 .fee = 50, .bonus = 1800, .price = 3100, .unlockAfter = 2},
+	{.name = "The Board", .category = 3, .entries = 19, .dudPercent = 5, .pickupPercent = 20, .salePercent = 32,
+	 .fee = 40, .bonus = 1300, .price = 750, .unlockAfter = 1},
+	{.name = "Private Lines", .category = 3, .entries = 22, .dudPercent = 4, .pickupPercent = 18, .salePercent = 31,
+	 .fee = 50, .bonus = 1800, .price = 1860, .unlockAfter = 2},
 }};
 
 const char* const BookSim::c_categories[CATEGORY_COUNT] = {"RESIDENTIAL", "SMALL BUSINESS", "LARGE BUSINESS", "EXECUTIVES"};
-const char* const BookSim::c_perkNames[PERK_COUNT] = {"Fast talker", "Warm voice", "Bulk buyer"};
+const char* const BookSim::c_perkNames[PERK_COUNT] = {"Fast talker", "Warm voice", "Bulk buyer", "Better rate",
+													 "Closer", "Head start", "Second line", "Own autodialer"};
 
 // all in vsync ticks
 static constexpr uint16_t CONNECT_TICKS = 24;
@@ -81,9 +82,32 @@ static constexpr uint32_t TRAY_PRICES[BookSim::MAX_TRAY] = {80, 200};
 static constexpr uint8_t MISSED_CALL_FINE = 3;
 // perks: per level
 static constexpr uint8_t PERK_PITCH_PERCENT = 12, PERK_PICKUP_POINTS = 4, PERK_DISCOUNT_PERCENT = 10;
-static constexpr uint32_t PERK_BASE_PRICE = 4;
-// standing for a promotion: a point per this many calls, and per this many sales
-static constexpr uint32_t STANDING_CALLS = 10, STANDING_SALES = 2;
+struct PerkRule {
+	uint8_t max;
+	uint8_t price;	  // in standing, for the first level
+	uint8_t growth; // each level costs this many times the one before
+};
+static constexpr PerkRule c_perkRules[PERK_COUNT] = {{5, 8, 3},	 {5, 8, 3},	  {5, 8, 3},  {60, 10, 5},
+													 {60, 14, 5}, {60, 6, 30}, {1, 12, 1}, {1, 25, 1}};
+static constexpr uint8_t HEAD_START = 12; // in the floor's money; ten times more a level
+// a number called before pays this much of what it did
+static constexpr uint8_t AGAIN_PERCENT = 25;
+
+// a floor's money: the table's numbers times digit * 10^power, what a desk has to earn there before a promotion,
+// and what a dollar is worth in standing squared (factor * 10^power). Found with `make run` in tools/host_sim
+struct FloorRule {
+	uint8_t digit, power;
+	uint32_t target;
+	uint8_t targetPower;
+	uint16_t share;
+	int8_t sharePower;
+};
+static constexpr FloorRule c_floors[CATEGORY_COUNT] = {
+	{1, 0, 700, 0, 1200, -2},
+	{3, 2, 90, 5, 600, -4},
+	{1, 5, 800, 8, 650, -6},
+	{3, 7, 500, 12, 1700, -8},
+};
 
 static constexpr const char* c_corpIdle[] = {
 	"Smile and dial.",
@@ -168,22 +192,32 @@ void BookSim::NewGame(void) {
 	m_firstNote = 0;
 	m_endSecret = false;
 	m_earlierCalls = m_earlierSales = 0;
+	m_share = m_claimed = Amount();
+	m_transfers = 0;
 	m_seed = m_seed * 1664525u + 1013904223u;
 	Generate();
 	ResetRun();
 	SetCorp("Welcome. Sit down. Not that chair.");
-	printf("DIALTONE: new game standing=%d promotions=%d\n", m_standing, m_promotions);
+	printf("DIALTONE: new game standing=%s promotions=%d\n", AmountText(m_standing).text, m_promotions);
 }
 
 void BookSim::ResetRun(void) {
-	m_debt = 0; // the floor keeps the desk, the cash and the books, and what was owed for them
-	m_cash = m_earned = m_calls = m_connects = m_dudCalls = 0;
-	m_errandEntry = ENTRY_NONE;
+	m_finished = 0;
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
 		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i++) {
 			m_status[b][i] = 0;
 		}
 	}
+	NewDesk();
+	m_insiderCalls = 0;
+}
+
+void BookSim::NewDesk(void) {
+	m_debt = Amount(); // the floor keeps the desk, the cash and the books, and what was owed for them
+	m_cash = HeadStart(m_perks[PERK_HEAD_START]);
+	m_earned = Amount();
+	m_calls = m_connects = m_dudCalls = 0;
+	m_errandEntry = ENTRY_NONE;
 	// the category's first book is handed to you
 	m_owned = 0;
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
@@ -191,21 +225,21 @@ void BookSim::ResetRun(void) {
 			m_owned |= 1u << b;
 		}
 	}
-	m_lineCount = 1;
+	m_lineCount = 1 + m_perks[PERK_LINE];
 	for (uint8_t i = 0; i < BOOK_MAX_LINES; i++) {
 		m_lines[i] = BookLine();
 		m_lines[i].state = i < m_lineCount ? BookLineState::Idle : BookLineState::Locked;
 	}
 	m_handLine = -1;
 	m_lastHandLine = 0;
-	m_autoLevel = m_motor = m_tray = 0;
+	m_autoLevel = m_perks[PERK_DIALER];
+	m_motor = m_tray = 0;
 	m_queueLength = m_queueCursor = 0;
 	m_autoStagger = 0;
 	m_autoShown = -1;
 	m_ringing = Incoming::None;
 	m_freeTicks = m_dueTicks = 0;
 	m_insiderTalking = m_insiderDue = m_promotionDue = false;
-	m_insiderCalls = 0;
 	m_insiderTimer = 0;
 	m_supTimer = FIRST_SUPERVISOR_TICKS;
 	m_supervisorCalls = 0;
@@ -340,13 +374,13 @@ uint8_t BookSim::ForSaleList(uint8_t* out) const {
 }
 
 bool BookSim::BuyBook(uint8_t book) {
-	if (!ForSale(book) || m_cash < c_books[book].price) {
+	if (!ForSale(book) || m_cash < BookPrice(book)) {
 		return false;
 	}
-	m_cash -= c_books[book].price;
+	m_cash -= BookPrice(book);
 	m_owned |= 1u << book;
-	printf("DIALTONE: bought book %d %s price=%d cash=%d\n", book + 1, c_books[book].name, c_books[book].price,
-		   m_cash);
+	printf("DIALTONE: bought book %d %s price=%s cash=%s\n", book + 1, c_books[book].name,
+		   AmountText(BookPrice(book)).text, AmountText(m_cash).text);
 	return true;
 }
 
@@ -377,13 +411,22 @@ int8_t BookSim::FreeLine(void) const {
 	return -1;
 }
 
-void BookSim::Pay(uint32_t amount) {
-	uint32_t back = eastl::min(amount / 2, m_debt);
+Amount BookSim::Money(uint32_t amount, uint8_t floor) {
+	return Amount::Of(amount * c_floors[floor].digit, c_floors[floor].power);
+}
+
+Amount BookSim::Target(void) const { return Amount::Of(c_floors[m_category].target, c_floors[m_category].targetPower); }
+
+Amount BookSim::HeadStart(uint8_t level) const { return level ? Money(HEAD_START).Scale(1, level - 1) : Amount(); }
+
+void BookSim::Pay(const Amount& amount) {
+	Amount back = eastl::min(amount.Half(), m_debt);
 	m_cash += amount - back;
 	m_earned += amount;
-	if (back) {
+	m_share += amount.Scale(c_floors[m_category].share, c_floors[m_category].sharePower);
+	if (!back.IsZero()) {
 		m_debt -= back;
-		if (!m_debt) {
+		if (m_debt.IsZero()) {
 			SetCorp("Paid in full. Let's not do that again.");
 			printf("DIALTONE: debt paid calls=%d\n", m_calls);
 		}
@@ -409,7 +452,7 @@ bool BookSim::PressDigit(char digit) {
 		line.byMachine = false;
 		line.digitCount = 0;
 		line.outcome = CallOutcome::None;
-		line.paid = 0;
+		line.paid = Amount();
 		printf("DIALTONE: hand start line=%d t=%d\n", free, m_simTick);
 	}
 	auto& line = m_lines[m_handLine];
@@ -454,7 +497,7 @@ void BookSim::HangUp(void) {
 				   line.digitCount == BOOK_NUMBER_LENGTH;
 	line.state = BookLineState::Idle;
 	line.outcome = calling ? CallOutcome::Abandoned : CallOutcome::None;
-	line.paid = 0;
+	line.paid = Amount();
 	m_listener->OnHangUp(m_handLine);
 	m_handLine = -1;
 }
@@ -532,12 +575,11 @@ void BookSim::StartCall(uint8_t index) {
 	}
 
 	line.gate = 0;
-	bool sold = m_status[line.book][line.entry] == uint8_t(Entry::Sold);
-	// somebody who already bought hangs up on you; of the ones who listen, about a third buy
-	if (!sold && m_rand->rand(100) < PickupPercent(line.book)) {
+	// of the ones who listen, about a third buy; somebody who already did may again
+	if (m_rand->rand(100) < PickupPercent(line.book)) {
 		line.pending = m_rand->rand(100) < c_books[line.book].salePercent ? CallOutcome::Sold : CallOutcome::NoSale;
 		line.timer = PICKUP_MIN_TICKS + m_rand->rand(91);
-	} else if (sold || m_rand->rand(2)) {
+	} else if (m_rand->rand(2)) {
 		line.pending = CallOutcome::HungUp;
 		line.timer = PICKUP_MIN_TICKS + m_rand->rand(91);
 	} else {
@@ -555,7 +597,7 @@ void BookSim::EndCall(uint8_t index, CallOutcome outcome) {
 	auto& line = m_lines[index];
 	line.state = BookLineState::Idle;
 	line.outcome = outcome;
-	line.paid = 0;
+	line.paid = Amount();
 	if (line.entry == ENTRY_INSIDER && m_insiderState == INSIDER_ERRAND && ++m_errandCalls >= 2) {
 		m_insiderState = INSIDER_CLOSED;
 		m_errandEntry = ENTRY_NONE;
@@ -566,6 +608,10 @@ void BookSim::EndCall(uint8_t index, CallOutcome outcome) {
 		const auto& book = c_books[line.book];
 		uint8_t& status = m_status[line.book][line.entry];
 		bool wasDone = BookDone(line.book);
+		bool again = status != uint8_t(Entry::Unknown);
+		// the perks double what a call pays, and a sale once more
+		Amount fee = Money(book.fee).Doubled(m_perks[PERK_RATE]);
+		Amount bonus = Money(book.bonus).Doubled(m_perks[PERK_RATE] + m_perks[PERK_CLOSER]);
 		switch (outcome) {
 			case CallOutcome::NotInService:
 				if (status != uint8_t(Entry::Closed)) {
@@ -575,7 +621,7 @@ void BookSim::EndCall(uint8_t index, CallOutcome outcome) {
 			case CallOutcome::NoAnswer:
 			case CallOutcome::HungUp:
 			case CallOutcome::NoSale:
-				line.paid = book.fee;
+				line.paid = fee;
 				if (status != uint8_t(Entry::Sold)) {
 					status = uint8_t(outcome == CallOutcome::NoAnswer ? Entry::NoAnswer
 									 : outcome == CallOutcome::HungUp ? Entry::HungUp
@@ -583,32 +629,38 @@ void BookSim::EndCall(uint8_t index, CallOutcome outcome) {
 				}
 				break;
 			case CallOutcome::Sold:
-				line.paid = book.fee + book.bonus;
+				line.paid = fee + bonus;
 				status = uint8_t(Entry::Sold);
 				m_connects++;
 				break;
 			default:
 				break;
 		}
+		if (again) {
+			line.paid = line.paid.Percent(AGAIN_PERCENT);
+		}
 		if (outcome != CallOutcome::NotInService && line.book == m_errandBook && line.entry == m_errandEntry &&
 			++m_errandCalls >= 2) {
 			// done as asked: the corp pays for it, and the number is taken care of
 			status = uint8_t(Entry::Closed);
-			line.paid += book.bonus;
+			line.paid += bonus;
 			m_errandEntry = ENTRY_NONE;
 			SetCorp("Thank you. That one's taken care of.");
 			printf("DIALTONE: errand done book=%d entry=%d\n", line.book + 1, line.entry);
 		}
 		Pay(line.paid);
+		if (AnyUncalled()) {
+			Unlist(line.book, line.entry); // called: the list has better things to do, until nothing is left
+		}
 		if (!wasDone && BookDone(line.book)) {
-			printf("DIALTONE: book %d done calls=%d connects=%d earned=%d\n", line.book + 1, m_calls, m_connects,
-				   m_earned);
-			PruneQueue();
+			m_finished |= 1u << line.book;
+			printf("DIALTONE: book %d done calls=%d connects=%d earned=%s\n", line.book + 1, m_calls, m_connects,
+				   AmountText(m_earned).text);
 			m_listener->OnBookDone(line.book);
 		}
 	}
-	printf("DIALTONE: call end line=%d machine=%d book=%d entry=%d outcome=%d paid=%d calls=%d t=%d\n", index,
-		   line.byMachine, line.book + 1, line.entry, uint8_t(outcome), line.paid, m_calls, m_simTick);
+	printf("DIALTONE: call end line=%d machine=%d book=%d entry=%d outcome=%d paid=%s calls=%d t=%d\n", index,
+		   line.byMachine, line.book + 1, line.entry, uint8_t(outcome), AmountText(line.paid).text, m_calls, m_simTick);
 	if (outcome == CallOutcome::Sold) {
 		m_listener->OnSold(index);
 	} else {
@@ -628,7 +680,7 @@ void BookSim::CheckNote(void) {
 	CheckFloor();
 	if (m_category == CATEGORY_COUNT - 1) {
 		// the top floor: every executive book done gives the last number
-		if (m_endState == 0 && BooksIn(m_category) && BooksDoneIn(m_category) == BooksIn(m_category)) {
+		if (m_endState == 0 && FloorCalled() && m_earned >= Target() && m_debt.IsZero()) {
 			m_endState = 1;
 			SetCorp("One more call. 555-%04d.", m_endNumber);
 			printf("DIALTONE: end number 555%04d calls=%d\n", m_endNumber, m_calls);
@@ -646,8 +698,8 @@ void BookSim::CheckNote(void) {
 		if (!m_firstNote) {
 			m_firstNote = m_noteNumber;
 		}
-		printf("DIALTONE: note slipped in, 555%04d calls=%d earned=%d connects=%d\n", m_noteNumber, m_calls, m_earned,
-			   m_connects);
+		printf("DIALTONE: note slipped in, 555%04d calls=%d earned=%s connects=%d\n", m_noteNumber, m_calls,
+			   AmountText(m_earned).text, m_connects);
 		m_listener->OnNote();
 	}
 }
@@ -715,7 +767,8 @@ void BookSim::TickLine(uint8_t index) {
 					m_handLine = -1;
 				}
 				m_listener->OnHangUp(index);
-				printf("DIALTONE: note answered calls=%d earned=%d connects=%d\n", m_calls, m_earned, m_connects);
+				printf("DIALTONE: note answered calls=%d earned=%s connects=%d\n", m_calls, AmountText(m_earned).text,
+					   m_connects);
 				m_listener->OnNoteAnswered();
 			} else {
 				EndCall(index, line.pending);
@@ -816,7 +869,7 @@ void BookSim::TickAutodialer(void) {
 	line.digitCount = 0;
 	line.timer = 0;
 	line.outcome = CallOutcome::None;
-	line.paid = 0;
+	line.paid = Amount();
 	line.book = item.book;
 	line.entry = item.entry;
 	EntryNumber(item.book, item.entry, line.digits);
@@ -833,7 +886,7 @@ uint8_t BookSim::PruneQueue(void) {
 	uint8_t kept = 0, cursor = 0;
 	for (uint8_t i = 0; i < m_queueLength; i++) {
 		const auto& item = m_queue[i];
-		if (Owned(item.book) && !BookDone(item.book)) {
+		if (Owned(item.book)) {
 			if (i < m_queueCursor) {
 				cursor++;
 			}
@@ -844,9 +897,24 @@ uint8_t BookSim::PruneQueue(void) {
 	m_queueLength = kept;
 	m_queueCursor = cursor;
 	if (dropped) {
-		printf("DIALTONE: list dropped %d numbers from finished books, %d left\n", dropped, kept);
+		printf("DIALTONE: list dropped %d numbers from books that are not yours, %d left\n", dropped, kept);
 	}
 	return dropped;
+}
+
+bool BookSim::AnyUncalled(void) const {
+	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
+		if (Owned(b) && !BookDone(b)) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void BookSim::Unlist(uint8_t book, uint8_t entry) {
+	if (IsQueued(book, entry)) {
+		ToggleQueued(book, entry);
+	}
 }
 
 bool BookSim::IsQueued(uint8_t book, uint8_t entry) const {
@@ -956,11 +1024,11 @@ void BookSim::Missed(void) {
 		m_supTimer = PROMOTION_AGAIN_TICKS;
 	} else {
 		m_supTimer = 60 * 60;
-		uint32_t fine = eastl::min<uint32_t>(MISSED_CALL_FINE, m_cash);
+		Amount fine = eastl::min(Money(MISSED_CALL_FINE), m_cash);
 		m_cash -= fine;
-		SetCorp("You missed my call. -$%d.", fine);
+		SetCorp("You missed my call. -$%s.", AmountText(fine).text);
 	}
-	printf("DIALTONE: incoming %d missed cash=%d\n", uint8_t(who), m_cash);
+	printf("DIALTONE: incoming %d missed cash=%s\n", uint8_t(who), AmountText(m_cash).text);
 	m_listener->OnIncoming(who, IncomingEvent::Missed);
 }
 
@@ -1015,20 +1083,21 @@ void BookSim::AnswerCorp(void) {
 											QUOTA_PER_LINE_MAX);
 	uint16_t next = perLine * m_lineCount;
 	if (m_quota == 0) {
-		SetCorp(m_category ? "New floor. %d calls by my next." : "Welcome aboard. %d calls by my next.", next);
+		SetCorp(m_transfers || m_promotions ? "New desk. %d calls by my next." : "Welcome aboard. %d calls by my next.", next);
 	} else if (met) {
-		uint32_t bonus = m_quota / 2;
+		Amount bonus = Money(m_quota / 2);
 		Pay(bonus);
-		SetCorp("Quota met, +$%d. Now %d calls.", bonus, next);
+		SetCorp("Quota met, +$%s. Now %d calls.", AmountText(bonus).text, next);
 	} else {
-		uint32_t fine = eastl::min<uint32_t>(m_quota - QuotaDone(), m_cash);
+		Amount fine = eastl::min(Money(m_quota - QuotaDone()), m_cash);
 		m_cash -= fine;
-		SetCorp("%d of %d calls? -$%d. Now %d.", QuotaDone(), m_quota, fine, next);
+		SetCorp("%d of %d calls? -$%s. Now %d.", QuotaDone(), m_quota, AmountText(fine).text, next);
 	}
 	if (m_category >= 2) {
 		SetErrand();
 	}
-	printf("DIALTONE: supervisor answered quota %d/%d next=%d cash=%d\n", QuotaDone(), m_quota, next, m_cash);
+	printf("DIALTONE: supervisor answered quota %d/%d next=%d cash=%s\n", QuotaDone(), m_quota, next,
+		   AmountText(m_cash).text);
 	m_quota = next;
 	m_quotaFrom = m_calls;
 	m_supTimer = (180 + m_rand->rand(61)) * 60;
@@ -1076,15 +1145,15 @@ uint32_t BookSim::AutomationPrice(uint32_t base) const {
 }
 
 bool BookSim::ShopLocked(uint8_t item) const {
-	return item == 1 && m_autoLevel >= AUTO_RESIDENTIAL_MAX && m_autoLevel < AUTO_MAX && m_promotions == 0;
+	return item == 1 && m_autoLevel >= AUTO_RESIDENTIAL_MAX && m_autoLevel < AUTO_MAX && m_category == 0;
 }
 
 bool BookSim::ShopNeedsLine(uint8_t item) const { return item == 1 && m_autoLevel == 0 && m_lineCount < 2; }
 
-uint32_t BookSim::ShopPrice(uint8_t item) const {
-	// every floor up pays about four times as much per call, so the desk costs four times as much
-	uint32_t floor = 1u << (2 * m_category);
-	return floor * ShopBasePrice(item);
+Amount BookSim::ShopPrice(uint8_t item) const {
+	// the table's books pay about four times as much on every floor up, so the desk costs four times as much; and
+	// a floor has fewer calls to pay for it than it first had, so 60% of that
+	return Money(ShopBasePrice(item)).Percent(60u << (2 * m_category));
 }
 
 uint32_t BookSim::ShopBasePrice(uint8_t item) const {
@@ -1109,8 +1178,8 @@ uint32_t BookSim::ShopBasePrice(uint8_t item) const {
 }
 
 bool BookSim::Buy(uint8_t item) {
-	uint32_t price = ShopPrice(item);
-	if (price == 0 || m_cash < price || ShopLocked(item) || ShopNeedsLine(item)) {
+	Amount price = ShopPrice(item);
+	if (price.IsZero() || m_cash < price || ShopLocked(item) || ShopNeedsLine(item)) {
 		return false;
 	}
 	m_cash -= price;
@@ -1128,36 +1197,60 @@ bool BookSim::Buy(uint8_t item) {
 			m_tray++;
 			break;
 	}
-	printf("DIALTONE: bought item %d price=%d cash=%d lines=%d auto=%d (runs %d) motor=%d tray=%d\n", item, price,
-		   m_cash, m_lineCount, m_autoLevel, AutoLines(), m_motor, m_tray);
+	printf("DIALTONE: bought item %d price=%s cash=%s lines=%d auto=%d (runs %d) motor=%d tray=%d\n", item,
+		   AmountText(price).text, AmountText(m_cash).text, m_lineCount, m_autoLevel, AutoLines(), m_motor, m_tray);
 	return true;
 }
 
+bool BookSim::FloorCalled(void) const {
+	return m_category == 0 ? m_noteState == 3 && BooksDoneIn(0) == BooksIn(0) : BooksDoneIn(m_category) == BooksIn(m_category);
+}
+
 bool BookSim::PromotionReady(void) const {
-	if (m_category == 0) {
-		return m_noteState == 3;
-	}
-	if (m_category == CATEGORY_COUNT - 1) {
-		return false; // the top floor ends on a call, not a promotion
-	}
-	return BooksDoneIn(m_category) == BooksIn(m_category);
+	// the top floor ends on a call, not a promotion
+	return m_category < CATEGORY_COUNT - 1 && FloorCalled() && m_earned >= Target() && m_debt.IsZero();
 }
 
-uint32_t BookSim::PromotionStanding(void) const {
-	return eastl::max<uint32_t>(1, m_calls / STANDING_CALLS + m_connects / STANDING_SALES);
+// the square root of everything earned in this game, less what was paid for it already: many small transfers
+// pay the same as one
+Amount BookSim::TransferStanding(void) const { return m_share.Root() - m_claimed; }
+
+bool BookSim::CanTransfer(void) const {
+	return m_noteState != 2 && m_endState != 2 && BooksDoneIn(m_category) && !TransferStanding().IsZero();
 }
 
-void BookSim::Promote(void) {
-	uint32_t pay = PromotionStanding();
+void BookSim::Transfer(void) {
+	Amount pay = TransferStanding();
+	m_standing += pay;
+	m_claimed += pay;
+	m_transfers += m_transfers < 255;
 	if (GameKnown()) {
 		m_earlierCalls += m_calls;
 		m_earlierSales += m_connects;
 	}
-	m_standing += pay;
+	printf("DIALTONE: transfer #%d on %s standing +%s = %s (calls=%d earned=%s)\n", m_transfers,
+		   c_categories[m_category], AmountText(pay).text, AmountText(m_standing).text, m_calls, AmountText(m_earned).text);
+	// the same numbers, and you remember which are dead
+	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
+		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i++) {
+			if (m_status[b][i] != uint8_t(Entry::Dud) && m_status[b][i] != uint8_t(Entry::Closed)) {
+				m_status[b][i] = 0;
+			}
+		}
+	}
+	NewDesk();
+	SetCorp("New desk. Same view.");
+}
+
+void BookSim::Promote(void) {
+	if (GameKnown()) {
+		m_earlierCalls += m_calls;
+		m_earlierSales += m_connects;
+	}
 	m_promotions++;
 	m_category = eastl::min<uint8_t>(m_category + 1, CATEGORY_COUNT - 1);
-	printf("DIALTONE: promoted #%d to %s standing +%d = %d (calls=%d sales=%d)\n", m_promotions,
-		   c_categories[m_category], pay, m_standing, m_calls, m_connects);
+	printf("DIALTONE: promoted #%d to %s (calls=%d sales=%d)\n", m_promotions, c_categories[m_category], m_calls,
+		   m_connects);
 	// new books, a new desk
 	m_seed = m_seed * 1664525u + 1013904223u;
 	Generate();
@@ -1177,20 +1270,31 @@ void BookSim::Promote(void) {
 #endif
 }
 
-uint32_t BookSim::PerkPrice(uint8_t perk) const {
-	return m_perks[perk] < PERK_MAX ? PERK_BASE_PRICE * (m_perks[perk] + 1) : 0;
+uint8_t BookSim::PerkMax(uint8_t perk) { return c_perkRules[perk].max; }
+
+Amount BookSim::PerkPrice(uint8_t perk) const {
+	const auto& rule = c_perkRules[perk];
+	if (m_perks[perk] >= rule.max) {
+		return Amount();
+	}
+	Amount price = rule.price;
+	for (uint8_t i = 0; i < m_perks[perk]; i++) {
+		price = price.Scale(rule.growth, 0);
+	}
+	return price;
 }
 
 bool BookSim::BuyPerk(uint8_t perk) {
-	uint32_t price = PerkPrice(perk);
-	if (price == 0 || m_standing < price) {
+	Amount price = PerkPrice(perk);
+	if (price.IsZero() || m_standing < price || PerkLocked(perk)) {
 		return false;
 	}
 	m_standing -= price;
 	m_perks[perk]++;
-	printf("DIALTONE: perk %s lv%d price=%d standing=%d pitch=%d pickup+%d discount=%d%%\n", c_perkNames[perk],
-		   m_perks[perk], price, m_standing, PitchTicks(), PERK_PICKUP_POINTS * m_perks[PERK_PICKUP],
-		   PERK_DISCOUNT_PERCENT * m_perks[PERK_AUTOMATION]);
+	// it is for the desk you are about to sit down at
+	NewDesk();
+	printf("DIALTONE: perk %s lv%d price=%s standing=%s\n", c_perkNames[perk], m_perks[perk], AmountText(price).text,
+		   AmountText(m_standing).text);
 	return true;
 }
 
@@ -1217,14 +1321,14 @@ void BookSim::CheckRescue(void) {
 			cheapest = books[i];
 		}
 	}
-	if (m_cash >= c_books[cheapest].price) {
+	if (m_cash >= BookPrice(cheapest)) {
 		return;
 	}
 	m_owned |= 1u << cheapest;
-	m_debt += c_books[cheapest].price;
-	SetCorp("Take %s. You owe us $%d.", c_books[cheapest].name, m_debt);
-	printf("DIALTONE: corp advanced book %d %s cash=%d price=%d debt=%d\n", cheapest + 1, c_books[cheapest].name, m_cash,
-		   c_books[cheapest].price, m_debt);
+	m_debt += BookPrice(cheapest);
+	SetCorp("Take %s. You owe us $%s.", c_books[cheapest].name, AmountText(m_debt).text);
+	printf("DIALTONE: corp advanced book %d %s cash=%s price=%s debt=%s\n", cheapest + 1, c_books[cheapest].name,
+		   AmountText(m_cash).text, AmountText(BookPrice(cheapest)).text, AmountText(m_debt).text);
 	m_listener->OnBookGiven(cheapest);
 }
 
@@ -1255,6 +1359,10 @@ void BookSim::Save(BookSave& out) const {
 	out.calls = m_calls;
 	out.connects = m_connects;
 	out.dudCalls = m_dudCalls;
+	out.share = m_share;
+	out.claimed = m_claimed;
+	out.finished = m_finished;
+	out.transfers = m_transfers;
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
 		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i += 2) {
 			out.status[b][i / 2] = (m_status[b][i] & 0xf) | (m_status[b][i + 1] << 4);
@@ -1326,8 +1434,8 @@ void BookSim::Migrate(const BookSaveV1& in, BookSaveV2& out) {
 		   out.autoLevel, out.cash, out.calls, out.noteState);
 }
 
-void BookSim::Migrate(const BookSaveV2& in, BookSave& out) {
-	out = BookSave{};
+void BookSim::Migrate(const BookSaveV2& in, BookSaveV4& out) {
+	out = BookSaveV4{};
 	out.seed = in.seed;
 	out.cash = in.cash;
 	out.earned = in.earned;
@@ -1354,7 +1462,7 @@ void BookSim::Migrate(const BookSaveV2& in, BookSave& out) {
 	out.quota = in.quota;
 	out.quotaFrom = in.quotaFrom;
 	out.standing = in.standing;
-	for (uint8_t p = 0; p < PERK_COUNT; p++) {
+	for (uint8_t p = 0; p < OLD_PERK_COUNT; p++) {
 		out.perks[p] = in.perks[p];
 	}
 	out.category = in.category;
@@ -1364,10 +1472,73 @@ void BookSim::Migrate(const BookSaveV2& in, BookSave& out) {
 		   out.calls, out.category);
 }
 
-void BookSim::MigrateV3(BookSave& save) {
+void BookSim::Migrate(const BookSaveV4& in, BookSave& out) {
+	out = BookSave{};
+	out.seed = in.seed;
+	out.calls = in.calls;
+	out.connects = in.connects;
+	out.dudCalls = in.dudCalls;
+	uint8_t floor = eastl::min<uint8_t>(in.category, CATEGORY_COUNT - 1);
+	const auto& rule = c_floors[floor];
+	auto money = [&](uint32_t amount) { return Amount(amount).Scale(rule.digit, rule.power); };
+	out.cash = money(in.cash);
+	out.earned = money(in.earned);
+	out.debt = money(in.debt);
+	out.standing = in.standing;
+	// the books are shorter now. Every one of the floor's called to its new end: the promotion that was on offer
+	// stays on offer
+	bool all = true;
+	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
+		uint8_t called = 0;
+		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i++) {
+			uint8_t entry = (in.status[b][i / 2] >> (i & 1 ? 4 : 0)) & 0xf;
+			called += i < c_books[b].entries && entry;
+		}
+		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES / 2; i++) {
+			out.status[b][i] = in.status[b][i];
+		}
+		if (c_books[b].category == floor) {
+			bool done = (in.owned & (1u << b)) && called == c_books[b].entries;
+			out.finished |= uint16_t(done << b);
+			all &= done;
+		}
+	}
+	if (all) {
+		out.earned = eastl::max(out.earned, Amount::Of(rule.target, rule.targetPower));
+		out.debt = Amount();
+	}
+	out.share = out.earned.Scale(rule.share, rule.sharePower);
+	out.lines = in.lines;
+	out.autoLevel = in.autoLevel;
+	out.motor = in.motor;
+	out.tray = in.tray;
+	out.queueLength = in.queueLength;
+	out.queueCursor = in.queueCursor;
+	for (uint8_t i = 0; i < QUEUE_MAX; i++) {
+		out.queue[i] = in.queue[i];
+	}
+	out.noteState = in.noteState;
+	out.endState = in.endState;
+	out.owned = in.owned;
+	out.supervisorCalls = in.supervisorCalls;
+	out.quota = in.quota;
+	out.quotaFrom = in.quotaFrom;
+	for (uint8_t p = 0; p < OLD_PERK_COUNT; p++) {
+		out.perks[p] = in.perks[p];
+	}
+	out.category = in.category;
+	out.promotions = in.promotions;
+	out.firstNote = in.firstNote;
+	out.earlierCalls = in.earlierCalls;
+	out.earlierSales = in.earlierSales;
+	printf("DIALTONE: migrated a version 4 save: cash=%s earned=%s all=%d\n", AmountText(out.cash).text,
+		   AmountText(out.earned).text, all);
+}
+
+void BookSim::MigrateV3(BookSaveV4& save) {
 	save.debt = 0;
-	save.noteState |= BookSave::CALLS_UNKNOWN << 4;
-	save.earlierCalls = save.earlierSales = save.promotions ? BookSave::UNKNOWN : 0;
+	save.noteState |= BookSaveV4::CALLS_UNKNOWN << 4;
+	save.earlierCalls = save.earlierSales = save.promotions ? BookSaveV4::UNKNOWN : 0;
 }
 
 void BookSim::Load(const BookSave& in) {
@@ -1375,6 +1546,10 @@ void BookSim::Load(const BookSave& in) {
 	Generate();
 	m_cash = in.cash;
 	m_debt = in.debt;
+	m_share = in.share;
+	m_claimed = in.claimed;
+	m_finished = in.finished;
+	m_transfers = in.transfers;
 	m_earlierCalls = in.earlierCalls;
 	m_earlierSales = in.earlierSales;
 	m_earned = in.earned;
@@ -1430,18 +1605,19 @@ void BookSim::Load(const BookSave& in) {
 	// a save from before she rang has none of her calls counted: she makes the latest one, not all of them
 	uint8_t done = BooksDoneIn(m_category);
 	uint8_t calls = in.noteState >> 4;
-	m_insiderCalls = calls != BookSave::CALLS_UNKNOWN ? eastl::min(calls, done) : done ? done - 1 : 0;
+	m_insiderCalls = calls != BookSave::CALLS_UNKNOWN ? eastl::min(calls, BooksIn(m_category)) : done ? done - 1 : 0;
 	m_insiderTimer = INSIDER_TICKS;
 	m_supTimer = FIRST_SUPERVISOR_TICKS;
 	m_promotionDue = false;
 	m_standing = in.standing;
 	for (uint8_t p = 0; p < PERK_COUNT; p++) {
-		m_perks[p] = eastl::min<uint8_t>(in.perks[p], PERK_MAX);
+		m_perks[p] = eastl::min(in.perks[p], PerkMax(p));
 	}
 	m_promotions = in.promotions;
 	CheckNote();
-	printf("DIALTONE: books loaded seed=%08x cash=%d calls=%d owned=%02x done=%d note=%d category=%d standing=%d\n",
-		   m_seed, m_cash, m_calls, m_owned, BooksDoneIn(m_category), m_noteState, m_category, m_standing);
+	printf("DIALTONE: books loaded seed=%08x cash=%s calls=%d owned=%02x done=%d note=%d category=%d standing=%s\n",
+		   m_seed, AmountText(m_cash).text, m_calls, m_owned, BooksDoneIn(m_category), m_noteState, m_category,
+		   AmountText(m_standing).text);
 }
 
 void BookSim::DebugFirstDone(void) {
@@ -1449,6 +1625,7 @@ void BookSim::DebugFirstDone(void) {
 		m_status[0][i] = uint8_t(m_duds[0][i] ? Entry::Dud : Entry::NoAnswer);
 		m_calls++;
 	}
+	m_finished |= 1;
 	printf("DIALTONE: first book called to the end\n");
 }
 
@@ -1487,6 +1664,7 @@ void BookSim::DebugSmallBusiness(uint8_t books, uint8_t leave, uint8_t category)
 			m_status[b][i] = uint8_t(m_duds[b][i] ? Entry::Dud : Entry::NoAnswer);
 			m_calls++;
 		}
+		m_finished |= uint16_t(BookDone(b) << b);
 	}
 #ifdef DIALTONE_INSIDER
 	// test builds: the sticky note's number known, the insider's errand at DIALTONE_INSIDER

@@ -2,6 +2,8 @@
 
 #include <stdint.h>
 
+#include "amount.hh"
+
 #include <EASTL/array.h>
 
 class Rand;
@@ -20,8 +22,8 @@ static constexpr uint8_t BOOK_MAX_ENTRIES = 40;
 static constexpr uint8_t BOOK_MAX_LINES = 10;
 static constexpr uint8_t BOOK_NUMBER_LENGTH = 7;
 static constexpr uint8_t QUEUE_MAX = 12;
-static constexpr uint8_t PERK_COUNT = 3;
-static constexpr uint8_t PERK_MAX = 5;
+static constexpr uint8_t PERK_COUNT = 8;
+static constexpr uint8_t OLD_PERK_COUNT = 3; // the ones saves up to version 4 have
 static constexpr uint8_t ENTRY_NONE = 0xff; // a dialed number that is in no owned book
 static constexpr uint8_t ENTRY_NOTE = 0xfe; // the number on the sticky note
 static constexpr uint8_t ENTRY_INSIDER = 0xfd; // the sticky note's number again, as a corp errand
@@ -34,6 +36,7 @@ struct Book {
 	uint8_t dudPercent;	   // numbers out of service, fixed per number
 	uint8_t pickupPercent; // chance a live number picks up and listens
 	uint8_t salePercent;   // of those who listen, how many buy
+	// all three in the floor's own money (BookSim::Money)
 	uint8_t fee;		   // paid for every call that rings
 	uint16_t bonus;	   // on top, for a sale
 	uint16_t price;		   // 0: the category's first book, handed to you
@@ -64,7 +67,7 @@ struct BookLine {
 	uint16_t rest = 0;						 // an autodialer line waits this long after its call
 	CallOutcome pending = CallOutcome::None; // what the call is going to be, rolled when it starts ringing
 	CallOutcome outcome = CallOutcome::None; // what the last call was
-	uint32_t paid = 0;
+	Amount paid;
 };
 
 struct QueueItem {
@@ -102,15 +105,15 @@ struct BookSaveV2 {
 	uint16_t quota;
 	uint32_t quotaFrom;
 	uint32_t standing;
-	uint8_t perks[PERK_COUNT];
+	uint8_t perks[OLD_PERK_COUNT];
 	uint8_t category;
 	uint16_t promotions;
 	uint16_t pad;
 };
 
-// save version 4 (3 is the same up to the debt), written raw into the memory card save: an Entry per number, two to a byte (low
-// nibble the even entry), for BOOK_SLOTS books
-struct BookSave {
+// save version 4 (3 is the same up to the debt), kept to read old saves: an Entry per number, two to a byte
+// (low nibble the even entry), for BOOK_SLOTS books
+struct BookSaveV4 {
 	uint32_t seed;
 	uint32_t cash, earned, calls, connects, dudCalls;
 	uint8_t status[BOOK_SLOTS][BOOK_MAX_ENTRIES / 2];
@@ -126,7 +129,7 @@ struct BookSave {
 	uint32_t quotaFrom;
 	// kept across promotions
 	uint32_t standing;
-	uint8_t perks[PERK_COUNT];
+	uint8_t perks[OLD_PERK_COUNT];
 	uint8_t category;
 	uint16_t promotions;
 	uint16_t firstNote; // the ground floor sticky note's number, for the secret ending
@@ -135,6 +138,33 @@ struct BookSave {
 	uint32_t earlierCalls, earlierSales; // on the floors below, this game; UNKNOWN in a game from an older save
 	static constexpr uint32_t UNKNOWN = 0xffffffff;
 	static constexpr uint8_t CALLS_UNKNOWN = 0xf;
+};
+
+// save version 5, written raw into the memory card save: amounts instead of 32 bit money, transfers
+struct BookSave {
+	uint32_t seed;
+	uint32_t calls, connects, dudCalls;
+	Amount cash, earned, debt, standing, share, claimed;
+	uint8_t status[BOOK_SLOTS][BOOK_MAX_ENTRIES / 2];
+	uint8_t lines;
+	uint8_t autoLevel, motor, tray;
+	uint8_t queueLength, queueCursor;
+	QueueItem queue[QUEUE_MAX];
+	uint8_t noteState;
+	uint8_t endState;
+	uint16_t owned;
+	uint16_t finished; // books finished at any desk of this floor
+	uint16_t supervisorCalls;
+	uint16_t quota;
+	uint16_t firstNote;
+	uint32_t quotaFrom;
+	uint8_t perks[PERK_COUNT];
+	uint8_t category;
+	uint8_t transfers; // this game, up to 255
+	uint16_t promotions;
+	uint32_t earlierCalls, earlierSales;
+	static constexpr uint32_t UNKNOWN = BookSaveV4::UNKNOWN;
+	static constexpr uint8_t CALLS_UNKNOWN = BookSaveV4::CALLS_UNKNOWN;
 };
 
 class BookListener {
@@ -171,7 +201,7 @@ class BookSim final {
 	static constexpr uint8_t AUTO_MAX = BOOK_MAX_LINES - 1;
 	static constexpr uint8_t AUTO_RESIDENTIAL_MAX = 4; // levels above need a promotion and cost more
 	static constexpr uint16_t RING_TICKS = 8 * 60;	   // how long the corp phone rings before it gives up
-	enum Perk : uint8_t { PERK_PITCH, PERK_PICKUP, PERK_AUTOMATION };
+	enum Perk : uint8_t { PERK_PITCH, PERK_PICKUP, PERK_AUTOMATION, PERK_RATE, PERK_CLOSER, PERK_HEAD_START, PERK_LINE, PERK_DIALER };
 
 	void Init(Rand* rand, BookListener* listener, uint32_t seed);
 	void Tick(uint32_t ticks);
@@ -202,8 +232,8 @@ class BookSim final {
 	uint16_t CorpNotice(void) const { return m_corpNotice; }
 
 	// the shop's fixed items
-	uint32_t ShopPrice(uint8_t item) const;
-	uint32_t ShopBasePrice(uint8_t item) const; // the ground floor's price // 0: nothing more to buy there
+	Amount ShopPrice(uint8_t item) const; // 0: nothing more to buy there
+	uint32_t ShopBasePrice(uint8_t item) const; // the ground floor's price
 	bool ShopLocked(uint8_t item) const;	// the next level needs a promotion
 	bool ShopNeedsLine(uint8_t item) const; // the first autodialer needs a second line to use
 	bool Buy(uint8_t item);
@@ -213,6 +243,7 @@ class BookSim final {
 	bool ForSale(uint8_t book) const;
 	uint8_t ForSaleList(uint8_t* out) const; // books for sale now, in book order
 	bool BuyBook(uint8_t book);
+	Amount BookPrice(uint8_t book) const { return Money(c_books[book].price); }
 	uint8_t Category(void) const { return m_category; }
 	uint8_t BooksIn(uint8_t category) const;
 	uint8_t BooksDoneIn(uint8_t category) const;
@@ -223,13 +254,23 @@ class BookSim final {
 	uint8_t SalePercent(uint8_t book) const; // of every live call, with the perk
 	uint8_t PickupPercent(uint8_t book) const;
 
-	// promotion: standing for the run, perks bought with it, kept for good
+	// promotion: the next floor, and nothing else
+	// one is offered when every book is called, the desk has earned the floor's target and nothing is owed
 	bool PromotionReady(void) const;
-	uint32_t PromotionStanding(void) const; // what a promotion now would pay
+	bool FloorCalled(void) const; // the books' half of it, and the note's on the ground floor
+	Amount Target(void) const;
 	void Promote(void);
-	uint32_t Standing(void) const { return m_standing; }
+	// a transfer: the same floor and a new desk, paid in standing, once the desk has finished a book
+	bool CanTransfer(void) const;
+	Amount TransferStanding(void) const; // what one now would pay
+	void Transfer(void);
+	uint8_t Transfers(void) const { return m_transfers; }
+	Amount Standing(void) const { return m_standing; }
 	uint8_t PerkLevel(uint8_t perk) const { return m_perks[perk]; }
-	uint32_t PerkPrice(uint8_t perk) const; // 0: maxed
+	Amount PerkPrice(uint8_t perk) const; // 0: no more of it
+	bool PerkLocked(uint8_t perk) const { return perk == PERK_DIALER && !m_perks[PERK_LINE]; }
+	static uint8_t PerkMax(uint8_t perk);
+	Amount HeadStart(uint8_t level) const; // the cash a new desk on this floor has with it
 	bool BuyPerk(uint8_t perk);
 	uint16_t Promotions(void) const { return m_promotions; }
 	uint16_t PitchTicks(void) const { return PitchTicksAt(m_perks[PERK_PITCH]); }
@@ -238,13 +279,14 @@ class BookSim final {
 	void Save(BookSave& out) const;
 	void Load(const BookSave& in);
 	static void Migrate(const BookSaveV1& in, BookSaveV2& out);
-	static void Migrate(const BookSaveV2& in, BookSave& out);
-	static void MigrateV3(BookSave& save); // fills in what version 3 did not have
+	static void Migrate(const BookSaveV2& in, BookSaveV4& out);
+	static void Migrate(const BookSaveV4& in, BookSave& out);
+	static void MigrateV3(BookSaveV4& save); // fills in what version 3 did not have
 
 	// state for the ui
-	uint32_t Cash(void) const { return m_cash; }
-	uint32_t Debt(void) const { return m_debt; } // half of what you earn goes there until it is paid
-	uint32_t Earned(void) const { return m_earned; }
+	Amount Cash(void) const { return m_cash; }
+	Amount Debt(void) const { return m_debt; } // half of what you earn goes there until it is paid
+	Amount Earned(void) const { return m_earned; }
 	uint32_t Calls(void) const { return m_calls; }
 	uint32_t Connects(void) const { return m_connects; }
 	// this game, every floor of it
@@ -287,7 +329,7 @@ class BookSim final {
 	uint8_t NoteState(void) const { return m_noteState; }
 	void NoteSceneOver(void);
 	// small business: a finished book has a note on its last page, with an old desk's number
-	bool BookNote(uint8_t book) const { return c_books[book].category == 1 && Owned(book) && BookDone(book); }
+	bool BookNote(uint8_t book) const { return c_books[book].category == 1 && Owned(book) && (m_finished & (1u << book)); }
 	void DeskNumber(uint8_t book, char* out) const { EntryNumber(book, m_desks[book], out); }
 	// act 4: the unlisted number, once every executive book is done
 	uint8_t EndState(void) const { return m_endState; }
@@ -302,8 +344,9 @@ class BookSim final {
 	void NewGame(void);
 
 	// test builds only (DIALTONE_START_CASH, DIALTONE_PREDIAL, DIALTONE_START_STANDING)
-	void DebugCash(uint32_t amount) { Pay(amount); }
-	void DebugStanding(uint32_t amount) { m_standing += amount; }
+	void DebugCash(const Amount& amount) { m_cash += amount; }
+	void DebugStanding(const Amount& amount) { m_standing += amount; }
+	void DebugPerk(uint8_t perk, uint8_t level) { m_perks[perk] = level; }
 	// owns every residential book and marks every number called but the last `leave` of the last one
 	void DebugPredial(uint8_t leave);
 	// test builds: promoted to `category` (small business by default), its first `books` books yours, the
@@ -328,7 +371,12 @@ class BookSim final {
 	void EndInsiderCall(void);
 	// what is due on this floor, worked out when something changes and not every tick
 	void CheckFloor(void);
-	void Pay(uint32_t amount);
+	void Pay(const Amount& amount);
+	static Amount Money(uint32_t amount, uint8_t floor);
+	Amount Money(uint32_t amount) const { return Money(amount, m_category); }
+	bool AnyUncalled(void) const;
+	void Unlist(uint8_t book, uint8_t entry);
+	void NewDesk(void);
 	uint32_t AutomationPrice(uint32_t base) const;
 	void SetCorp(const char* fmt, ...);
 	uint16_t m_corpNotice = 0;
@@ -347,9 +395,14 @@ class BookSim final {
 	uint8_t m_status[BOOK_COUNT][BOOK_MAX_ENTRIES] = {{0}};
 	uint16_t m_owned = 1;
 
-	uint32_t m_debt = 0;
+	Amount m_debt;
+	Amount m_share;	  // everything earned in this game, each floor's money as a share of its target: standing squared
+	Amount m_claimed; // the standing already paid for it
+	uint8_t m_transfers = 0;
+	uint16_t m_finished = 0; // books finished at any desk of this floor
 	uint32_t m_earlierCalls = 0, m_earlierSales = 0;
-	uint32_t m_cash = 0, m_earned = 0, m_calls = 0, m_connects = 0, m_dudCalls = 0;
+	Amount m_cash, m_earned; // m_earned: at this desk
+	uint32_t m_calls = 0, m_connects = 0, m_dudCalls = 0;
 	eastl::array<BookLine, BOOK_MAX_LINES> m_lines;
 	uint8_t m_lineCount = 1;
 	int8_t m_handLine = -1;
@@ -388,7 +441,7 @@ class BookSim final {
 	uint8_t m_noteState = 0;
 	uint8_t m_endState = 0;
 
-	uint32_t m_standing = 0;
+	Amount m_standing;
 	uint8_t m_perks[PERK_COUNT] = {0};
 	uint8_t m_category = 0;
 	uint16_t m_promotions = 0;
