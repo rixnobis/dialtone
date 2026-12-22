@@ -68,7 +68,7 @@ psyqo::Coroutine<> VoiceLines::Load(void) {
 					  residents * RES_ROW;
 	if (kinds != KINDS || streams > 100 || m_index.size() < tables + 1 ||
 		m_index.size() < tables + 1 + p[tables] * 4u) {
-		printf("DIALTONE: voice pack does not match this build, run tools/pack_voices.py again\n");
+		printf("DIALTONE: voice pack is damaged or from another version, run tools/pack_voices.py again\n");
 		m_index.clear();
 		co_return;
 	}
