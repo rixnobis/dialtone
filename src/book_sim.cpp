@@ -1434,19 +1434,14 @@ void BookSim::Migrate(const BookSaveV1& in, BookSaveV2& out) {
 		   out.autoLevel, out.cash, out.calls, out.noteState);
 }
 
-void BookSim::Migrate(const BookSaveV2& in, BookSaveV4& out) {
-	out = BookSaveV4{};
+// what version 2 already had and nothing since has changed
+template <typename In, typename Out>
+static void CarryOver(const In& in, Out& out) {
 	out.seed = in.seed;
-	out.cash = in.cash;
-	out.earned = in.earned;
 	out.calls = in.calls;
 	out.connects = in.connects;
 	out.dudCalls = in.dudCalls;
-	for (uint8_t b = 0; b < 5; b++) {
-		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i += 2) {
-			out.status[b][i / 2] = (in.status[b][i] & 0xf) | (in.status[b][i + 1] << 4);
-		}
-	}
+	out.standing = in.standing;
 	out.lines = in.lines;
 	out.autoLevel = in.autoLevel;
 	out.motor = in.motor;
@@ -1461,12 +1456,23 @@ void BookSim::Migrate(const BookSaveV2& in, BookSaveV4& out) {
 	out.supervisorCalls = in.supervisorCalls;
 	out.quota = in.quota;
 	out.quotaFrom = in.quotaFrom;
-	out.standing = in.standing;
 	for (uint8_t p = 0; p < OLD_PERK_COUNT; p++) {
 		out.perks[p] = in.perks[p];
 	}
 	out.category = in.category;
 	out.promotions = in.promotions;
+}
+
+void BookSim::Migrate(const BookSaveV2& in, BookSaveV4& out) {
+	out = BookSaveV4{};
+	out.cash = in.cash;
+	out.earned = in.earned;
+	for (uint8_t b = 0; b < 5; b++) {
+		for (uint8_t i = 0; i < BOOK_MAX_ENTRIES; i += 2) {
+			out.status[b][i / 2] = (in.status[b][i] & 0xf) | (in.status[b][i + 1] << 4);
+		}
+	}
+	CarryOver(in, out);
 	MigrateV3(out);
 	printf("DIALTONE: migrated a version 2 save: owned=%02x cash=%d calls=%d category=%d\n", out.owned, out.cash,
 		   out.calls, out.category);
@@ -1474,17 +1480,12 @@ void BookSim::Migrate(const BookSaveV2& in, BookSaveV4& out) {
 
 void BookSim::Migrate(const BookSaveV4& in, BookSave& out) {
 	out = BookSave{};
-	out.seed = in.seed;
-	out.calls = in.calls;
-	out.connects = in.connects;
-	out.dudCalls = in.dudCalls;
 	uint8_t floor = eastl::min<uint8_t>(in.category, CATEGORY_COUNT - 1);
 	const auto& rule = c_floors[floor];
 	auto money = [&](uint32_t amount) { return Amount(amount).Scale(rule.digit, rule.power); };
 	out.cash = money(in.cash);
 	out.earned = money(in.earned);
 	out.debt = money(in.debt);
-	out.standing = in.standing;
 	// the books are shorter now. Every one of the floor's called to its new end: the promotion that was on offer
 	// stays on offer
 	bool all = true;
@@ -1508,26 +1509,8 @@ void BookSim::Migrate(const BookSaveV4& in, BookSave& out) {
 		out.debt = Amount();
 	}
 	out.share = out.earned.Scale(rule.share, rule.sharePower);
-	out.lines = in.lines;
-	out.autoLevel = in.autoLevel;
-	out.motor = in.motor;
-	out.tray = in.tray;
-	out.queueLength = in.queueLength;
-	out.queueCursor = in.queueCursor;
-	for (uint8_t i = 0; i < QUEUE_MAX; i++) {
-		out.queue[i] = in.queue[i];
-	}
-	out.noteState = in.noteState;
+	CarryOver(in, out);
 	out.endState = in.endState;
-	out.owned = in.owned;
-	out.supervisorCalls = in.supervisorCalls;
-	out.quota = in.quota;
-	out.quotaFrom = in.quotaFrom;
-	for (uint8_t p = 0; p < OLD_PERK_COUNT; p++) {
-		out.perks[p] = in.perks[p];
-	}
-	out.category = in.category;
-	out.promotions = in.promotions;
 	out.firstNote = in.firstNote;
 	out.earlierCalls = in.earlierCalls;
 	out.earlierSales = in.earlierSales;
