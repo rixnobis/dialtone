@@ -49,6 +49,57 @@ for calls that are not yours, a few on the ground floor and more on every floor 
 money does not run out, whatever the quota says. That is why the ending is a choice and not a win:
 nobody stops the company, you only stop answering it.
 
+## Transfers and big numbers (next release, not in the game yet)
+
+The first person to finish the game found no reason to ever start a floor over. That is the hole this fills. Two
+resets, two jobs:
+
+- **A promotion moves you up.** New floor, new books, the story. It costs the desk (cash, books, lines, gear) and
+  pays nothing. What you earned since your last transfer still counts towards the next one, so there is nothing
+  to gain from transferring on the last day before it.
+- **A transfer keeps you on the floor and makes you better.** Same floor, new desk: the cash, the books, the
+  lines and the gear go, and you are paid standing for everything earned since the last one. It is the only
+  source of standing and the only place perks are bought. Open from the floor's first finished book on.
+
+**The game never says when.** The office shows what a transfer pays now, a plain number that grows with what you
+earn. No colour, no prompt, no line from the supervisor. Working it out is the game.
+
+**The wall.** Today the length of a floor is its count of numbers, because the corp advances any book you cannot
+pay for: money only buys gear. So a floor also gets a target, the money it wants earned at this desk before
+anyone is promoted, and nobody goes up in debt. One pass through the books does not reach it without perks.
+Past the last book you can go on: a finished book can be listed and dialed again for less. That works, slowly.
+A transfer and a second pass is faster.
+
+**Perks multiply.** A few percent was not worth noticing.
+
+| Perk | A level does |
+|---|---|
+| Rate | every call pays double |
+| Closer | sales pay double again |
+| Head start | cash on the new desk, ten times more a level |
+| Second line | one level: every desk starts with two lines |
+| Own autodialer | one level: every desk starts with one |
+| Fast talker, Warm voice, Bulk buyer | as they are, and levels already bought stay |
+
+Standing is the square root of what was earned, over a base: four times the money is twice the standing, so a
+desk pays less and less for staying. Prices double or more a level. Standing held in an older save can be spent at
+the first transfer.
+
+**Money grows by floor**: dollars on the ground floor, thousands on the second, millions and billions on the
+third, trillions at the top, and past 999T it reads 1.23e15. `src/amount.hh` holds it: six digits and an
+exponent, exact below a million, integers only.
+
+**What a transfer keeps.** The floor's numbers stay the same and the dead ones stay crossed out: you remember
+them. So a second pass is shorter. The sticky notes, the insider's calls you took, the corp's errand and the last
+number stay where they were. No beat plays twice, and none needs a player who never transfers.
+
+**After an ending** the perks go back down to the ground floor with you, and there is more than one ending.
+
+**Proof before code**: `tools/host_sim` plays each floor five ways, 200 seeds each: never transfer, once at the
+wall, too early, right before the promotion, and twice. Once at the wall has to beat never by a clear margin, and
+right before the promotion must not be the best on any floor. A whole first game, transfers included, stays within
+1 to 1.5 hours for somebody who dials a number every 15 seconds, so the books get shorter.
+
 ## The acts
 
 Each act is one floor, one category of phone book, one insider and one promotion.
