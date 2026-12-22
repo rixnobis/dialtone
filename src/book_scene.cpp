@@ -505,11 +505,10 @@ void BookScene::JumpToUncalled(void) {
 		return;
 	}
 	if (!m_sim.NextUncalled(book, entry)) {
-		Toast(180, m_sim.ForSaleList(m_shopItems) ? "Every number called: SELECT, a book"
-												  : "Every number called");
+		Toast(180, m_sim.ForSaleList(m_shopItems) ? "Every number called:  " UI_SELECT " a new book"
+				   : m_sim.PromotionReady()		 ? "Every number called:  " UI_START " the office"
+												 : "Every number called");
 		return;
-	}
-	if (book != m_panelBook) {
 	}
 	m_panelBook = book;
 	m_panelSel = entry;
@@ -1429,7 +1428,16 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 		snprintf(text, sizeof(text), UI_BOSS " %s", corp);
 		Caption(text, c_white);
 	} else if (!m_panel) {
-		ui::Text(ui::Font::LABEL, UI_TRIANGLE " Book   " UI_SELECT " Supplies", 304, 211, c_white, ui::Align::RIGHT);
+		// with nothing left to dial, the key that gets you moving again instead
+		uint8_t books[BOOK_COUNT];
+		bool dry = m_sim.BookDone(m_sim.FirstOwned());
+		if (dry && m_sim.ForSaleList(books)) {
+			ui::Text(ui::Font::LABEL, UI_SELECT " Buy a new book", 304, 211, c_amber, ui::Align::RIGHT);
+		} else if (dry && m_sim.PromotionReady()) {
+			ui::Text(ui::Font::LABEL, UI_START " The office", 304, 211, c_amber, ui::Align::RIGHT);
+		} else {
+			ui::Text(ui::Font::LABEL, UI_TRIANGLE " Book   " UI_SELECT " Supplies", 304, 211, c_white, ui::Align::RIGHT);
+		}
 	}
 }
 

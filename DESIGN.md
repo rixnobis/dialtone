@@ -149,9 +149,10 @@ What exists in [dialtone-assets](https://github.com/rixnobis/dialtone-assets) an
 3. Play what is recorded: supervisor rings, missed calls and promotions, the insider's act 1 call.
 4. Act 2: the small business books and the insider's calls: v3-pre2.
 5. Act 3: large business books, the corp line's errands, the line board, the insider: v3-pre3.
-   Still to do: gatekeepers and large business voices of its own.
+   Gatekeepers came after it. Large business still has no voices of its own.
 6. Act 4: the executive books, the unlisted number, the ending, new game with standing kept: v3-pre4.
-7. Still to do before a release: the new voice lines listed above, tuning prices and odds by a
-   playthrough, and a run on a PlayStation.
+7. Still to do before a release: tuning prices and odds by a person's playthrough (`tools/host_sim`
+   only plays a bot), and booting the disc itself on a PlayStation.
 
-Every step is checked in pcsx-redux before it ships; nothing here has run on a PlayStation yet.
+Every step is checked in pcsx-redux before it ships. A development build, loaded over serial and without
+voices, runs on an SCPH-5501 and an SCPH-7001.
