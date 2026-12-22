@@ -75,15 +75,17 @@ of them up for sale, so after Elm Street you choose between two. If every number
 you cannot afford the cheapest book for sale, nothing could ever pay for it, so the corp advances you that
 book. You owe its price: half of everything you earn goes to the debt until it is paid, and "you owe" stands
 beside your cash meanwhile. Advances add up, so you are never stuck; a promotion leaves the debt behind with
-the desk.
+the desk, and so does a transfer.
+
+A number you call again pays a quarter of what it would have.
 
 | Book | Numbers | Duds | Pick-up | Fee | Bonus | Price | For sale after |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Elm Street | 16 | 30% | 60% | $1 | $12 | yours | |
-| Oak Avenue | 24 | 25% | 54% | $1 | $18 | $20 | 1 book done |
-| Maple Heights | 32 | 20% | 48% | $2 | $28 | $45 | 1 book done |
-| Pine Ridge | 40 | 15% | 42% | $2 | $40 | $90 | 2 books done |
-| Main St Shops (small business) | 32 | 20% | 50% | $4 | $60 | yours | |
+| Elm Street | 10 | 30% | 60% | $1 | $12 | yours | |
+| Oak Avenue | 14 | 25% | 54% | $1 | $18 | $12 | 1 book done |
+| Maple Heights | 19 | 20% | 48% | $2 | $28 | $27 | 1 book done |
+| Pine Ridge | 24 | 15% | 42% | $2 | $40 | $54 | 2 books done |
+| Main St Shops (small business) | 19 | 20% | 50% | $1200 | $18000 | yours | |
 
 About a third of the pick-ups buy (34% residential, 36% small business; the rest are `no sale`).
 Your books stand on the desk, the finished ones on a grey pile behind. When the book you are
@@ -95,37 +97,37 @@ are generated from a seed picked on a new game and kept in the save.
 
 ## Lines
 
-You start with one line. Supplies sells more, up to ten, at $30 for the second and twice the price
-for each one after ($60, $120, $240, ... $7680 for the tenth). A line board on the desk has a lamp
+You start with one line. Supplies sells more, up to ten, at $18 for the second on the ground floor and twice
+the price for each one after. Everything costs more on the floors above. A line board on the desk has a lamp
 per line you own, lit while it is on a call. Your handset takes the first free line; with every
 line busy the keypad gets "every line is busy".
 
 ## The autodialer starts out bad, on purpose
 
-$25 in supplies, once you own a second line (with one line it has nothing to dial on, and the Autodialer tab says `needs a 2nd line`). It sits on the desk in its own box with a red readout, like an alarm clock: the top
+$15 in supplies, once you own a second line (with one line it has nothing to dial on, and the Autodialer tab says `needs a 2nd line`). It sits on the desk in its own box with a red readout, like an alarm clock: the top
 row is the number it is dialing, digit by digit (`READY` between calls, `NO LIST` with nothing to
 dial), the bottom row is `L` calls going / calls it may run, and `Q` how many numbers are on its
 list. Its lamp blinks while it has a call going. The phone's keypad lights only for your own
 presses; you hear the tones of one of its calls, the one on the readout.
 
 It knows nothing of the phone book: you give it a list. With the book open, Square puts the number
-under the cursor on its list (a `*` beside it), or takes it off. It works down the list and starts
-it again, forever, with no judgement at all: duds, numbers that already said no, numbers you already
-sold to. It never takes the line your handset is on.
+under the cursor on its list (a `*` beside it), or takes it off. It works down the list, duds and all, and
+a number leaves the list once it has been called. When no number of yours is left uncalled they stay on it, and it
+goes round and round for a quarter of the pay. It never takes the line your handset is on.
 
 Each autodialer level runs one more call at the same time: level 1 one call, level 2 two, and so on,
 but never on more than every line you own but one (one line stays yours). With a single line it
-shares it with you, as it always did. The price doubles a level like a line does ($25, $50, $100,
-$200); levels 5 and up need a promotion and cost three times as much again. After each call the line
+shares it with you, as it always did. The price doubles a level like a line does;
+levels 5 and up are not sold on the ground floor and cost three times as much again. After each call the line
 it used rests before it dials on it again.
 
-| | Starts at | Motor 1 ($60) | Motor 2 ($150) |
+| | Starts at | Motor 1 ($36) | Motor 2 ($90) |
 | --- | --- | --- | --- |
 | time per digit | 40 frames | 22 | 10 |
 | rest after a call | 3 s | 1.7 s | 0.8 s |
 
-The list holds 4 numbers, 8 with the first bigger tray ($80), 12 with the second ($200). It takes
-numbers from any book of yours, and a book's numbers leave the list when the book is finished.
+The list holds 4 numbers, 8 with the first bigger tray ($48), 12 with the second ($120). It takes
+numbers from any book of yours.
 Holding Square for a second with the book open empties the whole list. It pays the same fee and
 bonus as a call you make yourself.
 
@@ -138,6 +140,8 @@ bottom row says who it is). R2 answers it. Your phone never rings during a call 
 hung up and nobody is still being heard; until you answer or it stops, the keypad does not dial. The first call sets a quota of 8 calls per line you own before the
 next one. Each quota you meet raises it by 2 calls per line (up to 14 per line), each one you miss
 lowers it by 2 again. When it calls again:
+
+(in dollars on the ground floor, and in bigger money above it)
 
 - quota met: you get half the quota in dollars;
 - quota missed: you lose a dollar per missing call, never below zero;
@@ -167,24 +171,33 @@ promotion.
 
 ![To be continued](img/books-end.png)
 
-## Promotion
+## Transfer and promotion
 
-In the office, X on the promotion shows what it pays and what it takes: you get standing, a point
-for every 10 calls and every 2 sales of this run, and you lose your cash, your books, your lines and
-the autodialer; the screen itself only says `Standing: +N`. X accepts, O turns it down for now. Then the perks: standing buys them for good,
-and unspent standing stays for the next time.
+A **transfer** (Select in the office, once this desk has finished a book) keeps you on the floor and gives you a
+new desk: the cash, the books, the lines and the autodialer are gone, and you are paid standing for what you have
+earned. The office shows how much, before you do it. The numbers are the same, and the dead ones stay crossed out.
+Standing buys perks, which are yours for good, and what you do not spend you keep.
 
-| Perk | A level does | Levels | Price |
-| --- | --- | --- | --- |
-| Fast talker | a sale's pitch 12% shorter (4 s at level 0, 1.6 s at 5) | 5 | 4, 8, 12, 16, 20 standing |
-| Warm voice | pick-up chance +4 points in every book | 5 | the same |
-| Bulk buyer | autodialer, motor and tray 10% cheaper | 5 | the same |
+| Perk | A level does | Levels | First price | Then |
+| --- | --- | --- | --- | --- |
+| Better rate | every call pays double | many | 10 | times 5 |
+| Closer | sales pay double on top | many | 14 | times 5 |
+| Head start | cash on a new desk, ten times more a level | many | 6 | times 30 |
+| Second line | a new desk has two lines | 1 | 12 | |
+| Own autodialer | a new desk has one (needs the second line) | 1 | 25 | |
+| Fast talker | a sale's pitch 12% shorter (4 s at level 0, 1.6 s at 5) | 5 | 8 | times 3 |
+| Warm voice | pick-up chance +4 points in every book | 5 | 8 | times 3 |
+| Bulk buyer | autodialer, motor and tray 10% cheaper | 5 | 8 | times 3 |
 
-Start puts you in small business with Main St Shops and a new desk; Garage Row, Medical Plaza and
+A **promotion** moves you up a floor. It is offered when every number of the floor has been called, this desk has
+earned what the floor wants ($700 on the ground floor; the office shows both), and you owe nothing. It costs the
+desk like a transfer does and pays nothing, but what you earned still counts for the next transfer.
+
+The first one puts you in small business with Main St Shops; Garage Row, Medical Plaza and
 Harbor Front are for sale as you finish books there. After each small business book the insider rings
 you, with a ring of two short bursts and "The woman from the note" on the bottom row. If you let it ring
 she tries again later. Each finished book also has a note of hers on its last page, with the number of an
-old desk: one of the numbers that clicked, and somebody answers it now. Once all four are done the
+old desk: one of the numbers that clicked, and somebody answers it now. Once all four are done and the money is made the
 supervisor rings about a promotion, "Promotion ready" stays under your cash until you take it, and the
 office offers the way up to large business: Midtown Towers, then Union Exchange and Northgate
 Holdings, few numbers, slow pick-ups, big sales, and a line board that lights for calls that are not
@@ -192,7 +205,7 @@ yours. Up there a receptionist sometimes picks up first and puts you through, wh
 longer. Its callers are the small business voices for now. There the corp line also names a number
 that "expects us. Twice, today.": call it twice before the next corp call and the corp pays the
 book's sale bonus on top, and marks the number closed. After large business comes the top
-floor, the executives: Corner Offices, The Board and Private Lines. Finish all three and the corp
+floor, the executives: Corner Offices, The Board and Private Lines. Finish all three, make the money, and the corp
 line gives you one more number that is in no book. What happens when you call it is an ending, one of three, and nothing on screen says which;
 after it the office starts you again on the ground floor with your standing and perks.
 
@@ -207,7 +220,7 @@ books loads and keeps its progress: the books it had reached are yours, a bought
 1, and the next save writes it in the new format. The pad does not answer while the card is being
 written (about four seconds), so it only saves at a natural pause: when a book is finished, when the
 corp call ends (answered or missed), when the note turns up and when its call is over, on a
-promotion and when you start after it, and when you open the office with START (if the last save is
+promotion, when you start at a new desk, and when you open the office with START (if the last save is
 at least 30 seconds old; the game is paused there). Outside the office a save also waits until your
 line is free and the shop and the book are shut. While it writes, the bottom of the screen says
 `SAVING to memory card - hands off` in red (in the office and on the promotion screens, a line there
@@ -216,5 +229,5 @@ says so instead).
 ## Numbers in one place
 
 Everything above is in `src/book_sim.cpp`: the book table at the top, the timings and prices under
-it, the shop in `ShopPrice`, who rings you and when in `TickIncoming`, the corp in `AnswerCorp`, the promotion in
-`Promote` and the perks in `PerkPrice`.
+it, the shop in `ShopPrice`, who rings you and when in `TickIncoming`, the corp in `AnswerCorp`, the floors' money in
+`c_floors`, transfers in `Transfer`, the promotion in `Promote` and the perks in `c_perkRules`.

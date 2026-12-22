@@ -83,8 +83,8 @@ between runs, `SEQ=` presses buttons at given frames).
   new game's books from the GPU clock right then (a loaded save keeps its own seed, `DIALTONE_SEED` fixes it).
 - `src/book_sim.cpp`: the game: the books, call outcomes, lines, the autodialer, the corp, the
   note. No rendering in here, so it is the file to change for balance.
-- `tools/host_sim`: the same file built on Linux. `make run` plays every floor with a bot to measure how long
-  it takes; `make rings` fails if your phone ever rings over your own call, or a call you are owed never comes.
+- `tools/host_sim`: the same file built on Linux. `make run` plays whole games with a bot, to measure how
+  long they take and what a transfer does to that; `make amounts` checks the number type for money; `make rings` fails if your phone ever rings over your own call, or a call you are owed never comes.
 - `src/ui.cpp`: the 2D layer: fonts, icons, the book's page, and where each goes in VRAM.
 - `src/save.cpp`: the memory card save, loaded when the game starts and written in the background.
 - `src/book_scene.cpp`: the desk, the book panel, supplies, the office and the note.

@@ -15,7 +15,7 @@ L=${LATO:-/usr/share/fonts/truetype/lato/Lato-Black.ttf}
 $BAKE "$R" 14 --bpp 2 -o assets/FONTS/TEXT.FNT
 $BAKE "$R" 14 --bpp 4 --fill FFFFFF --outline 1 --outline-colour 100A0C -o assets/FONTS/LABEL.FNT
 $BAKE "$L" 20 --bpp 4 --fill FFF4D0 --gradient F0C060 --outline 1 --outline-colour 201008 \
-	--chars 0x20,0x24,0x2B-0x2D,0x30-0x39 -o assets/FONTS/CASH.FNT
+	--chars 0x20,0x24,0x2B-0x2E,0x30-0x39,0x42,0x4D,0x54,0x65 -o assets/FONTS/CASH.FNT
 # the icons, in the order of ui.hh's names
 mkdir -p build/icons
 LATO="$L" python3 -I tools/make_icons.py build/icons
