@@ -18,7 +18,7 @@ $BAKE "$L" 20 --bpp 4 --fill FFF4D0 --gradient F0C060 --outline 1 --outline-colo
 	--chars 0x20,0x24,0x2B-0x2D,0x30-0x39 -o assets/FONTS/CASH.FNT
 # the icons, in the order of ui.hh's names
 mkdir -p build/icons
-python3 -I tools/make_icons.py build/icons
+LATO="$L" python3 -I tools/make_icons.py build/icons
 ICONS="" CODE=33
 for i in cross circle square triangle l1 r1 l2 r2 select start ring sold nosale dud boss; do
 	ICONS="$ICONS --icon $CODE=build/icons/$i.png" CODE=$((CODE + 1))

@@ -3,8 +3,8 @@
 # outline the text has. tools/make_fonts.sh bakes them into ICON.FNT.
 #   python3 -I tools/make_icons.py OUTDIR
 from PIL import Image, ImageDraw, ImageFont
-import sys
-LATO = "/usr/share/fonts/truetype/lato/Lato-Black.ttf"
+import os, sys
+LATO = os.environ.get("LATO", "/usr/share/fonts/truetype/lato/Lato-Black.ttf")
 O = sys.argv[1]; S = 8; DARK = (58, 56, 72); EDGE = (16, 10, 12); LIGHT = (232, 230, 220)
 PAL = [DARK, LIGHT, (110, 160, 255), (255, 96, 88), (72, 208, 150), (240, 130, 200), (255, 190, 48), (96, 200, 96), (150, 146, 150), (214, 60, 48)]
 F = ImageFont.truetype(LATO, 9 * S)

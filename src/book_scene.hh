@@ -57,7 +57,7 @@ class BookScene final : public DeskScene, public BookListener {
 	void UpdateNoteScene(void);
 	void StopTones(void);
 	void DrawReadout(void);
-	void DrawHud(void);
+	void DrawHud(uint32_t deltaTime);
 	void DrawPage(void);
 	void DrawIntro(void);
 	void TickClock(void);
@@ -113,7 +113,7 @@ class BookScene final : public DeskScene, public BookListener {
 	uint8_t m_promoSel = 0;
 
 	uint16_t m_toastTimer = 0;
-	uint32_t m_captionOf = 0; // a hash of the supervisor's line being captioned, and for how long
+	uint16_t m_captionOf = 0; // which of the supervisor's notices is being captioned, and for how long
 	uint16_t m_captionTimer = 0;
 	uint16_t m_saidTimer = 0; // how long what the last call came to stays over the phone
 	uint8_t m_light = 128; // the office lights, down behind a page of text

@@ -1323,7 +1323,7 @@ void BookScene::DrawPage(void) {
 	ui::Text(ui::Font::TEXT, m_sim.HasAutodialer() ? UI_SQUARE " list" : UI_R2 " next", X + 126, Y + 176, ui::INK, ui::Align::RIGHT);
 }
 
-void BookScene::DrawHud(void) {
+void BookScene::DrawHud(uint32_t deltaTime) {
 	char text[64];
 	// the number goes where a phone shows it: a small display in the cradle, uncovered by the lifted handset
 	int8_t hand = m_sim.HandLine();
@@ -1373,12 +1373,8 @@ void BookScene::DrawHud(void) {
 
 	// the foot of the screen: the corp ringing, then news, then the supervisor for a while, then the keys
 	const char* corp = m_sim.CorpLine();
-	uint32_t hash = 5381;
-	for (const char* c = corp; *c; c++) {
-		hash = hash * 33 + uint8_t(*c);
-	}
-	if (hash != m_captionOf) {
-		m_captionOf = hash;
+	if (m_sim.CorpNotice() != m_captionOf) {
+		m_captionOf = m_sim.CorpNotice();
 		m_captionTimer = 420;
 	}
 	if (m_sim.SupervisorRinging()) {
@@ -1388,6 +1384,8 @@ void BookScene::DrawHud(void) {
 	} else if (m_toastTimer) {
 		Caption(m_toast, c_amber);
 	} else if (m_captionTimer) {
+		// its seven seconds are seconds on screen: nothing counts while a page or the news covers it
+		m_captionTimer = m_captionTimer > deltaTime ? m_captionTimer - deltaTime : 0;
 		snprintf(text, sizeof(text), UI_BOSS " %s", corp);
 		Caption(text, c_white);
 	} else if (!m_panel) {
@@ -1403,7 +1401,6 @@ void BookScene::frame() {
 	}
 
 	m_flashTimer += deltaTime;
-	m_captionTimer = m_captionTimer > deltaTime ? m_captionTimer - deltaTime : 0;
 	m_saidTimer = m_saidTimer > deltaTime ? m_saidTimer - deltaTime : 0;
 	TickClock();
 	g_voiceLines.Tick(deltaTime);
@@ -1509,6 +1506,6 @@ void BookScene::frame() {
 		ui::Text(ui::Font::CASH, cash, 16, 10, c_white);
 		UpdateShop();
 	} else {
-		DrawHud();
+		DrawHud(deltaTime);
 	}
 }
