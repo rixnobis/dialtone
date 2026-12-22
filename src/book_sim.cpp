@@ -213,6 +213,7 @@ void BookSim::SetCorp(const char* fmt, ...) {
 	va_start(ap, fmt);
 	vsnprintf(m_corpLine, sizeof(m_corpLine), fmt, ap);
 	va_end(ap);
+	m_corpNotice++;
 	m_corpIdle = 0;
 }
 

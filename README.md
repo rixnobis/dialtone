@@ -58,8 +58,9 @@ lines kept in sound RAM from boot answers instead. The supervisor's lines are st
 `DIALTONE_STREAM_DELAY=N` in `DEFINES` holds every read back N frames, to watch that happen.
 The office musak needs nothing extra: `tools/make_musak.py` writes `src/musak_data.inc`.
 
-The fonts in `assets/FONTS` are baked from DejaVu (Bitstream Vera licence) by
-`tools/make_fonts.sh` with the engine's font baker, and committed like the meshbins.
+The fonts and icons in `assets/FONTS` are baked by `tools/make_fonts.sh` with the engine's font baker, and
+the UI's textures in `assets/UI` are drawn by `tools/make_ui_textures.py`; both are committed like the
+meshbins. [CREDITS.md](CREDITS.md) has where every picture and font comes from.
 
 `make_assets.sh` needs Blender (headless is fine) and Python with numpy. The desk lives in
 `tools/build_desk.py`, which also saves `blender/desk.blend` to look at and writes
@@ -79,7 +80,7 @@ between runs, `SEQ=` presses buttons at given frames).
   new game's books from the GPU clock right then (a loaded save keeps its own seed, `DIALTONE_SEED` fixes it).
 - `src/book_sim.cpp`: the game: the books, call outcomes, lines, the autodialer, the corp, the
   note. No rendering in here, so it is the file to change for balance.
-- `src/fonts.cpp`: which fonts load, and where each goes in VRAM.
+- `src/ui.cpp`: the 2D layer: fonts, icons, the book's page, and where each goes in VRAM.
 - `src/save.cpp`: the memory card save, loaded when the game starts and written in the background.
 - `src/book_scene.cpp`: the desk, the book panel, supplies, the office and the note.
 - `src/musak.cpp`: the office musak, a 16-bar bossa loop on SPU voices 8-15 from

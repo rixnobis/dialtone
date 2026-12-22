@@ -1,16 +1,13 @@
 #include "title_scene.hh"
 
-#include "fonts.hh"
-#include "font/font_renderer.hh"
 #include "madnight.hh"
 #include "render/renderer.hh"
+#include "ui.hh"
 
 #include <psyqo/xprintf.h>
 
 static constexpr psyqo::Color c_white = {.r = 255, .g = 255, .b = 255};
-static constexpr psyqo::Color c_grey = {.r = 150, .g = 150, .b = 150};
 static constexpr psyqo::Color c_amber = {.r = 255, .g = 176, .b = 32};
-static constexpr psyqo::Color c_green = {.r = 96, .g = 255, .b = 112};
 
 void TitleScene::start(StartReason reason) {
 	Renderer::Instance().SetFogColour({.r = 12, .g = 10, .b = 18});
@@ -30,6 +27,33 @@ void TitleScene::start(StartReason reason) {
 
 void TitleScene::teardown(TearDownReason reason) { g_madnightEngine.m_input.setOnEvent(nullptr); }
 
+// the office at night: street light through a blind, slanting across the wall and fading at both ends
+static void DrawBlind(void) {
+	static constexpr psyqo::Color dark = {.r = 12, .g = 10, .b = 18}, lit = {.r = 74, .g = 52, .b = 40};
+	static constexpr int16_t SLATS = 13, PITCH = 19, H = 9, SLANT = 46, X0 = 20, X1 = 190, X2 = 330;
+	auto& allocator = Renderer::Instance().CurrentBumpAllocator();
+	auto& gpu = g_madnightEngine.gpu();
+	for (int16_t i = 0; i < SLATS; i++) {
+		int16_t y = i * PITCH - 4;
+		auto rise = [&](int16_t x) { return int16_t(y - (x - X0) * SLANT / (X2 - X0)); };
+		for (uint8_t half = 0; half < 2; half++) {
+			int16_t a = half ? X1 : X0, b = half ? X2 : X1;
+			psyqo::Color ca = half ? lit : dark, cb = half ? dark : lit;
+			auto& q = allocator.allocateFragment<psyqo::Prim::GouraudQuad>();
+			q.primitive.pointA = {{.x = a, .y = rise(a)}};
+			q.primitive.pointB = {{.x = b, .y = rise(b)}};
+			q.primitive.pointC = {{.x = a, .y = int16_t(rise(a) + H)}};
+			q.primitive.pointD = {{.x = b, .y = int16_t(rise(b) + H)}};
+			q.primitive.setColorA(ca);
+			q.primitive.setColorB(cb);
+			q.primitive.setColorC(ca);
+			q.primitive.setColorD(cb);
+			q.primitive.setOpaque();
+			gpu.chain(q);
+		}
+	}
+}
+
 void TitleScene::frame() {
 	auto& renderer = Renderer::Instance();
 	uint32_t deltaTime = renderer.Process();
@@ -43,21 +67,10 @@ void TitleScene::frame() {
 	}
 	m_blink += deltaTime;
 
-	FontBin* title = fonts::Get(fonts::TITLE);
-	FontBin* body = fonts::Get(fonts::BODY);
-	if (!title || !body) {
-		// a font that did not load: the engine's own 8x16 one still says what to do
-		renderer.Clear();
-		auto& gpu = renderer.GPU();
-		auto* font = renderer.SystemFont();
-		font->chainprintf(gpu, {{.x = 104, .y = 60}}, c_amber, "D I A L T O N E");
-		font->chainprintf(gpu, {{.x = 112, .y = 192}}, c_white, "Press START");
-		return;
-	}
-	FontRenderer big(title, TextAlignment::CENTRE);
-	big.Print("DIALTONE", {{.x = 160, .y = 48}});
-	FontRenderer text(body, c_white, TextAlignment::CENTRE, 0);
-	text.Print("Cold calls for a corporation you\nnever applied to. Get out.", {{.x = 160, .y = 116}}, c_white);
-	text.Print("Press START", {{.x = 160, .y = 192}}, (m_blink & 32) ? c_green : c_grey);
 	renderer.Render(deltaTime);
+	DrawBlind();
+	ui::Text(ui::Font::TITLE, "DIALTONE", 160, 48, c_white, ui::Align::CENTRE);
+	ui::Text(ui::Font::LABEL, "Cold calls for a corporation", 160, 108, c_white, ui::Align::CENTRE);
+	ui::Text(ui::Font::LABEL, "you never applied to. Get out.", 160, 126, c_white, ui::Align::CENTRE);
+	ui::Text(ui::Font::LABEL, UI_START " Start", 160, 192, (m_blink & 32) ? c_amber : c_white, ui::Align::CENTRE);
 }

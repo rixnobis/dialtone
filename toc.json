@@ -66,12 +66,24 @@
             "name": "FONTS/TITLE.FNT"
         },
         {
-            "path": "assets/FONTS/UI.FNT",
-            "name": "FONTS/UI.FNT"
+            "path": "assets/FONTS/TEXT.FNT",
+            "name": "FONTS/TEXT.FNT"
         },
         {
-            "path": "assets/FONTS/BODY.FNT",
-            "name": "FONTS/BODY.FNT"
+            "path": "assets/FONTS/LABEL.FNT",
+            "name": "FONTS/LABEL.FNT"
+        },
+        {
+            "path": "assets/FONTS/CASH.FNT",
+            "name": "FONTS/CASH.FNT"
+        },
+        {
+            "path": "assets/FONTS/ICON.FNT",
+            "name": "FONTS/ICON.FNT"
+        },
+        {
+            "path": "assets/UI/PAGE.TIM",
+            "name": "UI/PAGE.TIM"
         }
     ]
 }

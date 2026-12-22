@@ -179,6 +179,8 @@ class BookSim final {
 	uint8_t SupervisorResult(void) const { return m_supResult; }
 	bool SupervisorRinging(void) const { return m_supRinging; }
 	const char* CorpLine(void) const { return m_corpLine; }
+	// moves on with every notice, so the same words said again still count as news
+	uint16_t CorpNotice(void) const { return m_corpNotice; }
 
 	// the shop's fixed items
 	uint32_t ShopPrice(uint8_t item) const;
@@ -290,6 +292,7 @@ class BookSim final {
 	void Pay(uint32_t amount);
 	uint32_t AutomationPrice(uint32_t base) const;
 	void SetCorp(const char* fmt, ...);
+	uint16_t m_corpNotice = 0;
 	void CheckNote(void);
 	void CheckRescue(void);
 
