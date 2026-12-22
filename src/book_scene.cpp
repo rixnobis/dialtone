@@ -294,6 +294,12 @@ uint8_t BookScene::ShopCount(void) {
 	return n;
 }
 
+// every number of yours called and another book for sale: supplies opens on the books
+bool BookScene::NeedsBook(void) const {
+	uint8_t books[BOOK_COUNT];
+	return m_sim.BookDone(m_sim.FirstOwned()) && m_sim.ForSaleList(books);
+}
+
 // something in the category you could buy right now (the tab gets an asterisk)
 bool BookScene::ShopCategoryAffordable(uint8_t cat) const {
 	uint8_t books[BOOK_COUNT];
@@ -505,11 +511,10 @@ void BookScene::JumpToUncalled(void) {
 		return;
 	}
 	if (!m_sim.NextUncalled(book, entry)) {
-		Toast(180, m_sim.ForSaleList(m_shopItems) ? "Every number called: SELECT, a book"
-												  : "Every number called");
+		Toast(180, m_sim.ForSaleList(m_shopItems) ? "Every number called:  " UI_SELECT " a new book"
+				   : m_sim.PromotionReady()		 ? "Every number called:  " UI_START " the office"
+												 : "Every number called");
 		return;
-	}
-	if (book != m_panelBook) {
 	}
 	m_panelBook = book;
 	m_panelSel = entry;
@@ -643,6 +648,10 @@ void BookScene::HandleButton(psyqo::AdvancedPad::Button button) {
 			break;
 		case Button::Select:
 			m_shop = true;
+			if (NeedsBook()) {
+				m_shopCat = 2;
+				m_shopSel = 0;
+			}
 			m_panel = false;
 			break;
 		case Button::Start:
@@ -1429,7 +1438,14 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 		snprintf(text, sizeof(text), UI_BOSS " %s", corp);
 		Caption(text, c_white);
 	} else if (!m_panel) {
-		ui::Text(ui::Font::LABEL, UI_TRIANGLE " Book   " UI_SELECT " Supplies", 304, 211, c_white, ui::Align::RIGHT);
+		// with nothing left to dial, the key that gets you moving again instead
+		if (NeedsBook()) {
+			ui::Text(ui::Font::LABEL, UI_SELECT " Buy a new book", 304, 211, c_amber, ui::Align::RIGHT);
+		} else if (m_sim.PromotionReady() && m_sim.BookDone(m_sim.FirstOwned())) {
+			ui::Text(ui::Font::LABEL, UI_START " The office", 304, 211, c_amber, ui::Align::RIGHT);
+		} else {
+			ui::Text(ui::Font::LABEL, UI_TRIANGLE " Book   " UI_SELECT " Supplies", 304, 211, c_white, ui::Align::RIGHT);
+		}
 	}
 }
 
