@@ -1239,8 +1239,9 @@ void BookSim::Tick(uint32_t ticks) {
 		if (m_simTick % 60 == 0) {
 			CheckRescue();
 		}
-		// a quiet corp line gets a new line of flavour now and then
-		if (++m_corpIdle >= 25 * 60 && m_ringing == Incoming::None && !m_promotionDue) {
+		// a quiet corp line gets a new line of flavour now and then, not while something else is to be done
+		if (++m_corpIdle >= 25 * 60 && m_ringing == Incoming::None && !m_promotionDue && m_noteState != 1 &&
+			m_endState != 1) {
 			SetCorp("%s", c_corpIdle[m_rand->rand(sizeof(c_corpIdle) / sizeof(c_corpIdle[0]))]);
 		}
 	}
