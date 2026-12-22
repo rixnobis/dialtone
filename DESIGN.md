@@ -81,8 +81,9 @@ A transfer and a second pass is faster.
 | Own autodialer | one level: every desk starts with one |
 | Fast talker, Warm voice, Bulk buyer | as they are, and levels already bought stay |
 
-Standing is the square root of what was earned, over a base: four times the money is twice the standing, so a
-desk pays less and less for staying. Prices double or more a level. Standing held in an older save can be spent at
+Standing is the square root of what was earned, as a share of the floor's target: four times the money is twice
+the standing, so a desk pays less and less for staying. Each floor up pays eight times as much standing. The
+price of a doubling grows five times a level. Standing held in an older save can be spent at
 the first transfer.
 
 **Money grows by floor**: dollars on the ground floor, thousands on the second, millions and billions on the
