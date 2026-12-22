@@ -66,6 +66,9 @@ void TitleScene::frame() {
 		return;
 	}
 	m_blink += deltaTime;
+#ifdef DIALTONE_DEMO
+	m_chosen = m_blink > 300;
+#endif
 
 	renderer.Render(deltaTime);
 	DrawBlind();

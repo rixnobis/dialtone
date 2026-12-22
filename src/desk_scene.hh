@@ -17,7 +17,7 @@ static constexpr uint8_t KEY_COUNT = KEYPAD_COLS * KEYPAD_ROWS;
 
 static constexpr psyqo::Color c_bg = {.r = 12, .g = 10, .b = 18};
 static constexpr psyqo::Color c_white = {.r = 255, .g = 255, .b = 255};
-static constexpr psyqo::Color c_grey = {.r = 150, .g = 150, .b = 150};
+static constexpr psyqo::Color c_grey = {.r = 190, .g = 190, .b = 190};
 static constexpr psyqo::Color c_amber = {.r = 255, .g = 176, .b = 32};
 static constexpr psyqo::Color c_green = {.r = 96, .g = 255, .b = 112};
 static constexpr psyqo::Color c_red = {.r = 255, .g = 96, .b = 80};
