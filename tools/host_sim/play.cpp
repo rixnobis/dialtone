@@ -28,29 +28,35 @@ struct Listener final : BookListener {
 	std::vector<Event>* events = nullptr;
 	uint32_t* now = nullptr;
 	uint32_t seed = 0, floor = 0;
-	uint32_t sales = 0;
+	uint32_t sales = 0, advances = 0;
 	void Log(const std::string& what) { events->push_back({seed, floor, *now, sim->Cash(), what}); }
 	void OnDigit(uint8_t, char) override {}
 	void OnRing(uint8_t) override {}
 	void OnDead(uint8_t) override {}
 	void OnHangUp(uint8_t) override {}
 	void OnSold(uint8_t) override { sales++; }
-	void OnSupervisorRing(bool) override {}
+	void OnIncoming(Incoming, IncomingEvent) override {}
 	void OnBookDone(uint8_t book) override { Log(std::string("book done: ") + BookSim::c_books[book].name); }
-	void OnBookGiven(uint8_t book) override { Log(std::string("book given: ") + BookSim::c_books[book].name); }
+	void OnBookGiven(uint8_t book) override {
+		advances++;
+		Log(std::string("book given: ") + BookSim::c_books[book].name);
+	}
 	void OnNote(void) override {}
 	void OnNoteAnswered(void) override {}
 };
 
 // Full: the stated order, upgrades first and books last. BooksWhenDry: the same, but the next book is bought as
 // soon as cash allows once every number in the owned books has been called or is on the autodialer's list
-enum class Mode { Full, BooksWhenDry, Control };
+// Splurge: every upgrade of any kind the moment it can be paid for, never a book, so the corp has to advance them
+// Saver: honest play, upgrades only out of what is left once the next book is paid for
+// OneAtOnce: the same, but the only gear is the first autodialer and the line it needs
+enum class Mode { Full, BooksWhenDry, Splurge, Saver, OneAtOnce, Control };
 
 struct Result {
 	bool done = false;
 	uint32_t ticks = 0;
 	std::vector<Event> events;
-	uint32_t sales = 0, cash = 0, earned = 0, calls = 0, spent = 0;
+	uint32_t sales = 0, cash = 0, earned = 0, calls = 0, spent = 0, advances = 0, debt = 0;
 };
 
 static bool Claimed(const BookSim& s, uint8_t b, uint8_t e, int hb, int he) {
@@ -117,13 +123,13 @@ static Result Play(uint32_t seed, uint32_t floor, Mode mode, uint32_t callSpacin
 	for (now = 0; now < MAX_TICKS;) {
 		BookSim& s = sim;
 		// the corp's phone
-		if (s.SupervisorRinging()) {
+		if (s.Ringing() != Incoming::None) {
 			if (!ringing) {
 				ringing = true;
 				ringSince = now;
 			}
 			if (now - ringSince >= ANSWER_TICKS) {
-				s.AnswerSupervisor();
+				s.Answer();
 				ringing = false;
 			}
 		} else {
@@ -139,7 +145,31 @@ static Result Play(uint32_t seed, uint32_t floor, Mode mode, uint32_t callSpacin
 				uint8_t pb, pe;
 				dry = !PickUncalled(s, -1, -1, pb, pe);
 			}
-			if (mode != Mode::Control && !dry) {
+			if (mode == Mode::Splurge) {
+				for (uint8_t item = 0; item < BookSim::SHOP_ENTRIES && !again; item++) {
+					again = s.Buy(item);
+				}
+				continue;
+			}
+			if (mode == Mode::Saver || mode == Mode::OneAtOnce) {
+				uint32_t reserve = 0;
+				for (uint8_t b = 0; b < BOOK_COUNT; b++) {
+					if (BookSim::c_books[b].category == s.Category() && !s.Owned(b)) {
+						reserve = BookSim::c_books[b].price;
+						break;
+					}
+				}
+				for (uint8_t item = 0; item < BookSim::SHOP_ENTRIES && !again; item++) {
+					if (mode == Mode::OneAtOnce && (item > 1 || (item == 0 && s.Lines() > 1) || (item == 1 && s.AutoLevel()))) {
+						continue;
+					}
+					again = s.ShopPrice(item) && s.Cash() >= s.ShopPrice(item) + reserve && s.Buy(item);
+				}
+				if (again) {
+					continue;
+				}
+			}
+			if (mode != Mode::Control && mode != Mode::Saver && mode != Mode::OneAtOnce && !dry) {
 				// target sequence: line 2, autodialer, then a line and a level in turn, up to the level the
 				// ground floor allows; then books
 				int target = -1; // 0 line, 1 autodialer
@@ -235,6 +265,8 @@ static Result Play(uint32_t seed, uint32_t floor, Mode mode, uint32_t callSpacin
 	res.earned = sim.Earned();
 	res.calls = sim.Calls();
 	res.spent = spent;
+	res.advances = lis.advances;
+	res.debt = sim.Debt();
 	return res;
 }
 
@@ -262,10 +294,11 @@ int main(int argc, char** argv) {
 		fprintf(sum, fmt, a...);
 	};
 	fprintf(csv, "policy,seed,floor,sim_seconds,cash,event\n");
-	for (Mode mode : {Mode::Full, Mode::BooksWhenDry})
+	for (Mode mode : {Mode::Full, Mode::BooksWhenDry, Mode::Splurge, Mode::Saver})
 	for (uint32_t floor = 0; floor < CATEGORY_COUNT; floor++) {
-		const char* policy = mode == Mode::Full ? "upgrades-first" : "books-when-dry";
-		std::vector<double> mins;
+		const char* policy = mode == Mode::Full ? "upgrades-first" : mode == Mode::Splurge ? "never-buys-books" : mode == Mode::Saver ? "saves-for-books" : "books-when-dry";
+		std::vector<double> mins, debts, standing;
+		uint32_t advances = 0;
 		uint32_t timeouts = 0;
 		std::vector<std::vector<double>> bought(BOOK_COUNT);
 		std::vector<std::vector<double>> given(BOOK_COUNT);
@@ -284,6 +317,9 @@ int main(int argc, char** argv) {
 			}
 			if (r.done) {
 				mins.push_back(r.ticks / double(TPS) / 60);
+				debts.push_back(r.debt);
+				standing.push_back(r.calls / 10 + r.sales / 2);
+				advances += r.advances;
 			} else {
 				timeouts++;
 			}
@@ -294,6 +330,10 @@ int main(int argc, char** argv) {
 				*std::max_element(mins.begin(), mins.end()));
 		}
 		say(" (%u timed out at 240 min)\n", timeouts);
+		if (!mins.empty()) {
+			say("  %.1f books advanced a seed, debt left median $%.0f max $%.0f, standing for the promotion median %.0f\n",
+				advances / double(mins.size()), Median(debts), *std::max_element(debts.begin(), debts.end()), Median(standing));
+		}
 		for (uint8_t b = 0; b < BOOK_COUNT; b++) {
 			if (BookSim::c_books[b].category != floor) {
 				continue;
@@ -306,6 +346,24 @@ int main(int argc, char** argv) {
 			if (!given[b].empty()) {
 				say("  %-20s handed over by the corp in %zu seeds, minutes median %.1f\n", BookSim::c_books[b].name,
 					given[b].size(), Median(given[b]));
+			}
+		}
+	}
+
+	// is the autodialer worth its price: with it upgraded out of spare cash, and with only the first one. A bot
+	// dials three keys a second without a pause; a person is slower, so also at a number every 15 and 25 s
+	for (uint32_t spacing : {0u, 900u, 1500u}) {
+		for (uint32_t floor = 0; floor < CATEGORY_COUNT; floor++) {
+			for (Mode mode : {Mode::OneAtOnce, Mode::Saver}) {
+				std::vector<double> mins, cash, debts;
+				for (uint32_t seed = 1; seed <= seeds; seed++) {
+					Result r = Play(seed, floor, mode, spacing);
+					mins.push_back(r.ticks / double(TPS) / 60);
+					cash.push_back(r.cash);
+					debts.push_back(r.debt);
+				}
+				say("autodialer %s, floor %u, a number every %u s: minutes %.1f, cash left $%.0f, debt left $%.0f\n",
+					mode == Mode::Saver ? "upgraded" : "one call", floor, spacing / 60, Median(mins), Median(cash), Median(debts));
 			}
 		}
 	}

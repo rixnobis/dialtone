@@ -89,11 +89,6 @@ void BookScene::start(StartReason reason) {
 			Toast(240, "No memory card: not saving");
 			break;
 	}
-#ifdef DIALTONE_START_CASH
-	if (status != SaveSlot::Status::Loaded) {
-		m_sim.DebugCash(DIALTONE_START_CASH);
-	}
-#endif
 #ifdef DIALTONE_FIRSTDONE
 	if (status != SaveSlot::Status::Loaded) {
 		m_sim.DebugFirstDone();
@@ -112,6 +107,11 @@ void BookScene::start(StartReason reason) {
 	// test builds: every residential book yours, every number but the last DIALTONE_PREDIAL called
 	if (status != SaveSlot::Status::Loaded) {
 		m_sim.DebugPredial(DIALTONE_PREDIAL);
+	}
+#endif
+#ifdef DIALTONE_START_CASH
+	if (status != SaveSlot::Status::Loaded) {
+		m_sim.DebugCash(DIALTONE_START_CASH);
 	}
 #endif
 	m_shownCash = m_sim.Cash();
@@ -194,7 +194,7 @@ void BookScene::UpdateDesk(void) {
 		SetMeshIfChanged(m_keys[i], m_keyMesh[i], wanted, c_keyMeshes);
 	}
 
-	bool up = m_sim.HandLine() >= 0;
+	bool up = m_sim.HandLine() >= 0 || m_sim.InsiderTalking();
 	if (m_handset && up != m_handsetUp) {
 		psyqo::Vec3 pos = desk::HANDSET;
 		if (up) {
@@ -206,8 +206,9 @@ void BookScene::UpdateDesk(void) {
 		m_handsetUp = up;
 	}
 
-	// a lamp per line you own, lit while it is on a call; the corp line flashes them all
-	bool flash = m_sim.SupervisorRinging() && (m_flashTimer & 8);
+	// a lamp per line you own, lit while it is on a call; the corp flashes them all, the insider only one
+	Incoming ringing = m_sim.Ringing();
+	bool flash = ringing != Incoming::None && (m_flashTimer & 8);
 	// above the ground floor the board also lights for calls that are not yours, more on each floor
 	uint32_t slot = g_madnightEngine.gpu().getFrameCount() / 150;
 	for (uint8_t i = 0; i < BOOK_MAX_LINES; i++) {
@@ -222,7 +223,9 @@ void BookScene::UpdateDesk(void) {
 		} else if (!shown) {
 			Remove(m_lamps[i]); // a promotion takes the lines away
 		}
-		bool lit = foreign || (owned && (m_sim.GetLine(i).state != BookLineState::Idle || flash));
+		bool lit = foreign || (owned && (m_sim.GetLine(i).state != BookLineState::Idle ||
+											  (flash && (i == 0 || ringing != Incoming::Insider)) ||
+											  (i == 0 && m_sim.InsiderTalking())));
 		SetMeshIfChanged(m_lamps[i], m_lampMesh[i], lit ? 1 : 0, c_lampMeshes);
 	}
 
@@ -267,7 +270,21 @@ void BookScene::UpdateDesk(void) {
 
 uint8_t BookScene::PanelCount(void) const {
 	uint8_t n = BookSim::c_books[m_panelBook].entries;
-	return m_panelBook == RESIDENTIAL_BOOKS - 1 && m_sim.Category() == 0 && m_sim.NoteState() >= 1 ? n + 1 : n;
+	return HasNote(m_panelBook) ? n + 1 : n;
+}
+
+bool BookScene::HasNote(uint8_t book) const {
+	return book == RESIDENTIAL_BOOKS - 1 && m_sim.Category() == 0 ? m_sim.NoteState() >= 1 : m_sim.BookNote(book);
+}
+
+// the ground floor's note is there and nobody has called it: nothing else moves the game on
+bool BookScene::NoteWaiting(void) const { return m_sim.Category() == 0 && m_sim.NoteState() == 1; }
+
+const char* BookScene::NextStep(bool page) const {
+	return NeedsBook()			   ? page ? UI_SELECT " buy" : UI_SELECT " Buy the next book"
+		   : m_sim.PromotionReady() ? page ? UI_START " go up" : UI_START " Promotion ready"
+		   : NoteWaiting() && !page ? UI_TRIANGLE " A note in the book"
+									: nullptr;
 }
 
 // the items of the open category: lines, the autodialer and its parts, the books for sale
@@ -406,6 +423,11 @@ void BookScene::HandleShopButton(psyqo::AdvancedPad::Button button) {
 		case Button::Circle:
 			m_shop = false;
 			break;
+		case Button::R2:
+			if (AnswerPhone()) {
+				m_shop = false;
+			}
+			break;
 		default:
 			break;
 	}
@@ -445,7 +467,7 @@ void BookScene::HandlePromoButton(psyqo::AdvancedPad::Button button) {
 		if (button == Button::Cross) {
 			m_sim.Promote();
 			AfterPromotion();
-			g_voiceLines.Speak(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_PROMOTE);
+			g_voiceLines.SpeakLine(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_PROMOTE, 3 + (m_sim.Promotions() - 1) % 3 * 2);
 			m_promo = 2;
 			m_promoSel = 0;
 			RequestSave(); // paused here: a safe moment for the card
@@ -512,7 +534,7 @@ void BookScene::JumpToUncalled(void) {
 	}
 	if (!m_sim.NextUncalled(book, entry)) {
 		Toast(180, m_sim.ForSaleList(m_shopItems) ? "Every number called:  " UI_SELECT " a new book"
-				   : m_sim.PromotionReady()		 ? "Every number called:  " UI_START " the office"
+				   : m_sim.PromotionReady()		 ? "Every number called:  " UI_START " a promotion"
 												 : "Every number called");
 		return;
 	}
@@ -563,7 +585,7 @@ void BookScene::HandleButton(psyqo::AdvancedPad::Button button) {
 			m_musak.Start();
 			m_sim.NoteSceneOver();
 			RequestSave();
-			Toast(300, UI_START " The office: a promotion");
+			Toast(300, "Promotion ready: " UI_START " the office");
 			printf("DIALTONE: to be continued dismissed\n");
 		}
 		return;
@@ -603,15 +625,8 @@ void BookScene::HandleButton(psyqo::AdvancedPad::Button button) {
 			m_sim.HangUp();
 			break;
 		case Button::R2:
-			// the corp first; otherwise the book opens at the next number nobody has called
-			m_answering = true;
-			if (m_sim.AnswerSupervisor()) {
-				m_answering = false;
-				m_tones.Line(1, Tones::Cue::None);
-				g_voiceLines.Speak(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_RING,
-								   VoiceLines::Kind(VoiceLines::SUP_WELCOME + m_sim.SupervisorResult()));
-				RequestSave();
-			} else {
+			// whoever is ringing first; otherwise the book opens at the next number nobody has called
+			if (!AnswerPhone() && !m_sim.InsiderTalking()) {
 				JumpToUncalled();
 			}
 			break;
@@ -678,6 +693,9 @@ void BookScene::OnDigit(uint8_t line, char digit) {
 		return;
 	}
 	uint8_t slot = m_sim.GetLine(line).byMachine ? 1 : 0;
+	if (slot == 0 && m_sim.GetLine(line).digitCount == 1) {
+		g_voiceLines.Stop(); // you picked the phone up: whoever was still talking on it is gone
+	}
 	if (m_toneStop[slot]) {
 		m_tones.Line(slot, Tones::Cue::None);
 		m_toneStop[slot] = 0;
@@ -706,11 +724,15 @@ void BookScene::OnRing(uint8_t line) {
 		return;
 	}
 	uint8_t slot = m_sim.GetLine(line).byMachine ? 1 : 0;
-	if (slot == 1 && m_sim.SupervisorRinging()) {
+	if (slot == 1 && (m_sim.Ringing() != Incoming::None || m_sim.InsiderTalking())) {
 		return;
 	}
 	m_toneStop[slot] = 0;
 	m_tones.Line(slot, Tones::Cue::RingbackUS);
+	if (m_sim.GetLine(line).pending == CallOutcome::Desk) {
+		DeskSays(m_sim.GetLine(line).book, false);
+		return;
+	}
 	// a call that will pick up: its lines are read off the CD while it rings
 	const auto& call = m_sim.GetLine(line);
 	if (!call.byMachine && (call.pending == CallOutcome::Sold || call.pending == CallOutcome::NoSale ||
@@ -729,7 +751,10 @@ bool BookScene::HoldPickUp(uint8_t line) {
 }
 
 bool BookScene::HoldTalk(uint8_t line) {
-	return m_sim.GetLine(line).byMachine ? g_voiceLines.HoldSilent(line) : g_voiceLines.HoldTalk(line);
+	const auto& call = m_sim.GetLine(line);
+	return call.byMachine						? g_voiceLines.HoldSilent(line)
+		   : call.pending == CallOutcome::Desk ? g_voiceLines.Speaking()
+											   : g_voiceLines.HoldTalk(line);
 }
 
 void BookScene::OnDead(uint8_t line) {
@@ -737,7 +762,7 @@ void BookScene::OnDead(uint8_t line) {
 		return;
 	}
 	uint8_t slot = m_sim.GetLine(line).byMachine ? 1 : 0;
-	if (slot == 1 && m_sim.SupervisorRinging()) {
+	if (slot == 1 && (m_sim.Ringing() != Incoming::None || m_sim.InsiderTalking())) {
 		return;
 	}
 	m_toneStop[slot] = 0;
@@ -754,13 +779,17 @@ void BookScene::OnHangUp(uint8_t line) {
 	const auto& call = m_sim.GetLine(line);
 	if (call.byMachine) {
 		// the autodialer's callers are silent
+	} else if (call.outcome == CallOutcome::Abandoned) {
+		g_voiceLines.Stop(); // you hung up on them
+	} else if (call.state == BookLineState::Talking && call.pending == CallOutcome::Desk) {
+		DeskSays(call.book, true);
 	} else if (call.state == BookLineState::Talking) {
 		g_voiceLines.PickUp(line);
 	} else if (call.outcome == CallOutcome::NoSale) {
 		g_voiceLines.CallEnded(line);
 	}
 	uint8_t slot = m_sim.GetLine(line).byMachine ? 1 : 0;
-	if (slot == 1 && m_sim.SupervisorRinging()) {
+	if (slot == 1 && m_sim.Ringing() != Incoming::None) {
 		return;
 	}
 	// a dead number keeps its fast busy for a moment after the call is over, then stops
@@ -781,7 +810,7 @@ void BookScene::OnSold(uint8_t line) {
 		g_voiceLines.CallEnded(line, l.byMachine ? 0 : WIN_JINGLE_FRAMES);
 	}
 	char top[40], bottom[40];
-	snprintf(bottom, sizeof(bottom), "They bought it: +$%d", l.paid);
+	snprintf(bottom, sizeof(bottom), m_sim.Debt() ? "They bought it: +$%d, half to the corp" : "They bought it: +$%d", l.paid);
 	if (l.byMachine) {
 		Toast(180, "Autodialer sold one: +$%d", l.paid);
 	} else {
@@ -793,18 +822,105 @@ void BookScene::OnSold(uint8_t line) {
 		   m_sim.Cash(), m_sim.Calls(), m_sim.Connects());
 }
 
-void BookScene::OnSupervisorRing(bool ringing) {
+// your phone: the corp, the corp about a promotion, or the insider
+void BookScene::OnIncoming(Incoming who, IncomingEvent event) {
+	using Speaker = VoiceLines::Speaker;
 	m_toneStop[1] = 0;
+	bool ringing = event == IncomingEvent::Ringing;
+	m_tones.Line(1, !ringing ? Tones::Cue::None : who == Incoming::Insider ? Tones::Cue::RingInside : Tones::Cue::Ring);
 	if (ringing) {
-		// read his opening line while it rings, if your line is free
-		g_voiceLines.Prepare(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_RING);
-	} else {
-		RequestSave(); // answered or missed, the corp call is over
-		if (!m_answering && m_sim.HandLine() < 0) {
-			g_voiceLines.Speak(VoiceLines::Speaker::Supervisor, VoiceLines::SUP_MISSEDCALL);
+		// their first line is read while it rings
+		if (who == Incoming::Insider) {
+			InsiderSays(InsiderBeat(m_sim.InsiderCalls() + 1), false);
+		} else {
+			SupervisorSays(false);
+		}
+		return;
+	}
+	RequestSave(); // answered, missed or over
+	if (event == IncomingEvent::Missed) {
+		g_voiceLines.Stop();
+		if (who == Incoming::Insider) {
+			Toast(240, "She will try again.");
+		} else {
+			// one of them counts: "Twice now"
+			m_letRing++;
+			g_voiceLines.SpeakLine(Speaker::Supervisor, VoiceLines::SUP_MISSEDCALL,
+								   m_letRing == 2 ? 3 : g_voiceLines.Choose(VoiceLines::SUP_MISSEDCALL, 0b110111));
+		}
+	} else if (event == IncomingEvent::Over) {
+		g_voiceLines.Stop();
+		if (m_sim.Category() == 1) {
+			Toast(300, "She left a note in the book: " UI_TRIANGLE);
+			// the book opens on it
+			while (!HasNote(m_noteBook) && m_noteBook + 1 < BOOK_COUNT) {
+				m_noteBook++;
+			}
+			m_panelBook = m_noteBook;
+			m_panelSel = BookSim::c_books[m_panelBook].entries;
 		}
 	}
-	m_tones.Line(1, ringing ? Tones::Cue::Ring : Tones::Cue::None);
+}
+
+// the same man all the way up: what he says has to fit what he already knows about you. The bits are the lines
+// of each kind in lines.json that are left
+void BookScene::SupervisorSays(bool now) {
+	using Speaker = VoiceLines::Speaker;
+	if (!now) {
+		// not "pick up" (you just did) or "put the other call down" (he never rings during one), and "it's me again" only after a first time
+		bool again = m_sim.Quota() || m_sim.Promotions();
+		m_ringLine = g_voiceLines.Choose(VoiceLines::SUP_RING, again ? 0b11101110 : 0b01101110);
+		g_voiceLines.PrepareLine(Speaker::Supervisor, VoiceLines::SUP_RING, m_ringLine);
+		return;
+	}
+	m_letRing = 0;
+	auto kind = VoiceLines::Kind(VoiceLines::SUP_WELCOME + m_sim.SupervisorResult());
+	uint8_t line;
+	if (kind == VoiceLines::SUP_WELCOME) {
+		// the ground floor's are for somebody new. Upstairs: "Another shift.", "The phone won't dial itself.",
+		// "Don't make me come out here."
+		static constexpr uint8_t upstairs[3] = {5, 7, 8};
+		uint8_t floor = m_sim.Category();
+		line = floor ? upstairs[(floor - 1) % 3] : g_voiceLines.Choose(kind, 0b1111011111);
+	} else if (kind == VoiceLines::SUP_MISSED) {
+		// "Short again.", "Missed. Again." only when it is
+		line = g_voiceLines.Choose(kind, m_wasShort ? 0b1111111111 : 0b1011111110);
+		m_wasShort = true;
+	} else {
+		line = g_voiceLines.Choose(kind, 0b1111111111);
+	}
+	g_voiceLines.SpeakLine(Speaker::Supervisor, VoiceLines::SUP_RING, m_ringLine, kind, line);
+}
+
+bool BookScene::AnswerPhone(void) {
+	using Speaker = VoiceLines::Speaker;
+	switch (m_sim.Answer()) {
+		case Incoming::None:
+			return false;
+		case Incoming::Insider:
+			m_panel = false;
+			m_toastTimer = 0;
+			InsiderSays(InsiderBeat(m_sim.InsiderCalls()), true);
+			break;
+		case Incoming::Promotion: {
+			// what he says is what the line at the foot of the screen says
+			static constexpr struct {
+				uint8_t line;
+				const char* text;
+			} calls[3] = {{1, "They've promoted you. I tried to stop them."},
+						  {4, "Promoted. Don't thank me."},
+						  {6, "Well done. I mean that. Mostly."}};
+			const auto& call = calls[m_sim.Category() % 3];
+			m_letRing = 0;
+			g_voiceLines.SpeakLine(Speaker::Supervisor, VoiceLines::SUP_PROMOTE, call.line);
+			Toast(420, UI_BOSS " %s", call.text);
+			break;
+		}
+		default:
+			SupervisorSays(true);
+			break;
+	}
+	return true;
 }
 
 void BookScene::OnBookDone(uint8_t book) {
@@ -824,22 +940,19 @@ void BookScene::OnBookDone(uint8_t book) {
 	} else if (m_sim.Category() == 0) {
 		snprintf(bottom, sizeof(bottom), "That was the last residential book");
 	} else {
-		snprintf(bottom, sizeof(bottom), "Promotion: " UI_START " the office");
+		snprintf(bottom, sizeof(bottom), "Promotion ready: " UI_START " the office");
 	}
 	Banner(240, c_green, top, bottom);
-	if (m_sim.Category() >= 1) {
-		// upstairs the insider rings once the banner is down and your line is free
-		m_insiderDue = m_sim.BooksDoneIn(m_sim.Category());
-	}
+	m_noteBook = book;
 	m_tones.Win();
 	RequestSave();
 }
 
 void BookScene::OnBookGiven(uint8_t book) {
-	char top[40];
-	snprintf(top, sizeof(top), "The corp sends you %s", BookSim::c_books[book].name);
-	Banner(240, c_amber, top, "On the house. Start dialing.");
-	m_tones.Win();
+	char top[40], bottom[48];
+	snprintf(top, sizeof(top), "The corp advances you %s", BookSim::c_books[book].name);
+	snprintf(bottom, sizeof(bottom), "$%d back, from half of what you earn", BookSim::c_books[book].price);
+	Banner(300, c_amber, top, bottom);
 	if (m_sim.BookDone(m_panelBook)) {
 		m_panelBook = book;
 		m_panelSel = 0;
@@ -875,27 +988,71 @@ VoiceLines::Tier BookScene::CallerTier(uint8_t book) const {
 	return VoiceLines::Tier(category < VoiceLines::CORPORATE ? category : VoiceLines::CORPORATE);
 }
 
-// acts 2 and 3: after each book upstairs the insider rings, one floor up, and the story moves on
-void BookScene::InsiderCall(uint8_t booksDone) {
-	// each beat is one recorded line (NOTE_BEAT, in this order), and it says what the toast says
-	static constexpr const char* beats[7] = {
-		// act 2
-		"\"The numbers that click? Old desks.\"",
-		"\"He asked about you. Keep it up.\"",
-		"\"They moved my desk. Soon now.\"",
-		"\"I'm out. Get promoted. Follow.\"",
-		// act 3: what the errands were, never said outright
-		"\"I called them twice. Now nobody can.\"",
-		"\"Read the new book. Then the old.\"",
-		"\"Corridor's end. One more number.\"",
-	};
-	uint8_t beat = m_sim.Category() >= 2 ? 4 + (booksDone - 1) % 3 : (booksDone - 1) % 4;
-	// somebody always walks past, except on a floor's last call
-	bool last = beat == 3 || beat == 6;
-	g_voiceLines.SpeakLine(VoiceLines::Speaker::Insider, VoiceLines::NOTE_BEAT, beat,
-						   last ? VoiceLines::KINDS : VoiceLines::NOTE_CUT);
-	Toast(420, "%s", beats[beat]);
-	printf("DIALTONE: insider call %d\n", booksDone);
+// acts 2 and 3: after each book upstairs the insider rings and the story moves on. Each beat is one
+// recorded line (NOTE_BEAT, in this order), and it says what the foot of the screen says
+static constexpr const char* c_beats[7] = {
+	// act 2
+	"\"The numbers that click? Old desks.\"",
+	"\"He asked about you. Keep it up.\"",
+	"\"They moved my desk. Soon now.\"",
+	"\"I'm out. Get promoted. Follow.\"",
+	// act 3: what the errands were, never said outright
+	"\"I called them twice. Now nobody can.\"",
+	"\"Read the new book. Then the old.\"",
+	"\"Corridor's end. One more number.\"",
+};
+
+uint8_t BookScene::InsiderBeat(uint8_t call) const {
+	return m_sim.Category() >= 2 ? 4 + (call - 1) % 3 : (call - 1) % 4;
+}
+
+void BookScene::InsiderSays(uint8_t beat, bool now) {
+	// somebody always walks past, except on a floor's last call. "Don't call me" is for the floor above: here
+	// she leaves you numbers to call
+	static constexpr uint8_t cuts[7] = {0, 1, 2, 0, 5, 3, 0};
+	auto second = beat == 3 || beat == 6 ? VoiceLines::KINDS : VoiceLines::NOTE_CUT;
+	if (now) {
+		g_voiceLines.SpeakLine(VoiceLines::Speaker::Insider, VoiceLines::NOTE_BEAT, beat, second, cuts[beat]);
+	} else {
+		g_voiceLines.PrepareLine(VoiceLines::Speaker::Insider, VoiceLines::NOTE_BEAT, beat, second, cuts[beat]);
+	}
+}
+
+// the small business notes: what is written on each book's, and what the number on it says when you call
+struct DeskNote {
+	const char* note[3];
+	VoiceLines::Kind kind[2];
+	uint8_t line[2];
+	const char* said[2];
+};
+static constexpr DeskNote c_desks[4] = {
+	{{"An old desk.", "The phone still", "works. Call me."},
+	 {VoiceLines::NOTE_FIRST, VoiceLines::NOTE_HINT},
+	 {1, 5},
+	 {"\"You found the note. Don't show anyone.\"", "\"Get a second line. It's the only way out.\""}},
+	{{"Not my desk.", "Hers. She left", "notes, before me."},
+	 {VoiceLines::NOTE_WARN, VoiceLines::NOTE_WARN},
+	 {3, 5},
+	 {"\"Someone left a note before me. Gone now.\"", "\"I think they know about the notes.\""}},
+	{{"I think this", "was my number.", "Tell me if it is."},
+	 {VoiceLines::NOTE_PLEA, VoiceLines::NOTE_PLEA},
+	 {3, 4},
+	 {"\"I've been here so long I forgot my number.\"", "\"Nobody leaves. I want to be the first.\""}},
+	{{"I'm not at this", "desk any more.", "Call it anyway."},
+	 {VoiceLines::NOTE_LAST, VoiceLines::NOTE_LAST},
+	 {0, 2},
+	 {"\"This is the last one. Thank you.\"", "\"Don't look for me. Just keep dialing.\""}},
+};
+static constexpr const DeskNote& DeskOf(uint8_t book) { return c_desks[(book - RESIDENTIAL_BOOKS) % 4]; }
+
+void BookScene::DeskSays(uint8_t book, bool now) {
+	const auto& desk = DeskOf(book);
+	m_saidFor = 0;
+	if (now) {
+		g_voiceLines.SpeakLine(VoiceLines::Speaker::Insider, desk.kind[0], desk.line[0], desk.kind[1], desk.line[1]);
+	} else {
+		g_voiceLines.PrepareLine(VoiceLines::Speaker::Insider, desk.kind[0], desk.line[0], desk.kind[1], desk.line[1]);
+	}
 }
 
 void BookScene::StopTones(void) {
@@ -941,7 +1098,29 @@ void BookScene::OnNoteAnswered(void) {
 
 
 
-void BookScene::UpdateShop(void) {
+// "Lines: 1 -> 2", in units a player sees; the value alone when it stays what it is. tenths: 77 reads 7.7
+static void Change(char* out, size_t size, const char* what, uint32_t now, uint32_t then, bool tenths = false,
+				   const char* unit = "") {
+	char a[12], b[12];
+	auto print = [&](char* text, uint32_t value) {
+		if (tenths) {
+			snprintf(text, sizeof(a), "%d.%d", value / 10, value % 10);
+		} else {
+			snprintf(text, sizeof(a), "%d", value);
+		}
+	};
+	print(a, now);
+	print(b, then);
+	if (now == then) {
+		snprintf(out, size, "%s %s%s", what, a, unit);
+	} else {
+		snprintf(out, size, "%s %s " UI_ARROW " %s%s", what, a, b, unit);
+	}
+}
+
+static uint32_t Tenths(uint32_t ticks) { return (ticks * 10 + 30) / 60; }
+
+void BookScene::UpdateShop(uint32_t deltaTime) {
 	uint8_t count = ShopCount();
 	static const char* const c_catNames[SHOP_CATS] = {"Lines", "Autodialer", "Books"};
 	// centred by hand, a tab at a time. One with something you can pay for carries the money sign
@@ -965,23 +1144,22 @@ void BookScene::UpdateShop(void) {
 			snprintf(name, sizeof(name), "%s", book.name);
 		} else {
 			price = m_sim.ShopPrice(i);
-			uint8_t next = price ? 1 : 0;
 			switch (i) {
 				case 0:
-					snprintf(name, sizeof(name), price ? "Line %d" : "Lines", m_sim.Lines() + 1);
+					snprintf(name, sizeof(name), "Another line");
 					break;
 				case 1:
 					if (m_sim.HasAutodialer()) {
-						snprintf(name, sizeof(name), "Autodialer, level %d", m_sim.AutoLevel() + next);
+						snprintf(name, sizeof(name), "Autodialer");
 					} else {
 						snprintf(name, sizeof(name), "Autodialer");
 					}
 					break;
 				case 2:
-					snprintf(name, sizeof(name), m_sim.HasAutodialer() ? "Faster motor %d" : "Faster motor", m_sim.Motor() + next);
+					snprintf(name, sizeof(name), "Faster motor");
 					break;
 				default:
-					snprintf(name, sizeof(name), m_sim.HasAutodialer() ? "Bigger tray %d" : "Bigger tray", m_sim.Tray() + next);
+					snprintf(name, sizeof(name), "Bigger tray");
 					break;
 			}
 			why = i >= 2 && !m_sim.HasAutodialer() ? "needs the autodialer"
@@ -1003,7 +1181,7 @@ void BookScene::UpdateShop(void) {
 		}
 	}
 
-	// what the selected thing does
+	// what the selected thing changes: now -> once bought, or now alone when there is no more of it
 	char what[64] = "";
 	uint8_t i = count ? m_shopItems[m_shopSel] : 0;
 	if (!count) {
@@ -1011,26 +1189,32 @@ void BookScene::UpdateShop(void) {
 	} else if (i >= BookSim::SHOP_ENTRIES) {
 		const auto& book = BookSim::c_books[i - BookSim::SHOP_ENTRIES];
 		snprintf(what, sizeof(what), "%d numbers, up to %d%% of them dead", book.entries, book.dudPercent);
-	} else if (i == 0) {
-		snprintf(what, sizeof(what), "You have %d. One always stays yours.", m_sim.Lines());
-	} else if (i == 1) {
-		if (m_sim.ShopNeedsLine(1)) {
-			snprintf(what, sizeof(what), "It dials on a line of its own.");
-		} else if (!m_sim.HasAutodialer()) {
-			snprintf(what, sizeof(what), "Dials a list you give it. Badly.");
-		} else if (m_sim.AutoLines() < m_sim.AutoLevel()) {
-			snprintf(what, sizeof(what), "Runs %d of %d at once: it needs more lines.", m_sim.AutoLines(), m_sim.AutoLevel());
-		} else {
-			snprintf(what, sizeof(what), "Runs %d at once, a line each.", m_sim.AutoLines());
-		}
-	} else if (i == 2) {
-		snprintf(what, sizeof(what), "A digit every %d ticks, a rest of %d s.", m_sim.AutodialDigitTicks(),
-				 m_sim.AutodialPauseTicks() / 60);
 	} else {
-		snprintf(what, sizeof(what), "Its list holds %d numbers.", m_sim.QueueCapacity());
+		uint8_t more = m_sim.ShopPrice(i) || (i >= 2 && !m_sim.HasAutodialer()) ? 1 : 0;
+		if (i == 0) {
+			Change(what, sizeof(what), "Lines:", m_sim.Lines(), m_sim.Lines() + more);
+		} else if (i == 1 && m_sim.ShopNeedsLine(1)) {
+			snprintf(what, sizeof(what), "It dials on a line of its own.");
+		} else if (i == 1 && more && m_sim.AutoLinesAt(m_sim.AutoLevel() + 1) == m_sim.AutoLines()) {
+			snprintf(what, sizeof(what), "Calls at once: %d, until you have another line", m_sim.AutoLines());
+		} else if (i == 1) {
+			Change(what, sizeof(what), "Calls at once:", m_sim.AutoLines(), m_sim.AutoLinesAt(m_sim.AutoLevel() + more));
+		} else if (i == 2) {
+			// from one number to the next, without the call itself
+			auto seconds = [&](uint8_t motor) {
+				return Tenths(BOOK_NUMBER_LENGTH * m_sim.AutodialDigitTicks(motor) + m_sim.AutodialPauseTicks(motor));
+			};
+			Change(what, sizeof(what), "To dial the next number:", seconds(m_sim.Motor()), seconds(m_sim.Motor() + more), true, " s");
+		} else {
+			Change(what, sizeof(what), "Numbers on its list:", m_sim.QueueCapacity(), BookSim::QueueCapacityAt(m_sim.Tray() + more));
+		}
 	}
 	Say(MID, 168, c_white, Align::CENTRE, "%s", what);
-	if (m_toastTimer) {
+	if (m_sim.Ringing() != Incoming::None) {
+		Say(MID, 188, c_white, Align::CENTRE, (m_flashTimer & 16) ? UI_RING " Your phone is ringing   " UI_R2 " answer"
+																  : "  Your phone is ringing   " UI_R2 " answer");
+	} else if (m_toastTimer) {
+		m_toastTimer = m_toastTimer > deltaTime ? m_toastTimer - deltaTime : 0;
 		Say(MID, 188, c_amber, Align::CENTRE, "%s", m_toast);
 	}
 	Say(RIGHT, 211, c_white, Align::RIGHT, UI_CROSS " Buy   " UI_CIRCLE " Back");
@@ -1066,6 +1250,9 @@ void BookScene::UpdateMenu(void) {
 	Say(MID, 118, c_white, Align::CENTRE, "%d sales", m_sim.Connects());
 	Say(RIGHT, 118, c_white, Align::RIGHT, "%d dead", m_sim.DudCalls());
 	Say(LEFT, 135, c_white, Align::LEFT, "$%d earned", m_sim.Earned());
+	if (m_sim.Debt()) {
+		Say(MID, 135, c_amber, Align::CENTRE, "you owe $%d", m_sim.Debt());
+	}
 	Say(RIGHT, 135, c_white, Align::RIGHT, "%d h %02d min", m_playSeconds / 3600, m_playSeconds / 60 % 60);
 	if (m_sim.Promotions() || m_sim.Standing()) {
 		Say(LEFT, 152, c_white, Align::LEFT, "Promoted %d time%s", m_sim.Promotions(), m_sim.Promotions() == 1 ? "" : "s");
@@ -1122,18 +1309,21 @@ void BookScene::UpdatePromo(void) {
 			Say(272, y, c_grey, Align::RIGHT, "all of it");
 		}
 	}
+	char what[64] = "";
+	uint8_t level = m_promoSel < PERK_COUNT ? m_sim.PerkLevel(m_promoSel) : 0;
+	uint8_t next = eastl::min<uint8_t>(level + 1, PERK_MAX);
 	switch (m_promoSel) {
 		case BookSim::PERK_PITCH:
-			Say(MID, 152, c_white, Align::CENTRE, "A sale takes 12%% less time. Now %d.%d s.",
-				m_sim.PitchTicks() / 60, m_sim.PitchTicks() % 60 / 6);
+			Change(what, sizeof(what), "Selling takes", Tenths(m_sim.PitchTicksAt(level)), Tenths(m_sim.PitchTicksAt(next)), true, " s");
+			Say(MID, 152, c_white, Align::CENTRE, "%s", what);
 			break;
 		case BookSim::PERK_PICKUP:
-			Say(MID, 152, c_white, Align::CENTRE, "Four more in a hundred pick up. Now +%d.",
-				4 * m_sim.PerkLevel(BookSim::PERK_PICKUP));
+			Change(what, sizeof(what), "More pick-ups in a hundred:", 4 * level, 4 * next);
+			Say(MID, 152, c_white, Align::CENTRE, "%s", what);
 			break;
 		case BookSim::PERK_AUTOMATION:
-			Say(MID, 152, c_white, Align::CENTRE, "Autodialer and parts 10%% off. Now %d%%.",
-				10 * m_sim.PerkLevel(BookSim::PERK_AUTOMATION));
+			Change(what, sizeof(what), "Off the autodialer and its parts:", 10 * level, 10 * next, false, "%");
+			Say(MID, 152, c_white, Align::CENTRE, "%s", what);
 			break;
 		default:
 			Say(MID, 152, c_white, Align::CENTRE, "Standing you do not spend, you keep.");
@@ -1199,21 +1389,26 @@ void BookScene::UpdateEndScene(void) {
 			Say(MID, 34 + i * 19, c_white, Align::CENTRE, "%s", m_hireTimer && (i == 4 || i == 5) ? "" : card[i]);
 		}
 		ui::Text(ui::Font::TITLE, card[6], MID, 158, c_white, Align::CENTRE);
-		Say(MID, 192, c_grey, Align::CENTRE, "%d calls, %d promotions", m_sim.Calls(), m_sim.Promotions());
+		if (m_sim.GameKnown()) {
+			Say(MID, 192, c_grey, Align::CENTRE, "%d calls, %d sales", m_sim.GameCalls(), m_sim.GameSales());
+		} else {
+			// a save from before the floors were added up: no total is better than one floor's
+			Say(MID, 192, c_grey, Align::CENTRE, "%d promotions", m_sim.Promotions());
+		}
 		Say(MID, 211, (m_flashTimer & 32) ? c_amber : c_white, Align::CENTRE, UI_CROSS " Again, standing kept");
 		return;
 	}
 	static constexpr const char* good[6] = {
 		"A click first, her voice: \"I'm out.\"",
 		"Then it rings down the corridor.",
-		"\"Pick up. It's me. Obviously.\"",
+		"\"You were always going to ring me.\"",
 		"\"Nobody upstairs. Never was.\"",
 		"\"You want to stop? Then stop.\"",
 		"",
 	};
 	static constexpr const char* bad[6] = {
 		"It rings down the corridor. Once.",
-		"\"Pick up. It's me. You did well.\"",
+		"\"I knew you'd ring. You do as you're told.\"",
 		"\"Every one of them. Even hers.\"",
 		"\"Nobody upstairs. Never was.\"",
 		"\"The chair's yours. I'm off home.\"",
@@ -1311,7 +1506,8 @@ void BookScene::TickClock(void) {
 	// a book finished, the office opened, a corp call answered or missed, the note, a promotion. In play
 	// it also waits for your line to be free and the shop and book panel to be shut; the office and
 	// the promotion screens pause the game anyway
-	bool calm = m_menu || m_promo || (m_sim.HandLine() < 0 && !m_sim.SupervisorRinging() && !m_shop && !m_panel);
+	bool calm = m_menu || m_promo || (m_sim.HandLine() < 0 && m_sim.Ringing() == Incoming::None &&
+									 !m_sim.InsiderTalking() && !g_voiceLines.Speaking() && !m_shop && !m_panel);
 	if (m_savePending && !m_save.Writing() && !m_intro && !m_noteScene && calm) {
 		SaveNow();
 	}
@@ -1319,6 +1515,26 @@ void BookScene::TickClock(void) {
 
 // one line of speech or news at the foot of the screen
 static void Caption(const char* text, psyqo::Color colour) { Say(MID, 209, colour, Align::CENTRE, "%s", text); }
+
+// a sticky note on the page: the number, and what she wrote under it
+void BookScene::DrawNote(uint8_t book, int16_t x, int16_t y) {
+	static constexpr const char* ground[3] = {"Saw your numbers.", "I want out too.", ""};
+	const char* const* text = book < RESIDENTIAL_BOOKS ? ground : DeskOf(book).note;
+	char digits[8], number[10];
+	if (book < RESIDENTIAL_BOOKS) {
+		m_sim.NoteNumber(digits);
+	} else {
+		m_sim.DeskNumber(book, digits);
+	}
+	FormatNumber(number, digits, BOOK_NUMBER_LENGTH);
+	ui::Rect(x + 15, y + 3, 116, 65, ui::SHADOW, true);
+	ui::Rect(x + 12, y, 116, 65, {.r = 255, .g = 236, .b = 120});
+	ui::Rect(x + 12, y, 116, 4, {.r = 232, .g = 208, .b = 84}); // the gummed edge
+	ui::Text(ui::Font::TEXT, number, x + 20, y + 6, ui::INK);
+	for (uint8_t i = 0; i < 3; i++) {
+		ui::Text(ui::Font::TEXT, text[i], x + 20, y + 22 + i * 14, ui::INK);
+	}
+}
 
 void BookScene::DrawPage(void) {
 	static constexpr int16_t X = 166, Y = 8, ROW_H = 17;
@@ -1331,22 +1547,21 @@ void BookScene::DrawPage(void) {
 	ui::Sprite(ui::Tex::PAGE, X, Y);
 	char text[32];
 	snprintf(text, sizeof(text), "%d/%d", m_sim.BookDialed(m_panelBook), book.entries);
-	ui::Text(ui::Font::TEXT, book.name, X + 14, Y + 8, ui::PAPER);
-	ui::Text(ui::Font::TEXT, text, X + 130, Y + 8, ui::PAPER, ui::Align::RIGHT);
+	ui::Text(ui::Font::TEXT, book.name, X + 11, Y + 8, ui::PAPER);
+	ui::Text(ui::Font::TEXT, text, X + 133, Y + 8, ui::PAPER, ui::Align::RIGHT);
 
 	uint8_t first = m_panelSel / PANEL_ENTRIES * PANEL_ENTRIES;
 	for (uint8_t r = 0; r < PANEL_ENTRIES && first + r < count; r++) {
 		uint8_t i = first + r;
 		int16_t y = Y + 30 + r * ROW_H;
 		char digits[8], number[10];
-		bool note = i >= book.entries;
-		if (note) {
-			m_sim.NoteNumber(digits);
-		} else {
-			m_sim.EntryNumber(m_panelBook, i, digits);
+		if (i >= book.entries) {
+			DrawNote(m_panelBook, X, y);
+			break;
 		}
+		m_sim.EntryNumber(m_panelBook, i, digits);
 		FormatNumber(number, digits, BOOK_NUMBER_LENGTH);
-		Entry status = note ? Entry::Unknown : m_sim.EntryStatus(m_panelBook, i);
+		Entry status = m_sim.EntryStatus(m_panelBook, i);
 		if (i == m_panelSel) {
 			// a highlighter's stroke
 			ui::Rect(X + 11, y + 1, 118, 14, {.r = 255, .g = 214, .b = 60});
@@ -1358,10 +1573,7 @@ void BookScene::DrawPage(void) {
 		}
 		static constexpr const char* marks[] = {"", UI_DUD, UI_NOSALE, UI_NOSALE, UI_SOLD, UI_NOSALE, UI_DUD};
 		ui::Text(ui::Font::TEXT, marks[uint8_t(status)], X + 128, y + 1, ui::INK, ui::Align::RIGHT);
-		if (note) {
-			ui::Text(ui::Font::TEXT, "\"I want out too.\"", X + 26, y + ROW_H, ui::INK_FAINT);
-		}
-		if (!note && m_sim.IsQueued(m_panelBook, i)) {
+		if (m_sim.IsQueued(m_panelBook, i)) {
 			// in the autodialer's tray: a tick in the margin
 			ui::Rect(X + 14, y + 5, 6, 6, {.r = 190, .g = 34, .b = 30});
 		}
@@ -1369,7 +1581,7 @@ void BookScene::DrawPage(void) {
 	uint8_t pages = (count + PANEL_ENTRIES - 1) / PANEL_ENTRIES;
 	snprintf(text, sizeof(text), UI_L1 " %d/%d " UI_R1, first / PANEL_ENTRIES + 1, pages);
 	ui::Text(ui::Font::TEXT, text, X + 12, Y + 176, ui::INK);
-	ui::Text(ui::Font::TEXT, m_sim.HasAutodialer() ? UI_SQUARE " list" : UI_R2 " next", X + 126, Y + 176, ui::INK, ui::Align::RIGHT);
+	ui::Text(ui::Font::TEXT, NextStep(true) ? NextStep(true) : m_sim.HasAutodialer() ? UI_SQUARE " list" : UI_R2 " next", X + 126, Y + 176, ui::INK, ui::Align::RIGHT);
 }
 
 void BookScene::DrawHud(uint32_t deltaTime) {
@@ -1393,7 +1605,8 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 	// what the call came to, over the phone for a moment
 	const auto& last = m_sim.GetLine(hand >= 0 ? hand : m_sim.LastHandLine());
 	const char* said = nullptr;
-	if (hand >= 0 && last.state == BookLineState::Talking) {
+	bool desk = hand >= 0 && last.state == BookLineState::Talking && last.pending == CallOutcome::Desk;
+	if (hand >= 0 && last.state == BookLineState::Talking && !desk) {
 		said = last.pending == CallOutcome::HungUp ? "\"Not interested.\"" : "\"Go on...\"";
 	} else if (hand < 0 && !last.byMachine && m_saidTimer && !m_bannerTimer) {
 		said = last.outcome == CallOutcome::Sold	   ? UI_SOLD " Sold!"
@@ -1407,8 +1620,23 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 	}
 
 	snprintf(text, sizeof(text), "$%d", m_shownCash);
-	ui::Text(ui::Font::CASH, text, 16, 10, c_white);
-	if (m_sim.Quota()) {
+	int16_t beside = ui::Text(ui::Font::CASH, text, 16, 10, c_white);
+	if (m_sim.Debt()) {
+		snprintf(text, sizeof(text), "you owe $%d", m_sim.Debt());
+		ui::Text(ui::Font::LABEL, text, beside + 8, 14, c_amber);
+	}
+	if (m_bannerTimer && !m_panel) {
+		// the news runs across this corner
+	} else if (m_sim.PromotionReady()) {
+		// stays until it is taken: nothing else on the floor moves the game on
+		ui::Text(ui::Font::LABEL, UI_START " Promotion ready", 16, 36, (m_flashTimer & 32) ? c_amber : c_white);
+	} else if (m_sim.EndState() == 1) {
+		char number[8];
+		m_sim.EndNumber(number);
+		FormatNumber(text, number, BOOK_NUMBER_LENGTH);
+		int16_t x = ui::Text(ui::Font::LABEL, "One more call: ", 16, 36, c_white);
+		ui::Text(ui::Font::LABEL, text, x, 36, c_amber);
+	} else if (m_sim.Quota()) {
 		snprintf(text, sizeof(text), "Quota %d/%d", eastl::min<uint32_t>(m_sim.QuotaDone(), m_sim.Quota()), m_sim.Quota());
 		ui::Text(ui::Font::LABEL, text, 16, 36, c_white);
 	}
@@ -1416,6 +1644,7 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 	if (m_panel) {
 		DrawPage();
 	} else if (m_bannerTimer) {
+		m_bannerTimer = m_bannerTimer > deltaTime ? m_bannerTimer - deltaTime : 0;
 		Say(MID, 40, m_bannerColour, Align::CENTRE, "%s", m_banner[0]);
 		Say(MID, 57, c_white, Align::CENTRE, "%s", m_banner[1]);
 	}
@@ -1426,26 +1655,38 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 		m_captionOf = m_sim.CorpNotice();
 		m_captionTimer = 420;
 	}
-	if (m_sim.SupervisorRinging()) {
-		Caption((m_flashTimer & 16) ? UI_RING " Corporate is calling   " UI_R2 " answer" : UI_BOSS " Corporate is calling   " UI_R2 " answer", c_white);
+	Incoming ringing = m_sim.Ringing();
+	if (ringing != Incoming::None) {
+		snprintf(text, sizeof(text), "%s %s   " UI_R2 " answer",
+				 (m_flashTimer & 16) ? UI_RING : ringing == Incoming::Insider ? " " : UI_BOSS,
+				 ringing == Incoming::Insider ? "The woman from the note" : "Corporate is calling");
+		Caption(text, c_white);
+	} else if (m_sim.InsiderTalking() || desk) {
+		// her words, and whose they are
+		const char* words = c_beats[InsiderBeat(m_sim.InsiderCalls())];
+		if (desk) {
+			bool second = g_voiceLines.Speaking() ? g_voiceLines.OnSecond() : m_saidFor > 200;
+			words = DeskOf(last.book).said[second];
+		}
+		if (!m_panel) {
+			Say(MID, 192, c_grey, Align::CENTRE, "The woman from the sticky note:");
+		}
+		Caption(words, c_white);
 	} else if (m_save.WritingFile()) {
 		Caption("Saving to card 1. Hands off.", c_amber);
 	} else if (m_toastTimer) {
+		m_toastTimer = m_toastTimer > deltaTime ? m_toastTimer - deltaTime : 0;
 		Caption(m_toast, c_amber);
 	} else if (m_captionTimer) {
-		// its seven seconds are seconds on screen: nothing counts while a page or the news covers it
+		// like the banner and the news, its seconds are seconds on screen: nothing counts while a page or the news covers it
 		m_captionTimer = m_captionTimer > deltaTime ? m_captionTimer - deltaTime : 0;
 		snprintf(text, sizeof(text), UI_BOSS " %s", corp);
 		Caption(text, c_white);
+	} else if (NextStep(false)) {
+		// under the open book too: nothing else says what to do next
+		ui::Text(ui::Font::LABEL, NextStep(false), 304, 211, c_amber, ui::Align::RIGHT);
 	} else if (!m_panel) {
-		// with nothing left to dial, the key that gets you moving again instead
-		if (NeedsBook()) {
-			ui::Text(ui::Font::LABEL, UI_SELECT " Buy a new book", 304, 211, c_amber, ui::Align::RIGHT);
-		} else if (m_sim.PromotionReady() && m_sim.BookDone(m_sim.FirstOwned())) {
-			ui::Text(ui::Font::LABEL, UI_START " The office", 304, 211, c_amber, ui::Align::RIGHT);
-		} else {
-			ui::Text(ui::Font::LABEL, UI_TRIANGLE " Book   " UI_SELECT " Supplies", 304, 211, c_white, ui::Align::RIGHT);
-		}
+		ui::Text(ui::Font::LABEL, UI_TRIANGLE " Book   " UI_SELECT " Supplies", 304, 211, c_white, ui::Align::RIGHT);
 	}
 }
 
@@ -1500,6 +1741,10 @@ void BookScene::frame() {
 	m_musak.Duck(g_voiceLines.Live() || m_tones.Ringing());
 	m_musak.Tick(deltaTime);
 	bool paused = m_intro || m_menu || m_promo;
+	if (paused && !m_wasPaused) {
+		m_tones.Hush();
+	}
+	m_wasPaused = paused;
 	if (!paused) {
 		if (!m_noteScene) {
 			m_sim.Tick(deltaTime);
@@ -1514,11 +1759,7 @@ void BookScene::frame() {
 				}
 			}
 		}
-		m_toastTimer = m_toastTimer > deltaTime ? m_toastTimer - deltaTime : 0;
-		if (m_insiderDue && !m_bannerTimer && m_sim.HandLine() < 0 && !m_save.WritingFile()) {
-			InsiderCall(m_insiderDue);
-			m_insiderDue = 0;
-		}
+		m_saidFor = m_saidFor < 0xf000 ? m_saidFor + deltaTime : m_saidFor;
 		// holding Square with the book open empties the autodialer's list
 		if (m_panel && !m_shop &&
 			g_madnightEngine.m_input.isButtonPressed(psyqo::AdvancedPad::Pad::Pad1a, psyqo::AdvancedPad::Button::Square)) {
@@ -1532,7 +1773,6 @@ void BookScene::frame() {
 		} else {
 			m_squareHold = 0;
 		}
-		m_bannerTimer = m_bannerTimer > deltaTime ? m_bannerTimer - deltaTime : 0;
 		if (m_noteScene && m_noteStep < 6) {
 			// a row waits for the voice before it, except the second half of a sentence cut in two
 			bool sameSentence = m_sim.EndState() != 2 && m_noteStep == 4;
@@ -1616,7 +1856,7 @@ void BookScene::frame() {
 		char cash[16];
 		snprintf(cash, sizeof(cash), "$%d", m_shownCash);
 		ui::Text(ui::Font::CASH, cash, 16, 10, c_white);
-		UpdateShop();
+		UpdateShop(deltaTime);
 	} else {
 		DrawHud(deltaTime);
 	}

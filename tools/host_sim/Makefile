@@ -10,6 +10,14 @@ $(BUILD)/play: play.cpp $(ROOT)/src/book_sim.cpp $(ROOT)/src/book_sim.hh $(ENG)/
 	@mkdir -p $(BUILD)
 	g++ $(CXXFLAGS) -o $@ play.cpp $(ROOT)/src/book_sim.cpp $(ENG)/src/rand.cpp
 
+$(BUILD)/rings: rings.cpp $(ROOT)/src/book_sim.cpp $(ROOT)/src/book_sim.hh $(ENG)/src/rand.cpp
+	@mkdir -p $(BUILD)
+	g++ $(CXXFLAGS) -o $@ rings.cpp $(ROOT)/src/book_sim.cpp $(ENG)/src/rand.cpp
+
+# who rings your phone and when; fails on a call over the player's own or one that never comes
+rings: $(BUILD)/rings
+	$(BUILD)/rings
+
 run: $(BUILD)/play
 	@mkdir -p out
 	$(BUILD)/play
@@ -17,4 +25,4 @@ run: $(BUILD)/play
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: run clean
+.PHONY: run rings clean

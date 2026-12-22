@@ -8,8 +8,9 @@
 class Tones final {
   public:
 	// RingbackUS is the North American cadence, 2 s on and 4 s off
+	// RingInside is the same bell in two short bursts: a call from inside the building
 	// DialTone is the steady 350 + 440 Hz of a line nobody is on
-	enum class Cue : uint8_t { None, Digit, Busy, Win, Ring, RingbackUS, DialTone };
+	enum class Cue : uint8_t { None, Digit, Busy, Win, Ring, RingInside, RingbackUS, DialTone };
 
 	void Init(void);
 	void Tick(uint32_t ticks);
@@ -18,6 +19,8 @@ class Tones final {
 	void Digit(char digit);
 	void Line(uint8_t line, Cue cue);
 	void Win(void);
+	// the game stops ticking: nothing may be left sounding. A cadence goes on where it was
+	void Hush(void);
 	bool Ringing(void) const; // a ringback or the corp bell is going on either line
 
   private:

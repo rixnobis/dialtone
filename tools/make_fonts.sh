@@ -20,7 +20,7 @@ $BAKE "$L" 20 --bpp 4 --fill FFF4D0 --gradient F0C060 --outline 1 --outline-colo
 mkdir -p build/icons
 LATO="$L" python3 -I tools/make_icons.py build/icons
 ICONS="" CODE=33
-for i in cross circle square triangle l1 r1 l2 r2 select start ring sold nosale dud boss; do
+for i in cross circle square triangle l1 r1 l2 r2 select start ring sold nosale dud boss arrow; do
 	ICONS="$ICONS --icon $CODE=build/icons/$i.png" CODE=$((CODE + 1))
 done
 $BAKE "$L" 13 --bpp 4 --chars 0x20 $ICONS -o assets/FONTS/ICON.FNT

@@ -66,6 +66,13 @@ static constexpr uint16_t AUTO_STAGGER_TICKS = 30; // between two of the autodia
 // hand that is 8 to 10 s a call, 18 to 23 calls in the shortest corp gap (180 s, longer when the corp
 // clock pauses for a pitch). 8 is under half of the slow end; the cap is about 60% of the fast end
 static constexpr uint16_t QUOTA_PER_LINE_BASE = 8, QUOTA_PER_LINE_STEP = 2, QUOTA_PER_LINE_MAX = 14;
+// your phone rings this long after your own call at the earliest. Someone who dials without a pause never
+// leaves that much, so a call that has waited DUE_PATIENCE_TICKS rings the moment you hang up
+static constexpr uint16_t GRACE_TICKS = 90, DUE_PATIENCE_TICKS = 15 * 60;
+// the insider: after the banner of a finished book, again when you let it ring, and the shortest call
+static constexpr uint16_t INSIDER_TICKS = 5 * 60, INSIDER_AGAIN_TICKS = 60 * 60, INSIDER_TALK_TICKS = 5 * 60;
+static constexpr uint16_t PROMOTION_TICKS = 6 * 60, PROMOTION_AGAIN_TICKS = 120 * 60;
+static constexpr uint16_t DESK_TALK_TICKS = 6 * 60;
 static constexpr uint32_t LINE_BASE_PRICE = 30;
 static constexpr uint32_t AUTODIALER_PRICE = 25; // doubles per level, like a line
 static constexpr uint32_t AUTO_HIGH_TIER_FACTOR = 3;
@@ -120,6 +127,18 @@ void BookSim::Generate(void) {
 			m_numbers[b][i] = suffix;
 			m_duds[b][i] = Hash(b * 64 + i, 0xd0d) % 100 < c_books[b].dudPercent;
 		}
+		// the note's number: one of the ones that click
+		uint8_t n = c_books[b].entries, first = Hash(b, 0xde5c) % n;
+		m_desks[b] = first;
+		for (uint8_t i = 0; i < n; i++) {
+			if (m_duds[b][(first + i) % n]) {
+				m_desks[b] = (first + i) % n;
+				break;
+			}
+		}
+		if (c_books[b].category == 1) {
+			m_duds[b][m_desks[b]] = 1; // a book can be drawn without any
+		}
 	};
 	// the residential books and the note first, in the order phase 1 drew them, so its saves keep
 	// their numbers
@@ -148,6 +167,7 @@ void BookSim::NewGame(void) {
 	m_insiderState = INSIDER_NONE;
 	m_firstNote = 0;
 	m_endSecret = false;
+	m_earlierCalls = m_earlierSales = 0;
 	m_seed = m_seed * 1664525u + 1013904223u;
 	Generate();
 	ResetRun();
@@ -156,6 +176,7 @@ void BookSim::NewGame(void) {
 }
 
 void BookSim::ResetRun(void) {
+	m_debt = 0; // the floor keeps the desk, the cash and the books, and what was owed for them
 	m_cash = m_earned = m_calls = m_connects = m_dudCalls = 0;
 	m_errandEntry = ENTRY_NONE;
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
@@ -181,7 +202,11 @@ void BookSim::ResetRun(void) {
 	m_queueLength = m_queueCursor = 0;
 	m_autoStagger = 0;
 	m_autoShown = -1;
-	m_supRinging = false;
+	m_ringing = Incoming::None;
+	m_freeTicks = m_dueTicks = 0;
+	m_insiderTalking = m_insiderDue = m_promotionDue = false;
+	m_insiderCalls = 0;
+	m_insiderTimer = 0;
 	m_supTimer = FIRST_SUPERVISOR_TICKS;
 	m_supervisorCalls = 0;
 	m_quota = 0;
@@ -202,6 +227,9 @@ void BookSim::Init(Rand* rand, BookListener* listener, uint32_t seed) {
 		printf("DIALTONE: book %d", b + 1);
 		for (uint8_t i = 0; i < c_books[b].entries; i++) {
 			printf(" 555%04d%s", m_numbers[b][i], m_duds[b][i] ? "x" : "");
+		}
+		if (c_books[b].category == 1) {
+			printf(" note 555%04d", m_numbers[b][m_desks[b]]);
 		}
 		printf("\n");
 	}
@@ -328,8 +356,8 @@ uint8_t BookSim::PickupPercent(uint8_t book) const {
 
 uint8_t BookSim::SalePercent(uint8_t book) const { return PickupPercent(book) * c_books[book].salePercent / 100; }
 
-uint16_t BookSim::PitchTicks(void) const {
-	return PITCH_TICKS * (100 - PERK_PITCH_PERCENT * m_perks[PERK_PITCH]) / 100;
+uint16_t BookSim::PitchTicksAt(uint8_t level) const {
+	return PITCH_TICKS * (100 - PERK_PITCH_PERCENT * level) / 100;
 }
 
 uint8_t BookSim::LinesBusy(void) const {
@@ -350,11 +378,22 @@ int8_t BookSim::FreeLine(void) const {
 }
 
 void BookSim::Pay(uint32_t amount) {
-	m_cash += amount;
+	uint32_t back = eastl::min(amount / 2, m_debt);
+	m_cash += amount - back;
 	m_earned += amount;
+	if (back) {
+		m_debt -= back;
+		if (!m_debt) {
+			SetCorp("Paid in full. Let's not do that again.");
+			printf("DIALTONE: debt paid calls=%d\n", m_calls);
+		}
+	}
 }
 
 bool BookSim::PressDigit(char digit) {
+	if (m_ringing != Incoming::None || m_insiderTalking) {
+		return false; // the phone is ringing, or somebody is on it
+	}
 	if (m_handLine < 0) {
 		int8_t free = FreeLine();
 		if (free < 0) {
@@ -403,6 +442,10 @@ void BookSim::DeleteDigit(void) {
 }
 
 void BookSim::HangUp(void) {
+	if (m_insiderTalking) {
+		EndInsiderCall();
+		return;
+	}
 	if (m_handLine < 0) {
 		return;
 	}
@@ -454,9 +497,18 @@ void BookSim::StartCall(uint8_t index) {
 			m_endSecret = true;
 		}
 	}
+	if (line.entry < BOOK_MAX_ENTRIES && !line.byMachine && BookNote(line.book) && line.entry == m_desks[line.book]) {
+		line.entry = ENTRY_DESK;
+	}
 	m_calls++;
 
 	line.state = BookLineState::Ringing;
+	if (line.entry == ENTRY_DESK) {
+		line.pending = CallOutcome::Desk;
+		line.timer = NOTE_RING_TICKS;
+		m_listener->OnRing(index);
+		return;
+	}
 	if (line.entry == ENTRY_NOTE) {
 		line.pending = CallOutcome::Note;
 		line.timer = NOTE_RING_TICKS;
@@ -573,6 +625,7 @@ void BookSim::EndCall(uint8_t index, CallOutcome outcome) {
 }
 
 void BookSim::CheckNote(void) {
+	CheckFloor();
 	if (m_category == CATEGORY_COUNT - 1) {
 		// the top floor: every executive book done gives the last number
 		if (m_endState == 0 && BooksIn(m_category) && BooksDoneIn(m_category) == BooksIn(m_category)) {
@@ -646,9 +699,9 @@ void BookSim::TickLine(uint8_t index) {
 				printf("DIALTONE: listening line=%d machine=%d %s ticks=%d\n", index, line.byMachine,
 					   line.pending == CallOutcome::Sold ? "sale" : "no-sale", line.timer);
 				m_listener->OnHangUp(index); // ringback stops, they are listening
-			} else if (line.pending == CallOutcome::HungUp) {
+			} else if (line.pending == CallOutcome::HungUp || line.pending == CallOutcome::Desk) {
 				line.state = BookLineState::Talking;
-				line.timer = HANG_UP_TALK_TICKS;
+				line.timer = line.pending == CallOutcome::Desk ? DESK_TALK_TICKS : HANG_UP_TALK_TICKS;
 				m_listener->OnHangUp(index);
 			} else if (line.pending == CallOutcome::Note) {
 				if (m_endState == 1) {
@@ -682,13 +735,13 @@ void BookSim::TickLine(uint8_t index) {
 	}
 }
 
-uint8_t BookSim::AutoLines(void) const {
-	if (!m_autoLevel) {
+uint8_t BookSim::AutoLinesAt(uint8_t level) const {
+	if (!level) {
 		return 0;
 	}
 	// one line stays the handset's; with a single line the two take turns on it
 	uint8_t cap = m_lineCount > 1 ? m_lineCount - 1 : 1;
-	return eastl::min(m_autoLevel, cap);
+	return eastl::min(level, cap);
 }
 
 uint8_t BookSim::AutoActive(void) const {
@@ -699,14 +752,14 @@ uint8_t BookSim::AutoActive(void) const {
 	return n;
 }
 
-uint8_t BookSim::AutodialDigitTicks(void) const {
+uint8_t BookSim::AutodialDigitTicks(uint8_t motor) const {
 	static constexpr uint8_t ticks[MAX_MOTOR + 1] = {40, 22, 10};
-	return ticks[m_motor];
+	return ticks[motor];
 }
 
-uint16_t BookSim::AutodialPauseTicks(void) const {
+uint16_t BookSim::AutodialPauseTicks(uint8_t motor) const {
 	static constexpr uint16_t ticks[MAX_MOTOR + 1] = {180, 100, 50};
-	return ticks[m_motor];
+	return ticks[motor];
 }
 
 void BookSim::TickAutodialer(void) {
@@ -825,40 +878,128 @@ bool BookSim::ToggleQueued(uint8_t book, uint8_t entry) {
 	return true;
 }
 
-void BookSim::TickSupervisor(void) {
+void BookSim::CheckFloor(void) {
+	// she rings after every book you finish on the two floors above the ground one, unless the corp had you
+	// close her number
+	bool insider = (m_category == 1 || m_category == 2) && m_insiderState != INSIDER_CLOSED &&
+				   m_insiderCalls < BooksDoneIn(m_category);
+	if (insider && !m_insiderDue && !m_insiderTimer) {
+		m_insiderTimer = INSIDER_TICKS;
+	}
+	m_insiderDue = insider;
+	bool promotion = PromotionReady();
+	if (promotion && !m_promotionDue && m_supTimer > PROMOTION_TICKS) {
+		m_supTimer = PROMOTION_TICKS; // the corp's next call is about that, and soon
+	}
+	m_promotionDue = promotion;
+}
+
+void BookSim::NoteSceneOver(void) {
+	m_noteState = 3;
+	CheckFloor();
+}
+
+void BookSim::StartRinging(Incoming who) {
+	m_ringing = who;
+	m_ringTimer = RING_TICKS;
+	m_dueTicks = 0;
+	printf("DIALTONE: incoming %d calls=%d t=%d\n", uint8_t(who), m_calls, m_simTick);
+	m_listener->OnIncoming(who, IncomingEvent::Ringing);
+}
+
+void BookSim::TickIncoming(void) {
 	if (m_noteState == 2 || m_endState == 2) {
 		return; // the note's call has the room to itself
 	}
-	// someone listening on your own line holds the corp's clock: their call never comes mid-pitch
-	if (!m_supRinging && m_handLine >= 0 && m_lines[m_handLine].state == BookLineState::Talking) {
+	if (m_insiderTalking) {
+		if (m_insiderTimer) {
+			m_insiderTimer--;
+		} else if (!m_listener->HoldInsider()) {
+			EndInsiderCall();
+		}
 		return;
 	}
-	if (--m_supTimer) {
+	if (m_ringing != Incoming::None) {
+		if (--m_ringTimer == 0) {
+			Missed();
+		}
 		return;
 	}
-	if (!m_supRinging) {
-		m_supRinging = true;
-		m_supTimer = RING_TICKS;
-		m_listener->OnSupervisorRing(true);
-		printf("DIALTONE: supervisor ringing calls=%d\n", m_calls);
+	// someone listening on your own line holds the corp's clock
+	bool own = m_handLine >= 0;
+	if (m_supTimer && !(own && m_lines[m_handLine].state == BookLineState::Talking)) {
+		m_supTimer--;
+	}
+	if (m_insiderDue && m_insiderTimer) {
+		m_insiderTimer--;
+	}
+	bool insider = m_insiderDue && !m_insiderTimer;
+	// his call upstairs lets her have the last word first
+	bool corp = !m_supTimer && !(m_promotionDue && insider);
+	if (insider || corp) {
+		m_dueTicks = eastl::min<uint16_t>(m_dueTicks + 1, DUE_PATIENCE_TICKS);
+	}
+	m_freeTicks = own ? 0 : eastl::min<uint16_t>(m_freeTicks + 1, GRACE_TICKS);
+	if (own || !(insider || corp) || (m_freeTicks < GRACE_TICKS && m_dueTicks < DUE_PATIENCE_TICKS) ||
+		m_listener->RoomBusy()) {
 		return;
 	}
-	// nobody picked up
-	m_supRinging = false;
-	m_supTimer = 60 * 60;
-	uint32_t fine = eastl::min<uint32_t>(MISSED_CALL_FINE, m_cash);
-	m_cash -= fine;
-	SetCorp("You missed my call. -$%d.", fine);
-	m_listener->OnSupervisorRing(false);
-	printf("DIALTONE: supervisor missed fine=%d\n", fine);
+	StartRinging(insider ? Incoming::Insider : m_promotionDue ? Incoming::Promotion : Incoming::Corp);
 }
 
-bool BookSim::AnswerSupervisor(void) {
-	if (!m_supRinging) {
-		return false;
+void BookSim::Missed(void) {
+	Incoming who = m_ringing;
+	m_ringing = Incoming::None;
+	if (who == Incoming::Insider) {
+		m_insiderTimer = INSIDER_AGAIN_TICKS; // she tries again until you pick up
+	} else if (who == Incoming::Promotion) {
+		m_supTimer = PROMOTION_AGAIN_TICKS;
+	} else {
+		m_supTimer = 60 * 60;
+		uint32_t fine = eastl::min<uint32_t>(MISSED_CALL_FINE, m_cash);
+		m_cash -= fine;
+		SetCorp("You missed my call. -$%d.", fine);
 	}
-	m_supRinging = false;
-	m_listener->OnSupervisorRing(false);
+	printf("DIALTONE: incoming %d missed cash=%d\n", uint8_t(who), m_cash);
+	m_listener->OnIncoming(who, IncomingEvent::Missed);
+}
+
+void BookSim::EndInsiderCall(void) {
+	m_insiderTalking = false;
+	m_insiderTimer = INSIDER_TICKS;
+	m_freeTicks = 0;
+	CheckFloor();
+	printf("DIALTONE: insider call %d over\n", m_insiderCalls);
+	m_listener->OnIncoming(Incoming::Insider, IncomingEvent::Over);
+}
+
+Incoming BookSim::Answer(void) {
+	Incoming who = m_ringing;
+	m_ringing = Incoming::None;
+	m_freeTicks = 0;
+	switch (who) {
+		case Incoming::None:
+			return who;
+		case Incoming::Insider:
+			m_insiderTalking = true;
+			m_insiderCalls++;
+			m_insiderTimer = INSIDER_TALK_TICKS;
+			break;
+		case Incoming::Promotion:
+			// no more quota down here
+			m_quota = 0;
+			m_supTimer = PROMOTION_AGAIN_TICKS;
+			break;
+		default:
+			AnswerCorp();
+			break;
+	}
+	printf("DIALTONE: incoming %d answered\n", uint8_t(who));
+	m_listener->OnIncoming(who, IncomingEvent::Answered);
+	return who;
+}
+
+void BookSim::AnswerCorp(void) {
 	// the quota is per line you own, so it stays reachable by hand on one line; m_supervisorCalls is
 	// your standing with the corp: up one per quota met, down one per quota missed
 	bool met = m_quota != 0 && QuotaDone() >= m_quota;
@@ -874,7 +1015,7 @@ bool BookSim::AnswerSupervisor(void) {
 											QUOTA_PER_LINE_MAX);
 	uint16_t next = perLine * m_lineCount;
 	if (m_quota == 0) {
-		SetCorp("Welcome aboard. %d calls by my next.", next);
+		SetCorp(m_category ? "New floor. %d calls by my next." : "Welcome aboard. %d calls by my next.", next);
 	} else if (met) {
 		uint32_t bonus = m_quota / 2;
 		Pay(bonus);
@@ -891,7 +1032,6 @@ bool BookSim::AnswerSupervisor(void) {
 	m_quota = next;
 	m_quotaFrom = m_calls;
 	m_supTimer = (180 + m_rand->rand(61)) * 60;
-	return true;
 }
 
 void BookSim::SetErrand(void) {
@@ -1009,6 +1149,10 @@ uint32_t BookSim::PromotionStanding(void) const {
 
 void BookSim::Promote(void) {
 	uint32_t pay = PromotionStanding();
+	if (GameKnown()) {
+		m_earlierCalls += m_calls;
+		m_earlierSales += m_connects;
+	}
 	m_standing += pay;
 	m_promotions++;
 	m_category = eastl::min<uint8_t>(m_category + 1, CATEGORY_COUNT - 1);
@@ -1018,6 +1162,7 @@ void BookSim::Promote(void) {
 	m_seed = m_seed * 1664525u + 1013904223u;
 	Generate();
 	ResetRun();
+	CheckFloor();
 	SetCorp("Promoted. Do not let it show.");
 #ifdef DIALTONE_SEED
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
@@ -1050,9 +1195,10 @@ bool BookSim::BuyPerk(uint8_t perk) {
 }
 
 // every owned number called, nothing in flight and too little cash for the cheapest book on sale: nobody
-// could ever pay for the next book, so the corp hands the cheapest one over
+// could ever pay for the next book, so the corp advances the cheapest one. Its price is owed, on top of whatever
+// still is: spending first saves nothing, and nobody is stuck with a finished book and a debt either
 void BookSim::CheckRescue(void) {
-	if (m_supRinging || LinesBusy() || AutoActive()) {
+	if (m_ringing != Incoming::None || LinesBusy() || AutoActive()) {
 		return;
 	}
 	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
@@ -1075,9 +1221,10 @@ void BookSim::CheckRescue(void) {
 		return;
 	}
 	m_owned |= 1u << cheapest;
-	SetCorp("Take %s. On the house.", c_books[cheapest].name);
-	printf("DIALTONE: corp gave book %d %s cash=%d price=%d\n", cheapest + 1, c_books[cheapest].name, m_cash,
-		   c_books[cheapest].price);
+	m_debt += c_books[cheapest].price;
+	SetCorp("Take %s. You owe us $%d.", c_books[cheapest].name, m_debt);
+	printf("DIALTONE: corp advanced book %d %s cash=%d price=%d debt=%d\n", cheapest + 1, c_books[cheapest].name, m_cash,
+		   c_books[cheapest].price, m_debt);
 	m_listener->OnBookGiven(cheapest);
 }
 
@@ -1088,12 +1235,12 @@ void BookSim::Tick(uint32_t ticks) {
 			TickLine(i);
 		}
 		TickAutodialer();
-		TickSupervisor();
+		TickIncoming();
 		if (m_simTick % 60 == 0) {
 			CheckRescue();
 		}
 		// a quiet corp line gets a new line of flavour now and then
-		if (++m_corpIdle >= 25 * 60 && !m_supRinging) {
+		if (++m_corpIdle >= 25 * 60 && m_ringing == Incoming::None && !m_promotionDue) {
 			SetCorp("%s", c_corpIdle[m_rand->rand(sizeof(c_corpIdle) / sizeof(c_corpIdle[0]))]);
 		}
 	}
@@ -1121,9 +1268,13 @@ void BookSim::Save(BookSave& out) const {
 	for (uint8_t i = 0; i < QUEUE_MAX; i++) {
 		out.queue[i] = m_queue[i];
 	}
-	out.noteState = m_noteState == 2 ? 1 : m_noteState; // a call cut off by the save is not over
+	// a call cut off by the save is not over
+	out.noteState = (m_noteState == 2 ? 1 : m_noteState) | uint8_t(m_insiderCalls << 4);
 	out.endState = (m_endState == 2 ? 1 : m_endState) | uint8_t(m_insiderState << 4);
 	out.firstNote = m_firstNote;
+	out.debt = m_debt;
+	out.earlierCalls = m_earlierCalls;
+	out.earlierSales = m_earlierSales;
 	out.owned = m_owned;
 	out.supervisorCalls = m_supervisorCalls;
 	out.quota = m_quota;
@@ -1207,14 +1358,23 @@ void BookSim::Migrate(const BookSaveV2& in, BookSave& out) {
 	}
 	out.category = in.category;
 	out.promotions = in.promotions;
+	MigrateV3(out);
 	printf("DIALTONE: migrated a version 2 save: owned=%02x cash=%d calls=%d category=%d\n", out.owned, out.cash,
 		   out.calls, out.category);
+}
+
+void BookSim::MigrateV3(BookSave& save) {
+	save.debt = 0;
+	save.earlierCalls = save.earlierSales = save.promotions ? BookSave::UNKNOWN : 0;
 }
 
 void BookSim::Load(const BookSave& in) {
 	m_seed = in.seed;
 	Generate();
 	m_cash = in.cash;
+	m_debt = in.debt;
+	m_earlierCalls = in.earlierCalls;
+	m_earlierSales = in.earlierSales;
 	m_earned = in.earned;
 	m_calls = in.calls;
 	m_connects = in.connects;
@@ -1252,7 +1412,7 @@ void BookSim::Load(const BookSave& in) {
 	}
 	m_queueCursor = m_queueLength ? in.queueCursor % m_queueLength : 0;
 	PruneQueue();
-	m_noteState = eastl::min<uint8_t>(in.noteState, 3);
+	m_noteState = eastl::min<uint8_t>(in.noteState & 0xf, 3);
 	m_endState = m_category == CATEGORY_COUNT - 1 ? eastl::min<uint8_t>(in.endState & 0xf, 1) : 0;
 	m_insiderState = eastl::min<uint8_t>(in.endState >> 4, INSIDER_CLOSED);
 	if (m_insiderState == INSIDER_ERRAND) {
@@ -1262,8 +1422,15 @@ void BookSim::Load(const BookSave& in) {
 	m_supervisorCalls = in.supervisorCalls;
 	m_quota = in.quota;
 	m_quotaFrom = eastl::min(in.quotaFrom, m_calls);
-	m_supRinging = false;
+	m_ringing = Incoming::None;
+	m_freeTicks = m_dueTicks = 0;
+	m_insiderTalking = false;
+	// a save from before she rang has none of her calls counted: she makes the latest one, not all of them
+	uint8_t done = BooksDoneIn(m_category);
+	m_insiderCalls = eastl::clamp<uint8_t>(in.noteState >> 4, done ? done - 1 : 0, done);
+	m_insiderTimer = INSIDER_TICKS;
 	m_supTimer = FIRST_SUPERVISOR_TICKS;
+	m_promotionDue = false;
 	m_standing = in.standing;
 	for (uint8_t p = 0; p < PERK_COUNT; p++) {
 		m_perks[p] = eastl::min<uint8_t>(in.perks[p], PERK_MAX);
