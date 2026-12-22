@@ -64,7 +64,8 @@ up to the note.)
 more and pay more. The insider's notes come with hints that are true (some numbers click and are not
 real; a second line is the way out) and warnings that get darker: they moved my desk, someone left a
 note before me and they are gone now. The dud numbers, it turns out, are the old desks: every number
-that clicks used to be somebody's line on this floor. Ends when the insider's last call says they are
+that clicks used to be somebody's line on this floor. Each finished book has a note on its last page with one
+of those numbers, and when you call it now, she picks up. Ends when the insider's last call says they are
 out, and asks you to follow.
 
 **Act 3, the third floor: large business.** Switchboards and receptionists who have heard every
@@ -76,8 +77,8 @@ and the books you buy were written by people like you; nobody says so, the books
 show it. Ends on the third promotion.
 
 **Act 4, the top floor: the executives.** Direct lines, assistants, and one unlisted number that the
-last insider leaves you. It rings at the end of the long corridor. The supervisor answers ("Pick up.
-It's me. Obviously."): there is nobody above him, there never was, the top floor is his office, and
+last insider leaves you. It rings at the end of the long corridor. The supervisor answers ("You were
+always going to ring me."): there is nobody above him, there never was, the top floor is his office, and
 he has been calling himself through you. The last call is yours to make: hang up every line, and the
 game ends on a dial tone.
 
@@ -110,7 +111,7 @@ the building again faster, or differently.
 | Act | Books | New mechanic | Story beats |
 |---|---|---|---|
 | 1 residential | 4 (in) | lines, autodialer, quotas, the corp's calls (in) | welcome, the first note (in) |
-| 2 small business | 4 (1 in) | the insider rings during play; notes in the book point at real numbers | 3 to 4 notes, warnings, the last call |
+| 2 small business | 4 (in) | the insider rings during play; notes in the book point at real numbers (in) | 4 notes, one a book, warnings, the last call (in) |
 | 3 large business | 3 | gatekeepers: a receptionist line that must be answered before the real number rings | the product revealed |
 | 4 executives | 3 + the unlisted number | the supervisor's office line; quotas set by nobody | the ending |
 
@@ -120,7 +121,13 @@ the building again faster, or differently.
   the line board, the autodialer has its own readout, and what has been called is crossed out in the book.
   Nothing on the desk is repeated as text over it.
 - **What is left:** your cash, the quota while there is one, and one line at the foot of the screen. That
-  line is the corp ringing, then news, then the supervisor for seven seconds, then the keys.
+  line is your phone ringing, then who you are talking to, then news, then the supervisor for seven seconds,
+  then the keys.
+- **Nothing is spent unseen.** News only counts its seconds while it is on screen: behind the open book or
+  another line it waits. What moves the game on (the next book, a promotion, a note to call) is never only
+  news: it stays, on the open book too, until it is done.
+- **One phone.** It never rings during a call of yours or while somebody is speaking, and never for two people
+  at once. A call says who it is before you answer, and one that matters comes again if you miss it.
 - **No panels and no bands.** Text sits straight on the scene with a black outline, baked into the font. If
   it does not read somewhere, move it; do not put a box under it. A page of text (the office, supplies, a
   promotion, a phone scene) turns the office lights down instead.
@@ -138,7 +145,8 @@ What exists in [dialtone-assets](https://github.com/rixnobis/dialtone-assets) an
 - callers (residential 36 voices, small business 14, corporate 12): greet, callback, odd, hangup, no-sale,
   sale. Large business and the executives share the corporate callers.
 - supervisor: welcome, met, missed, warn, ring, missed call, promote, done.
-- insider: first, hint, warn, plea, cut, last. Of these the game plays the cuts.
+- insider: first, hint, warn, plea, cut, last. The cuts end her calls; two of the others each answer the number
+  on a small business note.
 - scene lines: the note call, the insider's seven calls and the three endings each have their own lines, one
   per row on screen, played in order (`end_*`, `note_call`, `note_beat`).
 
@@ -151,8 +159,11 @@ What exists in [dialtone-assets](https://github.com/rixnobis/dialtone-assets) an
 5. Act 3: large business books, the corp line's errands, the line board, the insider: v3-pre3.
    Gatekeepers came after it. Large business still has no voices of its own.
 6. Act 4: the executive books, the unlisted number, the ending, new game with standing kept: v3-pre4.
-7. Still to do before a release: tuning prices and odds by a person's playthrough (`tools/host_sim`
-   only plays a bot), and booting the disc itself on a PlayStation.
+7. The first person's playthrough, start to an ending (v3-pre8): v3-pre9 is what it turned up. The target for the
+   whole game is 1 to 1.5 hours; `tools/host_sim` puts it at 91 minutes for somebody who dials a number every
+   15 seconds.
+8. Still to do before a release: making autodialer upgrades worth their price later in a floor, and booting the
+   disc itself on a PlayStation.
 
 Every step is checked in pcsx-redux before it ships. A development build, loaded over serial and without
 voices, runs on an SCPH-5501 and an SCPH-7001.

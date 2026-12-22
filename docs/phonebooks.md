@@ -19,7 +19,7 @@ business and the executives, with the ending on the top floor.
 | X | dial the key under the cursor |
 | O | take back the last digit you dialed |
 | L2 | hang up your call |
-| R2 | answer the corp line when it rings; otherwise open the book at the next number nobody has called |
+| R2 | answer your phone when it rings; otherwise open the book at the next number nobody has called |
 | Triangle | open and close the phone book |
 | L1 / R1 | move up / down the book (book open); past either end, your next or previous book |
 | Square | put the number under the cursor on the autodialer's list, or take it off |
@@ -72,8 +72,10 @@ see that books are for sale. The Books tab lists each book for sale on its own r
 the cursor shows only how many numbers it has and "up to N% duds". Its pick-up chance and what a
 call and a sale pay you find out by dialing. A category's first book is handed to you. Finishing books puts more
 of them up for sale, so after Elm Street you choose between two. If every number in the books you own has been called and
-you cannot afford the cheapest book for sale, nothing could ever pay for it, so the corp hands that book
-over free with a line on its message row.
+you cannot afford the cheapest book for sale, nothing could ever pay for it, so the corp advances you that
+book. You owe its price: half of everything you earn goes to the debt until it is paid, and "you owe" stands
+beside your cash meanwhile. Advances add up, so you are never stuck; a promotion leaves the debt behind with
+the desk.
 
 | Book | Numbers | Duds | Pick-up | Fee | Bonus | Price | For sale after |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -132,8 +134,8 @@ bonus as a call you make yourself.
 ## The corp calls you
 
 About a minute in, and then every 3 to 4 minutes, the corp line rings (the lamps flash, the
-second row turns red). R2 answers it. Its clock stops while somebody is listening on your own line,
-so it never cuts into a pitch. The first call sets a quota of 8 calls per line you own before the
+bottom row says who it is). R2 answers it. Your phone never rings during a call of your own, only once you have
+hung up and nobody is still being heard; until you answer or it stops, the keypad does not dial. The first call sets a quota of 8 calls per line you own before the
 next one. Each quota you meet raises it by 2 calls per line (up to 14 per line), each one you miss
 lowers it by 2 again. When it calls again:
 
@@ -179,9 +181,12 @@ and unspent standing stays for the next time.
 | Bulk buyer | autodialer, motor and tray 10% cheaper | 5 | the same |
 
 Start puts you in small business with Main St Shops and a new desk; Garage Row, Medical Plaza and
-Harbor Front are for sale as you finish books there. After each small business book the insider
-rings your line once it is free, with a line on the bottom row. Once all four are done the office
-offers a promotion up to large business: Midtown Towers, then Union Exchange and Northgate
+Harbor Front are for sale as you finish books there. After each small business book the insider rings
+you, with a ring of two short bursts and "The woman from the note" on the bottom row. If you let it ring
+she tries again later. Each finished book also has a note of hers on its last page, with the number of an
+old desk: one of the numbers that clicked, and somebody answers it now. Once all four are done the
+supervisor rings about a promotion, "Promotion ready" stays under your cash until you take it, and the
+office offers the way up to large business: Midtown Towers, then Union Exchange and Northgate
 Holdings, few numbers, slow pick-ups, big sales, and a line board that lights for calls that are not
 yours. Up there a receptionist sometimes picks up first and puts you through, which rings a while
 longer. Its callers are the small business voices for now. There the corp line also names a number
@@ -211,5 +216,5 @@ says so instead).
 ## Numbers in one place
 
 Everything above is in `src/book_sim.cpp`: the book table at the top, the timings and prices under
-it, the shop in `ShopPrice`, the corp in `TickSupervisor` and `AnswerSupervisor`, the promotion in
+it, the shop in `ShopPrice`, who rings you and when in `TickIncoming`, the corp in `AnswerCorp`, the promotion in
 `Promote` and the perks in `PerkPrice`.

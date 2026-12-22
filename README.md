@@ -57,7 +57,7 @@ The bank stays on the CD. When a call starts ringing the game already knows how 
 picks the caller's lines then and reads them into one of two slots in sound RAM while the phone
 rings (one slot for your line, one for the autodialer call on its readout). A pick-up waits for
 its read, up to 4 s more of ringing; past that, or when the read failed, one of the short stock
-lines kept in sound RAM from boot answers instead. The supervisor's lines are stock lines too.
+lines kept in sound RAM from boot answers instead. The supervisor and the insider are read off the CD the same way, while your phone rings.
 `DIALTONE_STREAM_DELAY=N` in `DEFINES` holds every read back N frames, to watch that happen.
 The office musak needs nothing extra: `tools/make_musak.py` writes `src/musak_data.inc`.
 
@@ -83,6 +83,8 @@ between runs, `SEQ=` presses buttons at given frames).
   new game's books from the GPU clock right then (a loaded save keeps its own seed, `DIALTONE_SEED` fixes it).
 - `src/book_sim.cpp`: the game: the books, call outcomes, lines, the autodialer, the corp, the
   note. No rendering in here, so it is the file to change for balance.
+- `tools/host_sim`: the same file built on Linux. `make run` plays every floor with a bot to measure how long
+  it takes; `make rings` fails if your phone ever rings over your own call, or a call you are owed never comes.
 - `src/ui.cpp`: the 2D layer: fonts, icons, the book's page, and where each goes in VRAM.
 - `src/save.cpp`: the memory card save, loaded when the game starts and written in the background.
 - `src/book_scene.cpp`: the desk, the book panel, supplies, the office and the note.

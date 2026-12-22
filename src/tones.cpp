@@ -75,11 +75,17 @@ void Tones::Line(uint8_t line, Cue cue) {
 
 bool Tones::Ringing(void) const {
 	for (const auto& v : m_lines) {
-		if (v.cue == Cue::RingbackUS || v.cue == Cue::Ring) {
+		if (v.cue == Cue::RingbackUS || v.cue == Cue::Ring || v.cue == Cue::RingInside) {
 			return true;
 		}
 	}
 	return false;
+}
+
+void Tones::Hush(void) {
+	Stop(0xff);
+	m_digitTimer = m_winTimer = 0;
+	m_hushed = true;
 }
 
 void Tones::Win(void) {
@@ -101,11 +107,16 @@ void Tones::TickLine(uint8_t line) {
 		case Cue::Busy:
 			lo = 480, hi = 620, on = 25, period = 50;
 			break;
-		case Cue::Ring: {
+		case Cue::Ring:
+		case Cue::RingInside: {
 			// a bell: a burst of short pulses, then quiet, louder than a ringback
-			uint16_t phase = v.t % 300;
-			bool pulse = phase < 120 && (phase / 8) % 2 == 0;
-			bool was = v.t > 0 && (v.t - 1) % 300 < 120 && ((v.t - 1) % 300 / 8) % 2 == 0;
+			auto sounds = [&](uint16_t t) {
+				uint16_t phase = t % 300;
+				bool burst = v.cue == Cue::Ring ? phase < 120 : phase < 40 || (phase >= 64 && phase < 104);
+				return burst && (phase / 8) % 2 == 0;
+			};
+			bool pulse = sounds(v.t);
+			bool was = v.t > 0 && sounds(v.t - 1);
 			if (pulse && !was) {
 				Play(a, 680, VOLUME_KEYPAD);
 				Play(a + 1, 900, VOLUME_KEYPAD);
@@ -120,7 +131,7 @@ void Tones::TickLine(uint8_t line) {
 	}
 
 	uint16_t phase = v.t % period;
-	if (phase == 0) {
+	if (phase == 0 || (m_hushed && phase < on)) {
 		uint16_t volume = line == 0 ? VOLUME_LINE : VOLUME_LINE / 2;
 		Play(a, lo, volume);
 		Play(a + 1, hi, volume);
@@ -139,6 +150,7 @@ void Tones::Tick(uint32_t ticks) {
 		for (uint8_t i = 0; i < 2; i++) {
 			TickLine(i);
 		}
+		m_hushed = false;
 
 		if (m_winTimer && --m_winTimer == 0) {
 			static constexpr uint16_t notes[] = {523, 659, 784, 1047, 0};

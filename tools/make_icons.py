@@ -42,3 +42,4 @@ im, d = start(); d.ellipse(s(0, 0, 13, 13), fill=PAL[7]); d.text((6.5*S, 6.5*S),
 im, d = start(); d.ellipse(s(0, 0, 13, 13), fill=PAL[8]); d.rectangle(s(3, 5.5, 10, 7.5), fill=LIGHT); save(im, "nosale")
 im, d = start(); d.ellipse(s(0, 0, 13, 13), fill=PAL[9]); d.line(s(4, 4, 9, 9), fill=LIGHT, width=int(1.8*S)); d.line(s(9, 4, 4, 9), fill=LIGHT, width=int(1.8*S)); save(im, "dud")
 im, d = start(); d.arc(s(1.5, 1, 11.5, 12), 180, 360, fill=LIGHT, width=int(1.6*S)); d.rounded_rectangle(s(0.5, 6, 4, 11), radius=S, fill=PAL[6]); d.rounded_rectangle(s(9, 6, 12.5, 11), radius=S, fill=PAL[6]); d.line(s(11, 11, 7, 12.4), fill=LIGHT, width=int(1.2*S)); save(im, "boss")
+im, d = start(11); d.rectangle(s(0.5, 5.7, 7, 7.9), fill=LIGHT); d.polygon(s(5.5, 2.6, 10.8, 6.8, 5.5, 11), fill=LIGHT); save(im, "arrow")

@@ -85,16 +85,18 @@ class VoiceLines final {
 	bool HoldSilent(uint8_t simLine);
 	// wait: frames to hold the closing line back (a sale on your line waits for the win jingle)
 	void CallEnded(uint8_t simLine, uint16_t wait = 0);
-	void Supervisor(Kind kind);
-	// the supervisor and the insider speak on your line's slot, off the CD like a caller's lines.
-	// Prepare starts reading `first` (the corp is ringing); Speak plays it as soon as it is in, then
-	// `second` after a short pause (KINDS for none). A line that cannot be read in time is replaced by
-	// a resident one of the same kind, or skipped. A call ringing on your line cancels it.
+	// the supervisor and the insider speak on your line's slot, off the CD like a caller's lines. A call
+	// ringing on your line cancels it.
 	enum class Speaker : uint8_t { Supervisor, Insider, NewHire };
-	void Prepare(Speaker who, Kind first);
-	void Speak(Speaker who, Kind first, Kind second = KINDS);
-	// one given line of a scene: the nth of its kind, then `second` as in Speak. Nothing without it
-	void SpeakLine(Speaker who, Kind kind, uint8_t nth, Kind second = KINDS);
+	// PrepareLine starts reading the nth line of a kind (they are in lines.json order) while the phone rings;
+	// SpeakLine plays it as soon as it is in, then `second` after a short pause (KINDS for none), which may be
+	// one that was not known when the first was prepared. A line that cannot be read in time is skipped
+	void PrepareLine(Speaker who, Kind kind, uint8_t nth, Kind second = KINDS, uint8_t secondNth = 0);
+	void SpeakLine(Speaker who, Kind kind, uint8_t nth, Kind second = KINDS, uint8_t secondNth = 0);
+	// one of the lines of a kind whose bits are set, not the same one twice running
+	uint8_t Choose(Kind kind, uint16_t lines);
+	// a scripted pair of lines is on its second one
+	bool OnSecond(void) const { return m_plans[0].scripted && m_plans[0].closeStarted; }
 	// true until a scripted line and the pause after it are over
 	bool Speaking(void) const { return m_plans[0].scripted; }
 	void Stop(void);
@@ -119,6 +121,7 @@ class VoiceLines final {
 		bool closeStarted = false;		   // the closing line was started by HoldTalk
 		uint16_t talkHeld = 0;			   // ticks the call has been held for its voice
 		bool scripted = false;			   // the supervisor or the insider, not a call (Prepare / Speak)
+		int16_t line = -1;				   // the given line, for PrepareLine then SpeakLine
 		bool go = false;				   // Speak was called: play as soon as the line is in
 	};
 	struct Job {
@@ -141,10 +144,11 @@ class VoiceLines final {
 	int8_t ClosingFor(const Plan& plan) const;
 	void PlayAt(uint8_t slot, uint32_t addr, uint32_t bytes, uint16_t volume);
 	Plan* PlanFor(uint8_t simLine);
-	void Script(int16_t voice, Kind first, Kind second, int16_t firstLine = -1);
+	void Script(int16_t voice, Kind first, Kind second, int16_t firstLine, int16_t secondLine);
+	int16_t LineOf(int16_t voice, Kind kind, uint8_t nth) const;
 	int16_t VoiceOf(Speaker who) const;
+	void Ask(uint8_t part, int16_t line);
 	void TickScript(uint32_t frames);
-	void PlayScripted(uint8_t part, Kind kind);
 
 	// index tables, straight out of VINDEX.BIN
 	psyqo::Buffer<uint8_t> m_index;
@@ -178,6 +182,7 @@ class VoiceLines final {
 	uint16_t m_wait = 0;
 	uint32_t m_frame = 0, m_readStart = 0;
 	int16_t m_lastLine = -1;
+	uint8_t m_lastChoice[KINDS] = {}; // plus one
 	uint32_t m_rng = 0x2437;
 };
 

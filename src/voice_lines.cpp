@@ -533,25 +533,11 @@ void VoiceLines::PlayClose(uint8_t slot, int8_t which) {
 	}
 }
 
-void VoiceLines::Supervisor(Kind kind) {
-	if (!m_residentCount) {
-		return;
-	}
-	// the corp outranks a caller: cut whoever is on your line
-	m_pendingClose[0] = -1;
-	for (uint16_t i = 0; i < m_residentCount; i++) {
-		if (m_residents[i * RES_ROW + 1] == kind) {
-			PlayResident(0, i, LINE_VOLUME);
-			return;
-		}
-	}
-}
-
 int16_t VoiceLines::VoiceOf(Speaker who) const {
 	return who == Speaker::Supervisor ? m_supVoice : who == Speaker::Insider ? m_noteVoice : m_hireVoice;
 }
 
-void VoiceLines::Script(int16_t voice, Kind first, Kind second, int16_t firstLine) {
+void VoiceLines::Script(int16_t voice, Kind first, Kind second, int16_t firstLine, int16_t secondLine) {
 	m_pendingClose[0] = -1;
 	if (m_playing[0]) {
 		psyqo::SPU::silenceChannels(1u << SPU_VOICE);
@@ -564,81 +550,61 @@ void VoiceLines::Script(int16_t voice, Kind first, Kind second, int16_t firstLin
 	plan.voice = voice;
 	plan.opening = first;
 	plan.closing = second;
-	Kind kinds[2] = {first, second};
-	for (uint8_t part = 0; part < 2; part++) {
-		if (kinds[part] >= KINDS) {
-			continue;
-		}
-		// a resident line needs no read
-		if (FindResident(voice, kinds[part]) >= 0 && part == 1) {
-			continue;
-		}
-		int16_t line = part == 0 && firstLine >= 0 ? firstLine : PickLine(voice, kinds[part]);
-		if (line >= 0) {
-			const uint8_t* l = m_lines + line * LINE_ROW;
-			plan.take[part] = Read16(l) + Rand(l[2]);
-			Queue(0, part);
-		}
-	}
+	plan.line = firstLine;
+	Ask(0, firstLine);
+	Ask(1, secondLine);
 	printf("DIALTONE: voice script voice=%d first=%d second=%d\n", voice, first, second);
 }
 
-void VoiceLines::Prepare(Speaker who, Kind first) {
-	int16_t voice = VoiceOf(who);
-	// a call ringing or talking on your line keeps its slot
-	if (!Ready() || voice < 0 || m_plans[0].simLine >= 0 || m_playing[0]) {
-		return;
+void VoiceLines::Ask(uint8_t part, int16_t line) {
+	if (line >= 0) {
+		const uint8_t* l = m_lines + line * LINE_ROW;
+		m_plans[0].take[part] = Read16(l) + Rand(l[2]);
+		Queue(0, part);
 	}
-	Script(voice, first, KINDS);
 }
 
-void VoiceLines::Speak(Speaker who, Kind first, Kind second) {
-	int16_t voice = VoiceOf(who);
-	if (!Ready() || voice < 0) {
-		return;
-	}
-	Plan& plan = m_plans[0];
-	if (!plan.scripted || plan.voice != voice || plan.opening != first) {
-		Script(voice, first, second);
-	} else if (second < KINDS) {
-		// prepared while it rang: only the second line is new
-		plan.closing = second;
-		if (FindResident(voice, second) < 0) {
-			int16_t line = PickLine(voice, second);
-			if (line >= 0) {
-				const uint8_t* l = m_lines + line * LINE_ROW;
-				plan.take[1] = Read16(l) + Rand(l[2]);
-				Queue(0, 1);
-			}
+uint8_t VoiceLines::Choose(Kind kind, uint16_t lines) {
+	uint8_t pick = 0, n = 0;
+	for (uint8_t i = 0; i < 16; i++) {
+		// each allowed line in turn takes the place of the pick so far with a chance of one in how many there were
+		if ((lines & 1u << i) && (i + 1 != m_lastChoice[kind] || lines == 1u << i) && Rand(++n) == 0) {
+			pick = i;
 		}
 	}
-	m_plans[0].go = true;
+	m_lastChoice[kind] = pick + 1;
+	return pick;
 }
 
-void VoiceLines::SpeakLine(Speaker who, Kind kind, uint8_t nth, Kind second) {
-	int16_t voice = VoiceOf(who);
-	if (!m_lineCount || voice < 0) {
-		return;
+int16_t VoiceLines::LineOf(int16_t voice, Kind kind, uint8_t nth) const {
+	if (!m_lineCount || voice < 0 || kind >= KINDS) {
+		return -1;
 	}
 	const uint8_t* g = m_groups + (voice * m_kindCount + kind) * GROUP_ROW;
-	if (nth >= Read16(g + 2)) {
-		return;
-	}
-	Script(voice, kind, second, Read16(g) + nth);
-	m_plans[0].go = true;
-	printf("DIALTONE: voice scene kind=%d line=%d\n", kind, nth);
+	return nth < Read16(g + 2) ? Read16(g) + nth : -1;
 }
 
-void VoiceLines::PlayScripted(uint8_t part, Kind kind) {
-	Plan& plan = m_plans[0];
-	if (kind >= KINDS) {
+void VoiceLines::PrepareLine(Speaker who, Kind kind, uint8_t nth, Kind second, uint8_t secondNth) {
+	int16_t voice = VoiceOf(who), line = LineOf(voice, kind, nth);
+	if (line >= 0) {
+		Script(voice, kind, second, line, LineOf(voice, second, secondNth));
+	}
+}
+
+void VoiceLines::SpeakLine(Speaker who, Kind kind, uint8_t nth, Kind second, uint8_t secondNth) {
+	int16_t line = LineOf(VoiceOf(who), kind, nth);
+	if (line < 0) {
 		return;
 	}
-	if (plan.part[part] == Part::Ready) {
-		PlayPart(0, part);
-	} else {
-		PlayResident(0, FindResident(plan.voice, kind), LINE_VOLUME);
+	const Plan& plan = m_plans[0];
+	if (!plan.scripted || plan.go || plan.line != line) {
+		PrepareLine(who, kind, nth, second, secondNth);
+	} else if (second < KINDS && plan.closing != second) {
+		m_plans[0].closing = second;
+		Ask(1, LineOf(plan.voice, second, secondNth));
 	}
+	m_plans[0].go = true;
+	printf("DIALTONE: voice scene kind=%d line=%d\n", kind, nth);
 }
 
 void VoiceLines::TickScript(uint32_t frames) {
@@ -652,7 +618,9 @@ void VoiceLines::TickScript(uint32_t frames) {
 		if (waiting(plan.part[0]) && plan.held < MAX_HOLD) {
 			return;
 		}
-		PlayScripted(0, plan.opening);
+		if (plan.part[0] == Part::Ready) {
+			PlayPart(0, 0);
+		}
 		plan.spoke = true;
 		return;
 	}
@@ -660,7 +628,9 @@ void VoiceLines::TickScript(uint32_t frames) {
 		if (m_quiet[0] < CLOSE_GAP_FRAMES / 2 || (waiting(plan.part[1]) && m_quiet[0] < MAX_HOLD)) {
 			return;
 		}
-		PlayScripted(1, plan.closing);
+		if (plan.part[1] == Part::Ready) {
+			PlayPart(0, 1);
+		}
 		plan.closeStarted = true;
 		return;
 	}
