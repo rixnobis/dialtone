@@ -134,6 +134,7 @@ struct BookSave {
 	uint32_t debt;
 	uint32_t earlierCalls, earlierSales; // on the floors below, this game; UNKNOWN in a game from an older save
 	static constexpr uint32_t UNKNOWN = 0xffffffff;
+	static constexpr uint8_t CALLS_UNKNOWN = 0xf;
 };
 
 class BookListener {

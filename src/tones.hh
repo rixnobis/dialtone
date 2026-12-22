@@ -38,4 +38,5 @@ class Tones final {
 	uint8_t m_winStep = 0;
 	uint16_t m_winTimer = 0;
 	bool m_ready = false;
+	bool m_hushed = false;
 };

@@ -210,6 +210,22 @@ static void OldSave(int seed) {
 	Check(sim.InsiderCalls() == 4 && sim.NoteState() == 3, "her calls do not survive a save", 1, seed);
 }
 
+// a save with two calls still owed must not lose the first of them
+static void OwedSave(int seed) {
+	static BookSim sim;
+	sim = BookSim();
+	Rand rand;
+	rand.seed(seed);
+	Phone phone;
+	phone.sim = &sim;
+	sim.Init(&rand, &phone, seed);
+	sim.DebugSmallBusiness(2, 0, 1);
+	BookSave save;
+	sim.Save(save);
+	sim.Load(save);
+	Check(sim.InsiderCalls() == 0, "a save counted an insider call nobody took", 1, seed);
+}
+
 // forceh's other save, the game finished in v3-pre8: the last number still to call, then a new game
 static void FinishedSave(int seed) {
 	static BookSim sim;
@@ -272,6 +288,7 @@ int main(void) {
 	for (int seed = 1; seed <= 20; seed++) {
 		OldSave(seed);
 		FinishedSave(seed);
+		OwedSave(seed);
 	}
 	fprintf(g_out, "%d failures\n", g_failures);
 	return g_failures != 0;

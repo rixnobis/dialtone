@@ -1663,10 +1663,12 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 		Caption(text, c_white);
 	} else if (m_sim.InsiderTalking() || desk) {
 		// her words, and whose they are
-		const char* words = c_beats[InsiderBeat(m_sim.InsiderCalls())];
+		const char* words;
 		if (desk) {
 			bool second = g_voiceLines.Speaking() ? g_voiceLines.OnSecond() : m_saidFor > 200;
 			words = DeskOf(last.book).said[second];
+		} else {
+			words = c_beats[InsiderBeat(m_sim.InsiderCalls())];
 		}
 		if (!m_panel) {
 			Say(MID, 192, c_grey, Align::CENTRE, "The woman from the sticky note:");

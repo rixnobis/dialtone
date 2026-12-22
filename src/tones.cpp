@@ -85,6 +85,7 @@ bool Tones::Ringing(void) const {
 void Tones::Hush(void) {
 	Stop(0xff);
 	m_digitTimer = m_winTimer = 0;
+	m_hushed = true;
 }
 
 void Tones::Win(void) {
@@ -130,7 +131,7 @@ void Tones::TickLine(uint8_t line) {
 	}
 
 	uint16_t phase = v.t % period;
-	if (phase == 0) {
+	if (phase == 0 || (m_hushed && phase < on)) {
 		uint16_t volume = line == 0 ? VOLUME_LINE : VOLUME_LINE / 2;
 		Play(a, lo, volume);
 		Play(a + 1, hi, volume);
@@ -149,6 +150,7 @@ void Tones::Tick(uint32_t ticks) {
 		for (uint8_t i = 0; i < 2; i++) {
 			TickLine(i);
 		}
+		m_hushed = false;
 
 		if (m_winTimer && --m_winTimer == 0) {
 			static constexpr uint16_t notes[] = {523, 659, 784, 1047, 0};

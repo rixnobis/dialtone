@@ -1366,6 +1366,7 @@ void BookSim::Migrate(const BookSaveV2& in, BookSave& out) {
 
 void BookSim::MigrateV3(BookSave& save) {
 	save.debt = 0;
+	save.noteState |= BookSave::CALLS_UNKNOWN << 4;
 	save.earlierCalls = save.earlierSales = save.promotions ? BookSave::UNKNOWN : 0;
 }
 
@@ -1428,7 +1429,8 @@ void BookSim::Load(const BookSave& in) {
 	m_insiderTalking = false;
 	// a save from before she rang has none of her calls counted: she makes the latest one, not all of them
 	uint8_t done = BooksDoneIn(m_category);
-	m_insiderCalls = eastl::clamp<uint8_t>(in.noteState >> 4, done ? done - 1 : 0, done);
+	uint8_t calls = in.noteState >> 4;
+	m_insiderCalls = calls != BookSave::CALLS_UNKNOWN ? eastl::min(calls, done) : done ? done - 1 : 0;
 	m_insiderTimer = INSIDER_TICKS;
 	m_supTimer = FIRST_SUPERVISOR_TICKS;
 	m_promotionDue = false;
