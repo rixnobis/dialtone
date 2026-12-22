@@ -133,16 +133,55 @@ void BookScene::teardown(TearDownReason reason) {
 }
 
 void BookScene::CreateDesk(void) {
-	Place("desk", "MODELS/DESK.MB", {0, 0, 0});
-	Place("phone", "MODELS/PHONE.MB", {0, 0, 0});
-	Place("lineboard", "MODELS/LINEBOARD.MB", {0, 0, 0});
-	Place("mug", "MODELS/MUG.MB", {0, 0, 0});
+	m_furniture[0] = Place("desk", "MODELS/DESK.MB", {0, 0, 0});
+	m_furniture[1] = Place("phone", "MODELS/PHONE.MB", {0, 0, 0});
+	m_furniture[2] = Place("lineboard", "MODELS/LINEBOARD.MB", {0, 0, 0});
+	m_furniture[3] = Place("mug", "MODELS/MUG.MB", {0, 0, 0});
 	m_handset = Place("handset", "MODELS/HANDSET.MB", desk::HANDSET);
 	for (uint8_t i = 0; i < KEY_COUNT; i++) {
 		eastl::fixed_string<char, 8> name;
 		name.sprintf("key%u", i);
 		m_keys[i] = Place(name.c_str(), c_keyMeshes[0], desk::KEYS[i]);
 	}
+}
+
+// out of the way is behind the camera, where the renderer skips an object without looking at its faces
+static constexpr psyqo::Vec3 c_away = {0.0_ws, 0.0_ws, -6.0_ws};
+
+static void Show(GameObject* object, const psyqo::Vec3& home, bool shown) {
+	if (object) {
+		object->SetPosition(shown ? home : c_away);
+	}
+}
+
+void BookScene::ShowStill(bool shown) {
+	for (auto* object : m_furniture) {
+		Show(object, {0, 0, 0}, shown);
+	}
+	Show(m_autobox, {0, 0, 0}, shown);
+	for (uint8_t i = 0; i < BOOK_COUNT; i++) {
+		psyqo::Vec3 stack = desk::BOOK_STACK, done = desk::BOOK_DONE;
+		stack.y -= desk::BOOK_HEIGHT * int32_t(i);
+		done.y -= desk::BOOK_HEIGHT * int32_t(i);
+		Show(m_stack[i], stack, shown);
+		Show(m_done[i], done, shown);
+	}
+}
+
+void BookScene::ShowMoving(bool shown) {
+	for (uint8_t i = 0; i < KEY_COUNT; i++) {
+		Show(m_keys[i], desk::KEYS[i], shown);
+	}
+	for (uint8_t i = 0; i < BOOK_MAX_LINES; i++) {
+		Show(m_lamps[i], desk::LINE_LAMPS[i], shown);
+	}
+	Show(m_lampAuto, desk::AUTOBOX_LAMP, shown);
+	psyqo::Vec3 handset = desk::HANDSET;
+	if (m_handsetUp) {
+		handset.y -= HANDSET_LIFT;
+		handset.z -= HANDSET_LIFT;
+	}
+	Show(m_handset, handset, shown);
 }
 
 void BookScene::UpdateDesk(void) {
@@ -221,6 +260,7 @@ void BookScene::UpdateDesk(void) {
 		Remove(m_autobox);
 		Remove(m_lampAuto);
 	}
+	m_stillSet = 0x8000 | (m_autobox ? 0x100 : 0) | done << 4 | left;
 	SetMeshIfChanged(m_lampAuto, m_lampAutoMesh, m_sim.AutodialerWorking() && (m_flashTimer & 4) ? 1 : 0,
 					 c_lampMeshes);
 }
@@ -1521,10 +1561,26 @@ void BookScene::frame() {
 	bool page = m_intro || m_menu || m_promo || m_shop || m_noteScene;
 	uint8_t want = m_noteScene ? 26 : page ? 44 : 128, step = 6 * deltaTime;
 	m_light = m_light < want ? eastl::min<int>(want, m_light + step) : eastl::max<int>(want, m_light - step);
-	Lighting::instance().SetAmbientColour({.r = m_light, .g = m_light, .b = m_light});
 
 	UpdateDesk();
+	// something still has come or gone: this frame draws the still things alone, in full light, and keeps
+	// the picture
+	bool capture = m_stillSet != m_backdropOf;
+	uint8_t light = capture ? 128 : m_light;
+	Lighting::instance().SetAmbientColour({.r = light, .g = light, .b = light});
+	if (capture) {
+		ShowStill(true);
+		ShowMoving(false);
+	} else {
+		m_backdrop.Insert(m_light);
+	}
 	renderer.Render(deltaTime);
+	if (capture) {
+		m_backdrop.Capture(m_light);
+		ShowStill(false);
+		ShowMoving(true);
+		m_backdropOf = m_stillSet;
+	}
 #if DIALTONE_DEMO == 2
 	return; // the desk alone, to time it
 #endif
