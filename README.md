@@ -45,6 +45,9 @@ python3 -I tools/pack_voices.py ../dialtone-assets     # writes assets/VOICE/
 ./tools/make_assets.sh                                 # or just the make_image.py line in it
 ```
 
+`assets/VOICE` is not tracked. After pulling either repository, pack again: a pack made for another
+version of the game is refused at boot and the callers stay silent.
+
 For a disc, `python3 -I tools/make_toc.py > toc-full.json` and give `authoring` that file instead
 of `toc.json`. The stream files must stay uncompressed, which needs an `authoring` from pcsx-redux
 ff24ce773 or later (it honours `"compress": false`). Without `assets/VOICE` everything builds and
