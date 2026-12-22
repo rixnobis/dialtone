@@ -218,6 +218,7 @@ static Game Play(uint32_t seed, const Arm* arms[CATEGORY_COUNT], uint32_t spacin
 			step++;
 			game.transfers[floor]++;
 			digits = 0;
+			g_handBook = g_handEntry = -1;
 			nextCall = now + 10 * TPS; // reading the page
 			continue;
 		}
@@ -235,6 +236,7 @@ static Game Play(uint32_t seed, const Arm* arms[CATEGORY_COUNT], uint32_t spacin
 			floorAt = now;
 			step = 0;
 			digits = 0;
+			g_handBook = g_handEntry = -1;
 			nextCall = now + 10 * TPS;
 		}
 	}
