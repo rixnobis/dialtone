@@ -1723,12 +1723,14 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 		snprintf(text, sizeof(text), "Quota %d/%d", eastl::min<uint32_t>(m_sim.QuotaDone(), m_sim.Quota()), m_sim.Quota());
 		ui::Text(ui::Font::LABEL, text, 16, 36, c_white);
 	}
-	if (!(m_bannerTimer && !m_panel) && !said && m_sim.EndState() == 0 && m_sim.FloorCalled() &&
-		m_sim.Earned() < m_sim.Target()) {
+	bool earnings = !(m_bannerTimer && !m_panel) && !said && m_sim.EndState() == 0 && m_sim.FloorCalled() &&
+					m_sim.Earned() < m_sim.Target();
+	if (earnings) {
 		// every number called: what is left of the floor is money. What the caller says goes in the same place
 		snprintf(text, sizeof(text), "$%s of $%s", AmountText(m_sim.Earned()).text, AmountText(m_sim.Target()).text);
 		ui::Text(ui::Font::LABEL, text, 16, m_sim.Quota() ? 53 : 36, c_white);
-	} else if (owes && m_panel && !said) {
+	}
+	if (owes && m_panel && !said && !(earnings && m_sim.Quota())) {
 		// the open page covers its place beside the cash
 		ui::Text(ui::Font::LABEL, debt, 16, 53, c_amber);
 	}
