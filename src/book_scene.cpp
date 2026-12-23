@@ -71,7 +71,11 @@ void BookScene::start(StartReason reason) {
 	g_voiceLines.Seed(seed ^ 0x2433);
 	m_sim.Init(&g_madnightEngine.m_rand, this, seed);
 
+#ifdef DIALTONE_DEMO
+	auto status = SaveSlot::Status::NoCard; // whatever card is in the console is somebody's: not read, not written
+#else
 	auto status = m_save.Load(m_sim, m_playSeconds);
+#endif
 	switch (status) {
 		case SaveSlot::Status::Loaded:
 			Toast(240, "Welcome back. The book is open.");
@@ -368,8 +372,11 @@ void BookScene::Banner(uint16_t ticks, psyqo::Color colour, const char* top, con
 }
 
 void BookScene::SaveNow(void) {
-	m_save.Save(m_sim, m_playSeconds);
 	m_savePending = false;
+#ifdef DIALTONE_DEMO
+	return;
+#endif
+	m_save.Save(m_sim, m_playSeconds);
 	m_lastSaveAt = m_playSeconds;
 	printf("DIALTONE: save started played=%ds\n", m_playSeconds);
 }
@@ -1699,11 +1706,11 @@ void BookScene::DrawTarget(int16_t x, int16_t y, uint32_t deltaTime) {
 		m_goalStage = stage;
 	}
 	psyqo::Color fill = !full					  ? psyqo::Color{.r = 44, .g = 124, .b = 66}
-						: ready && (m_flashTimer & 32) ? psyqo::Color{.r = 124, .g = 78, .b = 16}
-													  : psyqo::Color{.r = 176, .g = 112, .b = 24};
+						: ready && (m_flashTimer & 32) ? psyqo::Color{.r = 92, .g = 56, .b = 8}
+													  : psyqo::Color{.r = 140, .g = 82, .b = 12};
 	if (m_goalFlash) {
 		m_goalFlash = m_goalFlash > deltaTime ? m_goalFlash - deltaTime : 0;
-		fill = (m_goalFlash & 8) ? psyqo::Color{.r = 250, .g = 214, .b = 110} : fill;
+		fill = (m_goalFlash & 8) ? psyqo::Color{.r = 216, .g = 148, .b = 32} : fill;
 	}
 	ui::Rect(x, y, W, H, {.r = 12, .g = 12, .b = 14});
 	ui::Rect(x + 1, y + 1, W - 2, H - 2, {.r = 52, .g = 50, .b = 54});
@@ -1719,7 +1726,7 @@ void BookScene::DrawTarget(int16_t x, int16_t y, uint32_t deltaTime) {
 	} else if (full && !m_sim.Debt().IsZero()) {
 		snprintf(text, sizeof(text), "$%s still owed", AmountText(m_sim.Debt()).text);
 	} else {
-		snprintf(text, sizeof(text), "$%s / $%s", AmountText(m_sim.Earned()).text, AmountText(m_sim.Target()).text);
+		snprintf(text, sizeof(text), "$%s " UI_SLASH " $%s", AmountText(m_sim.Earned()).text, AmountText(m_sim.Target()).text);
 	}
 	ui::Text(ui::Font::LABEL, text, x + W / 2, y - 1, c_white, ui::Align::CENTRE);
 }
@@ -1842,7 +1849,7 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 }
 
 #ifdef DIALTONE_DEMO
-// test builds: the game plays itself, for a console with nobody at the pad, and writes no saves
+// test builds: the game plays itself, for a console with nobody at the pad, and leaves the memory card alone
 // (DIALTONE_DEMO=2 draws the desk without the UI, to time it).
 // Each screen's frame cost goes to the log: vsyncs per frame times 100
 void BookScene::Demo(uint32_t deltaTime) {
