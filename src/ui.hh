@@ -31,6 +31,7 @@ enum class Tex : uint8_t { PAGE };
 #define UI_DUD "\x11"
 #define UI_BOSS "\x12"
 #define UI_ARROW "\x13"
+#define UI_SLASH "\x14"
 
 static constexpr psyqo::Color INK = {.r = 44, .g = 36, .b = 40};
 static constexpr psyqo::Color INK_FAINT = {.r = 140, .g = 118, .b = 90};
