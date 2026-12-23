@@ -6,9 +6,8 @@ An incremental PS1 game about cold calls. You are stuck at a desk making calls f
 that never says what it sells. It pays a little per call and more for a sale. Buy phone books and
 work through them number by number, buy lines and an autodialer that runs several calls at once,
 answer the corp when it rings about your quota, and when the residential books are done a note
-turns up from somebody higher up who wants out too. Then take the promotion: it pays standing for
-permanent perks and starts you again in small business. Residential and the first small business
-book are in; the rest of the story is being written.
+turns up from somebody higher up who wants out too. Transfer to a new desk to be paid in standing, which
+buys permanent perks, and get promoted to move up a floor. There are four floors and three endings.
 
 How to play, every upgrade and every number: [docs/phonebooks.md](docs/phonebooks.md). Where the story goes: [DESIGN.md](DESIGN.md).
 

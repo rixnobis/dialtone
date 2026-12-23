@@ -328,7 +328,7 @@ bool BookScene::NeedsBook(void) const {
 	return m_sim.BookDone(m_sim.FirstOwned()) && m_sim.ForSaleList(books);
 }
 
-// something in the category you could buy right now (the tab gets an asterisk)
+// something in the category you could buy right now (the tab gets a money sign)
 bool BookScene::ShopCategoryAffordable(uint8_t cat) const {
 	uint8_t books[BOOK_COUNT];
 	if (cat == 2) {
@@ -839,7 +839,7 @@ void BookScene::OnSold(uint8_t line) {
 		// only covers a closing line the hold could not start
 		g_voiceLines.CallEnded(line, l.byMachine ? 0 : WIN_JINGLE_FRAMES);
 	}
-	char top[40], bottom[40];
+	char top[40], bottom[48];
 	snprintf(bottom, sizeof(bottom), m_sim.Debt().IsZero() ? "They bought it: +$%s" : "They bought it: +$%s, half to the corp",
 			 AmountText(l.paid).text);
 	if (l.byMachine) {
@@ -944,7 +944,7 @@ bool BookScene::AnswerPhone(void) {
 			const auto& call = calls[m_sim.Category() % 3];
 			m_letRing = 0;
 			g_voiceLines.SpeakLine(Speaker::Supervisor, VoiceLines::SUP_PROMOTE, call.line);
-			Toast(420, UI_BOSS " %s", call.text);
+			Toast(420, "%s", call.text); // no icon: the longest fills the line
 			break;
 		}
 		default:
@@ -982,7 +982,7 @@ void BookScene::OnBookDone(uint8_t book) {
 }
 
 void BookScene::OnBookGiven(uint8_t book) {
-	char top[40], bottom[48];
+	char top[48], bottom[48];
 	snprintf(top, sizeof(top), "The corp advances you %s", BookSim::c_books[book].name);
 	snprintf(bottom, sizeof(bottom), "$%s back, from half of what you earn", AmountText(m_sim.BookPrice(book)).text);
 	Banner(300, c_amber, top, bottom);
@@ -1152,11 +1152,13 @@ static void Change(char* out, size_t size, const char* what, uint32_t now, uint3
 }
 
 static void ChangeText(char* out, size_t size, const char* what, const Amount& now, const Amount& then) {
-	const char* space = what[__builtin_strlen(what) - 1] == '$' ? "" : " ";
+	bool money = what[__builtin_strlen(what) - 1] == '$';
+	const char* space = money ? "" : " ";
 	if (now == then) {
 		snprintf(out, size, "%s%s%s", what, space, AmountText(now).text);
 	} else {
-		snprintf(out, size, "%s%s%s " UI_ARROW " %s", what, space, AmountText(now).text, AmountText(then).text);
+		snprintf(out, size, "%s%s%s " UI_ARROW " %s%s", what, space, AmountText(now).text, money ? "$" : "",
+				 AmountText(then).text);
 	}
 }
 
@@ -1168,7 +1170,7 @@ void BookScene::UpdateShop(uint32_t deltaTime) {
 	// centred by hand, a tab at a time. One with something you can pay for carries the money sign
 	Say(MID - 126, 42, c_white, Align::LEFT, UI_L1);
 	for (uint8_t c = 0; c < SHOP_CATS; c++) {
-		Say(MID - 72 + c * 72, 42, c == m_shopCat ? c_amber : c_grey, Align::CENTRE, "%s%s", c_catNames[c],
+		Say(MID - 75 + c * 75, 42, c == m_shopCat ? c_amber : c_grey, Align::CENTRE, "%s%s", c_catNames[c],
 			ShopCategoryAffordable(c) ? " $" : "");
 	}
 	Say(MID + 126, 42, c_white, Align::RIGHT, UI_R1);
@@ -1191,11 +1193,7 @@ void BookScene::UpdateShop(uint32_t deltaTime) {
 					snprintf(name, sizeof(name), "Another line");
 					break;
 				case 1:
-					if (m_sim.HasAutodialer()) {
-						snprintf(name, sizeof(name), "Autodialer");
-					} else {
-						snprintf(name, sizeof(name), "Autodialer");
-					}
+					snprintf(name, sizeof(name), "Autodialer");
 					break;
 				case 2:
 					snprintf(name, sizeof(name), "Faster motor");
@@ -1204,7 +1202,7 @@ void BookScene::UpdateShop(uint32_t deltaTime) {
 					snprintf(name, sizeof(name), "Bigger tray");
 					break;
 			}
-			why = i >= 2 && !m_sim.HasAutodialer() ? "needs the autodialer"
+			why = i >= 2 && !m_sim.HasAutodialer() ? "autodialer first"
 				  : price.IsZero()				   ? "all bought"
 				  : m_sim.ShopNeedsLine(i)		   ? "needs a second line"
 				  : m_sim.ShopLocked(i)			   ? "after a promotion"
@@ -1291,18 +1289,19 @@ void BookScene::UpdateMenu(void) {
 	Say(LEFT, 118, c_white, Align::LEFT, "%d calls", m_sim.Calls());
 	Say(MID, 118, c_white, Align::CENTRE, "%d sales", m_sim.Connects());
 	Say(RIGHT, 118, c_white, Align::RIGHT, "%d dead", m_sim.DudCalls());
-	Say(LEFT, 135, c_white, Align::LEFT, "$%s of $%s made", AmountText(m_sim.Earned()).text,
+	bool owes = !m_sim.Debt().IsZero();
+	Say(LEFT, 135, c_white, Align::LEFT, owes ? "$%s of $%s" : "$%s of $%s made", AmountText(m_sim.Earned()).text,
 		AmountText(m_sim.Target()).text);
-	if (m_sim.Debt().IsZero()) {
+	if (!owes) {
 		Say(RIGHT, 135, c_white, Align::RIGHT, "%d h %02d min", m_playSeconds / 3600, m_playSeconds / 60 % 60);
 	} else {
 		Say(RIGHT, 135, c_amber, Align::RIGHT, "you owe $%s", AmountText(m_sim.Debt()).text);
 	}
 	// what a transfer pays now, and never a word about whether now is the time
 	if (m_sim.CanTransfer()) {
-		Say(LEFT, 152, c_white, Align::LEFT, UI_SELECT " Transfer: +%s", AmountText(m_sim.TransferStanding()).text);
+		Say(LEFT, 152, c_white, Align::LEFT, UI_SELECT " Transfer +%s", AmountText(m_sim.TransferStanding()).text);
 	} else {
-		Say(LEFT, 152, c_grey, Align::LEFT, "Transfer: after a book");
+		Say(LEFT, 152, c_grey, Align::LEFT, m_sim.BooksDoneIn(category) ? "Transfer +0" : "Transfer: after a book");
 	}
 	if (!m_sim.Standing().IsZero()) {
 		Say(RIGHT, 152, c_white, Align::RIGHT, "standing %s", AmountText(m_sim.Standing()).text);
@@ -1390,11 +1389,11 @@ void BookScene::UpdatePromo(void) {
 			Say(MID, 188, c_white, Align::CENTRE, "%s", what);
 			break;
 		case BookSim::PERK_CLOSER:
-			ChangeText(what, sizeof(what), "Sales pay on top of that, times", Amount(1).Doubled(level), Amount(1).Doubled(next));
+			ChangeText(what, sizeof(what), "Sales pay on top, times", Amount(1).Doubled(level), Amount(1).Doubled(next));
 			Say(MID, 188, c_white, Align::CENTRE, "%s", what);
 			break;
 		case BookSim::PERK_HEAD_START:
-			ChangeText(what, sizeof(what), "Cash on a new desk here: $", m_sim.HeadStart(level), m_sim.HeadStart(next));
+			ChangeText(what, sizeof(what), "Cash on a new desk: $", m_sim.HeadStart(level), m_sim.HeadStart(next));
 			Say(MID, 188, c_white, Align::CENTRE, "%s", what);
 			break;
 		case BookSim::PERK_LINE:
@@ -1703,9 +1702,11 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 
 	snprintf(text, sizeof(text), "$%s", AmountText(m_shownCash).text);
 	int16_t beside = ui::Text(ui::Font::CASH, text, 16, 10, c_white);
-	if (!m_sim.Debt().IsZero()) {
-		snprintf(text, sizeof(text), "you owe $%s", AmountText(m_sim.Debt()).text);
-		ui::Text(ui::Font::LABEL, text, beside + 8, 14, c_amber);
+	bool owes = !m_sim.Debt().IsZero();
+	char debt[24];
+	snprintf(debt, sizeof(debt), "you owe $%s", AmountText(m_sim.Debt()).text);
+	if (owes && !m_panel) {
+		ui::Text(ui::Font::LABEL, debt, beside + 8, 14, c_amber);
 	}
 	if (m_bannerTimer && !m_panel) {
 		// the news runs across this corner
@@ -1722,10 +1723,14 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 		snprintf(text, sizeof(text), "Quota %d/%d", eastl::min<uint32_t>(m_sim.QuotaDone(), m_sim.Quota()), m_sim.Quota());
 		ui::Text(ui::Font::LABEL, text, 16, 36, c_white);
 	}
-	if (!(m_bannerTimer && !m_panel) && m_sim.EndState() == 0 && m_sim.FloorCalled() && m_sim.Earned() < m_sim.Target()) {
-		// every number called: what is left of the floor is money
+	if (!(m_bannerTimer && !m_panel) && !said && m_sim.EndState() == 0 && m_sim.FloorCalled() &&
+		m_sim.Earned() < m_sim.Target()) {
+		// every number called: what is left of the floor is money. What the caller says goes in the same place
 		snprintf(text, sizeof(text), "$%s of $%s", AmountText(m_sim.Earned()).text, AmountText(m_sim.Target()).text);
 		ui::Text(ui::Font::LABEL, text, 16, m_sim.Quota() ? 53 : 36, c_white);
+	} else if (owes && m_panel && !said) {
+		// the open page covers its place beside the cash
+		ui::Text(ui::Font::LABEL, debt, 16, 53, c_amber);
 	}
 
 	if (m_panel) {

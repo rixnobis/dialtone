@@ -141,7 +141,7 @@ class BookScene final : public DeskScene, public BookListener {
 	char m_toast[48] = {0};
 	uint16_t m_bannerTimer = 0;
 	psyqo::Color m_bannerColour;
-	char m_banner[2][40] = {{0}};
+	char m_banner[2][48] = {{0}};
 	Amount m_shownCash;
 	bool m_wasPaused = false;
 	uint8_t m_ringLine = 0;	 // what the supervisor opens with, picked when he starts to ring
