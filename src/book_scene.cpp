@@ -1769,7 +1769,10 @@ void BookScene::DrawHud(uint32_t deltaTime) {
 		ui::Text(ui::Font::LABEL, debt, beside + 8, 10, c_amber);
 	}
 	if (m_sim.EndState() == 1) {
-		m_goalStage = 2; // the news has said it, with the number
+		if (m_goalStage < 2) {
+			m_tones.Goal();
+		}
+		m_goalStage = 2;
 		char number[8];
 		m_sim.EndNumber(number);
 		FormatNumber(text, number, BOOK_NUMBER_LENGTH);

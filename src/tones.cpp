@@ -84,12 +84,13 @@ bool Tones::Ringing(void) const {
 
 void Tones::Hush(void) {
 	Stop(0xff);
+	m_goalNext |= m_goal && m_winTimer; // cut off, it plays when the game goes on
 	m_digitTimer = m_winTimer = 0;
-	m_goalNext = false;
 	m_hushed = true;
 }
 
 void Tones::Win(void) {
+	m_goalNext |= m_goal && m_winTimer;
 	m_winStep = 0;
 	m_winTimer = 1;
 	m_goal = false;
@@ -163,6 +164,10 @@ void Tones::Tick(uint32_t ticks) {
 		}
 		m_hushed = false;
 
+		if (m_goalNext && !m_winTimer) {
+			m_goalNext = false;
+			Goal();
+		}
 		if (m_winTimer && --m_winTimer == 0) {
 			static constexpr uint16_t win[] = {523, 659, 784, 1047, 0}, goal[] = {392, 392, 587, 784, 0};
 			uint16_t note = (m_goal ? goal : win)[m_winStep++];
@@ -172,10 +177,6 @@ void Tones::Tick(uint32_t ticks) {
 				m_winTimer = m_winStep == 4 ? (m_goal ? 60 : 30) : m_goal ? 14 : 9;
 			} else {
 				Stop(0b11 << 6);
-				if (m_goalNext) {
-					m_goalNext = false;
-					Goal();
-				}
 			}
 		}
 	}
