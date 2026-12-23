@@ -55,11 +55,12 @@ class BookScene final : public DeskScene, public BookListener {
 	void MovePanel(int8_t step);
 	void JumpToUncalled(void);
 	void UpdateShop(uint32_t deltaTime);
-	void UpdateMenu(void);
+	void UpdateMenu(uint32_t deltaTime);
 	void UpdatePromo(void);
 	void UpdateNoteScene(void);
 	void StopTones(void);
 	void DrawReadout(void);
+	void DrawTarget(int16_t x, int16_t y, uint32_t deltaTime);
 	void DrawHud(uint32_t deltaTime);
 	void DrawPage(void);
 	void DrawIntro(void);
@@ -140,6 +141,8 @@ class BookScene final : public DeskScene, public BookListener {
 	uint8_t m_light = 128; // the office lights, down behind a page of text
 	char m_toast[48] = {0};
 	uint16_t m_bannerTimer = 0;
+	uint8_t m_goalStage = 0xff; // what the target bar last showed: 0 filling, 1 full, 2 promotion ready
+	uint16_t m_goalFlash = 0;
 	psyqo::Color m_bannerColour;
 	char m_banner[2][48] = {{0}};
 	Amount m_shownCash;

@@ -19,6 +19,7 @@ class Tones final {
 	void Digit(char digit);
 	void Line(uint8_t line, Cue cue);
 	void Win(void);
+	void Goal(void); // the bar filled, or a promotion came up; waits for the end of a win
 	// the game stops ticking: nothing may be left sounding. A cadence goes on where it was
 	void Hush(void);
 	bool Ringing(void) const; // a ringback or the corp bell is going on either line
@@ -36,6 +37,7 @@ class Tones final {
 	uint16_t m_digitTimer = 0;
 	Voice m_lines[2];
 	uint8_t m_winStep = 0;
+	bool m_goal = false, m_goalNext = false; // the jingle playing is the goal's; it comes next
 	uint16_t m_winTimer = 0;
 	bool m_ready = false;
 	bool m_hushed = false;

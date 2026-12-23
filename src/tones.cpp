@@ -85,12 +85,23 @@ bool Tones::Ringing(void) const {
 void Tones::Hush(void) {
 	Stop(0xff);
 	m_digitTimer = m_winTimer = 0;
+	m_goalNext = false;
 	m_hushed = true;
 }
 
 void Tones::Win(void) {
 	m_winStep = 0;
 	m_winTimer = 1;
+	m_goal = false;
+}
+
+void Tones::Goal(void) {
+	if (m_winTimer) {
+		m_goalNext = true;
+		return;
+	}
+	Win();
+	m_goal = true;
 }
 
 void Tones::TickLine(uint8_t line) {
@@ -153,14 +164,18 @@ void Tones::Tick(uint32_t ticks) {
 		m_hushed = false;
 
 		if (m_winTimer && --m_winTimer == 0) {
-			static constexpr uint16_t notes[] = {523, 659, 784, 1047, 0};
-			uint16_t note = notes[m_winStep++];
+			static constexpr uint16_t win[] = {523, 659, 784, 1047, 0}, goal[] = {392, 392, 587, 784, 0};
+			uint16_t note = (m_goal ? goal : win)[m_winStep++];
 			if (note) {
 				Play(6, note, VOLUME_KEYPAD);
 				Play(7, note / 2, VOLUME_KEYPAD / 2);
-				m_winTimer = m_winStep == 4 ? 30 : 9;
+				m_winTimer = m_winStep == 4 ? (m_goal ? 60 : 30) : m_goal ? 14 : 9;
 			} else {
 				Stop(0b11 << 6);
+				if (m_goalNext) {
+					m_goalNext = false;
+					Goal();
+				}
 			}
 		}
 	}

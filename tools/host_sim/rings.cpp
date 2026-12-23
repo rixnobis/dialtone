@@ -315,6 +315,53 @@ static void Transferred(int seed) {
 }
 
 // forceh's other save, the game finished in v3-pre8: the last number still to call, then a new game
+// everything supplies sells does something the moment it is bought. Lines and levels come in turn, so a new
+// line may be the room a level was waiting for
+static void Supplies(int floor, int seed) {
+	static BookSim sim;
+	sim = BookSim();
+	Rand rand;
+	rand.seed(seed);
+	Phone phone;
+	phone.sim = &sim;
+	sim.Init(&rand, &phone, seed);
+	if (floor) {
+		sim.DebugSmallBusiness(1, 1, floor);
+	}
+	int levels = floor ? BookSim::AUTO_MAX : BookSim::AUTO_RESIDENTIAL_MAX;
+	if (seed % 2) {
+		// levels a save from before bought without a line for them
+		BookSave save;
+		sim.Save(save);
+		save.autoLevel = 4;
+		save.lines = 2;
+		sim.Load(save);
+		Check(sim.AutoLevel() == 4 && sim.AutoLines() == 1, "an old save lost its autodialer levels", floor, seed);
+	}
+	sim.DebugCash(Amount::Of(1, 20));
+	for (int i = 0; i < 400; i++) {
+		uint8_t item = (rand.rand() >> 16) % BookSim::SHOP_ENTRIES; // its low bits only count 0, 1, 2, 3
+		int calls = sim.AutoLines(), digit = sim.AutodialDigitTicks(), list = sim.QueueCapacity();
+		bool waiting = sim.ShopNeedsLine(1);
+		Amount cash = sim.Cash();
+		if (!sim.Buy(item)) {
+			Check(sim.Cash() == cash, "supplies kept money for nothing", floor, seed);
+			continue;
+		}
+		bool does = item == 0	? sim.AutoLines() > calls || (waiting && !sim.ShopNeedsLine(1) && !sim.ShopLocked(1))
+					: item == 1 ? sim.AutoLines() > calls
+					: item == 2 ? sim.AutodialDigitTicks() < digit
+								: sim.QueueCapacity() > list;
+		Check(does, item == 0	? "a line was sold that nothing uses"
+					: item == 1 ? "an autodialer level was sold with no line for it"
+								: "a motor or a tray did nothing",
+			  floor, seed);
+	}
+	Check(sim.AutoLines() == levels && sim.Lines() == levels + 1 && sim.Motor() == BookSim::MAX_MOTOR &&
+			  sim.Tray() == BookSim::MAX_TRAY,
+		  "supplies stopped selling something", floor, seed);
+}
+
 static void FinishedSave(int seed) {
 	static BookSim sim;
 	sim = BookSim();
@@ -379,6 +426,9 @@ int main(void) {
 		FinishedSave(seed);
 		OwedSave(seed);
 		Transferred(seed);
+		for (int floor = 0; floor < 4; floor++) {
+			Supplies(floor, seed);
+		}
 	}
 	fprintf(g_out, "%d failures\n", g_failures);
 	return g_failures != 0;

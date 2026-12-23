@@ -143,8 +143,7 @@ static void Shop(BookSim& sim) {
 		}
 		for (uint8_t item : order) {
 			Amount price = sim.ShopPrice(item);
-			bool useless = item == 1 && sim.AutoLinesAt(sim.AutoLevel() + 1) == sim.AutoLines();
-			if (!price.IsZero() && !useless && sim.Cash() >= price + next && sim.Buy(item)) {
+			if (!price.IsZero() && sim.Cash() >= price + next && sim.Buy(item)) {
 				again = true;
 				break;
 			}

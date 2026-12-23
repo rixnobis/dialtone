@@ -34,8 +34,11 @@ The desk shows most of it. The number you dial is on the phone's own display, th
 lamp for each of your lines, and the autodialer has a readout of its own. Written over it are only:
 
 - top left, your cash, and what you owe beside it if the corp advanced you a book;
-- under that, the quota as `Quota 5/8`, or "Promotion ready" once it is. When every number on the floor
-  has been called and the money is still short, `$310 of $700` is there too;
+- under that, a bar with what this desk has earned of what the floor wants, `$310 / $700`. It stays with the
+  book, supplies and the office open, and a new desk starts it empty. Once it is full it says what else is
+  missing, `12 numbers left` or `$27 still owed`, and when nothing is, "Promotion ready". It flashes and plays a few
+  notes when it fills up and when the promotion is there;
+- under the bar, the quota as `Quota 5/8`;
 - over the phone, what the call came to;
 - at the foot of the screen, one line at a time: your phone ringing, news, the supervisor, or the keys.
 
@@ -105,7 +108,8 @@ are generated from a seed picked on a new game and kept in the save.
 ## Lines
 
 You start with one line. Supplies sells more, up to ten, at $18 for the second on the ground floor and twice
-the price for each one after. Everything costs more on the floors above. A line board on the desk has a lamp
+the price for each one after. Your hand uses one line at a time and the autodialer the others, so the third is
+for sale once you have an autodialer, the fourth at its level 2, and so on. Everything costs more on the floors above. A line board on the desk has a lamp
 per line you own, lit while it is on a call. Your handset takes the first free line; with every
 line busy the keypad gets "every line is busy".
 
