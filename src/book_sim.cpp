@@ -1327,7 +1327,7 @@ void BookSim::CheckRescue(void) {
 	}
 	m_owned |= 1u << cheapest;
 	m_debt += BookPrice(cheapest);
-	SetCorp("Take %s. You owe us $%s.", c_books[cheapest].name, AmountText(m_debt).text);
+	SetCorp("Take this one. You owe us $%s.", AmountText(m_debt).text);
 	printf("DIALTONE: corp advanced book %d %s cash=%s price=%s debt=%s\n", cheapest + 1, c_books[cheapest].name,
 		   AmountText(m_cash).text, AmountText(BookPrice(cheapest)).text, AmountText(m_debt).text);
 	m_listener->OnBookGiven(cheapest);

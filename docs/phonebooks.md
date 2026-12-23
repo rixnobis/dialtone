@@ -26,14 +26,21 @@ business and the executives, with the ending on the top floor.
 | Square, held 1 s | empty the autodialer's list (book open) |
 | Select | supplies, in three tabs: lines, the autodialer and its parts, phone books |
 | L1 / R1 (supplies open) | switch tab |
-| START | the office: your stats, the books, the categories, the promotion; X there shows the how-to-play card |
+| START | the office: the floor's books and target, transfer, promotion, musak, the how-to-play card |
 
 ## The screen
 
-Four rows, always: your cash with the book you are working and how many of its numbers you have
-called, the corp line in quotes, your quota and how many of your lines are busy (plus the
-autodialer's list once you own one), and at the bottom the number on your handset. The book, the
-shop and the office are panels you open when you want them.
+The desk shows most of it. The number you dial is on the phone's own display, the line board has a
+lamp for each of your lines, and the autodialer has a readout of its own. Written over it are only:
+
+- top left, your cash, and what you owe beside it if the corp advanced you a book;
+- under that, the quota as `Quota 5/8`, or "Promotion ready" once it is. When every number on the floor
+  has been called and the money is still short, `$310 of $700` is there too;
+- over the phone, what the call came to;
+- at the foot of the screen, one line at a time: your phone ringing, news, the supervisor, or the keys.
+
+The book is a page you can leave open while you dial. Supplies, the office, a promotion and a transfer
+take the whole screen.
 
 ## Calling
 
@@ -43,23 +50,23 @@ happens:
 
 | Outcome | How often | Holds the line | Pays | The book marks it |
 | --- | --- | --- | --- | --- |
-| not in service | the book's dud chance, fixed per number | a moment | nothing | `dud` |
-| they listen and buy | about a third of the pick-ups | the whole pitch, 4 s | fee + bonus | `SALE` |
-| they listen, then "no thanks" | the other two thirds | 2.5 s | fee | `no sale` |
-| no answer (two rings, 8 s) | half of the rest | 8 s | fee | `n/a` |
-| hello, not interested, click | the other half | under a second | fee | `hung` |
+| not in service | the book's dud chance, fixed per number | a moment | nothing | a cross |
+| they listen and buy | about a third of the pick-ups | the whole pitch, 4 s | fee + bonus | a `$` |
+| they listen, then "no thanks" | the other two thirds | 2.5 s | fee | a dash |
+| no answer (two rings, 8 s) | half of the rest | 8 s | fee | a dash |
+| hello, not interested, click | the other half | under a second | fee | a dash |
 
 A phone that picks up does so after the first ring (2.2 to 3.7 s), a little later if the caller's
-voice is still loading off the CD. While somebody is listening you cannot tell a sale from a waste of time: the handset row says
-"they're listening..." either way. A dud answers with the fast busy tone, which stops after a
+voice is still loading off the CD. While somebody is listening you cannot tell a sale from a waste of time: the phone says
+"Go on..." either way. A dud answers with the fast busy tone, which stops after a
 second and a half or as soon as you dial the next digit. A dud stays a dud. Somebody who already
-bought hangs up on you every time after, so a `SALE` number only pays the fee again; a `no sale`
-number is worth calling again. A number that is in no book of yours is not in service. You can
+bought hangs up on you every time after, so a number that was sold to only pays the fee again; any other
+one may still buy. A number that is in no book of yours is not in service. You can
 hang up (L2) at any time, but a call you hang up on pays nothing.
 
 R2 (when the corp is not ringing) opens the book at the next number nobody has called, from the
 cursor on, then in your other books. It skips the numbers on the autodialer's list unless nothing
-else is left. The book's bottom line takes turns between its keys.
+else is left.
 
 ![A sale](img/books-sale.png)
 
@@ -67,9 +74,9 @@ else is left. The book's bottom line takes turns between its keys.
 
 Every number in a book has to be called once (any outcome) to finish it. Books are bought in
 supplies (Select). Supplies has three tabs, switched with L1/R1: Lines, Autodialer (the dialer and
-its parts) and Books. A tab with something you can afford right now carries an asterisk, so you can
+its parts) and Books. A tab with something you can afford right now carries a `$`, so you can
 see that books are for sale. The Books tab lists each book for sale on its own row; the one under
-the cursor shows only how many numbers it has and "up to N% duds". Its pick-up chance and what a
+the cursor shows only how many numbers it has and up to how many are dead. Its pick-up chance and what a
 call and a sale pay you find out by dialing. A category's first book is handed to you. Finishing books puts more
 of them up for sale, so after Elm Street you choose between two. If every number in the books you own has been called and
 you cannot afford the cheapest book for sale, nothing could ever pay for it, so the corp advances you that
@@ -89,8 +96,8 @@ A number you call again pays a quarter of what it would have.
 
 About a third of the pick-ups buy (34% residential, 36% small business; the rest are `no sale`).
 Your books stand on the desk, the finished ones on a grey pile behind. When the book you are
-working is finished the panel turns to another of yours still to finish; when there is none, the
-banner says to buy the next one. L1/R1 past the end of a book turns to your next book. The numbers
+working is finished it opens on another of yours still to finish; when there is none, the
+screen says to buy the next one. L1/R1 past the end of a book turns to your next book. The numbers
 are generated from a seed picked on a new game and kept in the save.
 
 ![Two books for sale after Elm Street](img/books-shop.png)
@@ -104,14 +111,14 @@ line busy the keypad gets "every line is busy".
 
 ## The autodialer starts out bad, on purpose
 
-$15 in supplies, once you own a second line (with one line it has nothing to dial on, and the Autodialer tab says `needs a 2nd line`). It sits on the desk in its own box with a red readout, like an alarm clock: the top
+$15 in supplies, once you own a second line (with one line it has nothing to dial on, and the Autodialer tab says `needs a second line`). It sits on the desk in its own box with a red readout, like an alarm clock: the top
 row is the number it is dialing, digit by digit (`READY` between calls, `NO LIST` with nothing to
 dial), the bottom row is `L` calls going / calls it may run, and `Q` how many numbers are on its
 list. Its lamp blinks while it has a call going. The phone's keypad lights only for your own
 presses; you hear the tones of one of its calls, the one on the readout.
 
 It knows nothing of the phone book: you give it a list. With the book open, Square puts the number
-under the cursor on its list (a `*` beside it), or takes it off. It works down the list, duds and all, and
+under the cursor on its list (a red tick in the margin), or takes it off. It works down the list, duds and all, and
 a number leaves the list once it has been called. When no number of yours is left uncalled they stay on it, and it
 goes round and round for a quarter of the pay. It never takes the line your handset is on.
 
@@ -136,7 +143,7 @@ bonus as a call you make yourself.
 ## The corp calls you
 
 About a minute in, and then every 3 to 4 minutes, the corp line rings (the lamps flash, the
-bottom row says who it is). R2 answers it. Your phone never rings during a call of your own, only once you have
+foot of the screen says who it is). R2 answers it. Your phone never rings during a call of your own, only once you have
 hung up and nobody is still being heard; until you answer or it stops, the keypad does not dial. The first call sets a quota of 8 calls per line you own before the
 next one. Each quota you meet raises it by 2 calls per line (up to 14 per line), each one you miss
 lowers it by 2 again. When it calls again:
@@ -154,18 +161,21 @@ Between calls the corp line says something motivational every 25 seconds or so.
 
 ## The office
 
-START: calls made, sales, duds, money earned, play time, the books of your category (yours with
-their progress, for sale with their price, or how many must be done first), the other categories,
-your standing, and the memory card. X there shows the how-to-play card again, or, once a promotion
-is on offer, takes you to it (Square then shows the card).
+START: the floor's books (yours with their progress, for sale with their price, or how many must be done
+first), calls, sales and dead numbers, what this desk has earned of what the floor wants, play time or what
+you owe, what a transfer pays now, your standing, and the memory card. Select takes you to the transfer and,
+once a promotion is on offer, X to the promotion. Triangle turns the musak off and Square shows the how-to-play
+card again.
+
+![The office](img/books-office.png)
 
 ## The note
 
 When every number in the four residential books has been called, a sticky note turns up in the
-book. It reads like one more entry, in yellow at the end of Pine Ridge, and the banner says who left
+book, stuck under the last entry of Pine Ridge, and the news says who left
 it: somebody who saw your numbers and wants out too. Dial it by hand (the autodialer cannot read
-handwriting). A short call, then "to be continued", then back to the desk, and the office offers a
-promotion.
+handwriting). A short call, then "to be continued", then back to the desk. Once the
+money is made too, the office offers a promotion.
 
 ![The note in the book](img/books-note.png)
 
@@ -177,6 +187,10 @@ A **transfer** (Select in the office, once this desk has finished a book) keeps 
 new desk: the cash, the books, the lines and the autodialer are gone, and you are paid standing for what you have
 earned. The office shows how much, before you do it. The numbers are the same, and the dead ones stay crossed out.
 Standing buys perks, which are yours for good, and what you do not spend you keep.
+
+![A transfer](img/books-transfer.png)
+
+![Perks](img/books-perks.png)
 
 | Perk | A level does | Levels | First price | Then |
 | --- | --- | --- | --- | --- |
@@ -195,7 +209,7 @@ desk like a transfer does and pays nothing, but what you earned still counts for
 
 The first one puts you in small business with Main St Shops; Garage Row, Medical Plaza and
 Harbor Front are for sale as you finish books there. After each small business book the insider rings
-you, with a ring of two short bursts and "The woman from the note" on the bottom row. If you let it ring
+you, with a ring of two short bursts and "The woman from the note" at the foot of the screen. If you let it ring
 she tries again later. Each finished book also has a note of hers on its last page, with the number of an
 old desk: one of the numbers that clicked, and somebody answers it now. Once all four are done and the money is made the
 supervisor rings about a promotion, "Promotion ready" stays under your cash until you take it, and the
@@ -211,8 +225,6 @@ after it the office starts you again on the ground floor with your standing and 
 
 ![The promotion](img/books-promo.png)
 
-![Perks](img/books-perks.png)
-
 ## Saving
 
 The game saves to the memory card in slot 1 (DIALBOOK). A save from the first version of phone
@@ -223,8 +235,7 @@ corp call ends (answered or missed), when the note turns up and when its call is
 promotion, when you start at a new desk, and when you open the office with START (if the last save is
 at least 30 seconds old; the game is paused there). Outside the office a save also waits until your
 line is free and the shop and the book are shut. While it writes, the bottom of the screen says
-`SAVING to memory card - hands off` in red (in the office and on the promotion screens, a line there
-says so instead).
+`Saving to card 1. Hands off.` (the office and the promotion screens say it too).
 
 ## Numbers in one place
 
