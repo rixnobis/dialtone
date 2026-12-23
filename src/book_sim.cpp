@@ -1146,10 +1146,13 @@ uint32_t BookSim::AutomationPrice(uint32_t base) const {
 }
 
 bool BookSim::ShopLocked(uint8_t item) const {
-	return item == 1 && m_autoLevel >= AUTO_RESIDENTIAL_MAX && m_autoLevel < AUTO_MAX && m_category == 0;
+	bool level = m_autoLevel >= AUTO_RESIDENTIAL_MAX && m_autoLevel < AUTO_MAX && m_category == 0;
+	return level && (item == 1 || (item == 0 && m_lineCount > m_autoLevel));
 }
 
-bool BookSim::ShopNeedsLine(uint8_t item) const { return item == 1 && m_autoLevel == 0 && m_lineCount < 2; }
+bool BookSim::ShopNeedsLine(uint8_t item) const { return item == 1 && m_lineCount < m_autoLevel + 2; }
+
+bool BookSim::ShopNeedsLevel(uint8_t item) const { return item == 0 && m_lineCount >= m_autoLevel + 2; }
 
 Amount BookSim::ShopPrice(uint8_t item) const {
 	// the table's books pay about four times as much on every floor up, so the desk costs four times as much; and
@@ -1180,7 +1183,7 @@ uint32_t BookSim::ShopBasePrice(uint8_t item) const {
 
 bool BookSim::Buy(uint8_t item) {
 	Amount price = ShopPrice(item);
-	if (price.IsZero() || m_cash < price || ShopLocked(item) || ShopNeedsLine(item)) {
+	if (price.IsZero() || m_cash < price || ShopLocked(item) || ShopNeedsLine(item) || ShopNeedsLevel(item)) {
 		return false;
 	}
 	m_cash -= price;
@@ -1201,6 +1204,17 @@ bool BookSim::Buy(uint8_t item) {
 	printf("DIALTONE: bought item %d price=%s cash=%s lines=%d auto=%d (runs %d) motor=%d tray=%d\n", item,
 		   AmountText(price).text, AmountText(m_cash).text, m_lineCount, m_autoLevel, AutoLines(), m_motor, m_tray);
 	return true;
+}
+
+uint8_t BookSim::NumbersLeft(void) const {
+	uint8_t left = 0;
+	for (uint8_t b = 0; b < BOOK_COUNT; b++) {
+		if (c_books[b].category == m_category) {
+			left += c_books[b].entries - BookDialed(b);
+		}
+	}
+	// the ground floor's last one is on the note
+	return left ? left : FloorCalled() ? 0 : 1;
 }
 
 bool BookSim::FloorCalled(void) const {

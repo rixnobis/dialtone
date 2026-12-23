@@ -234,8 +234,11 @@ class BookSim final {
 	// the shop's fixed items
 	Amount ShopPrice(uint8_t item) const; // 0: nothing more to buy there
 	uint32_t ShopBasePrice(uint8_t item) const; // the ground floor's price
-	bool ShopLocked(uint8_t item) const;	// the next level needs a promotion
-	bool ShopNeedsLine(uint8_t item) const; // the first autodialer needs a second line to use
+	// nothing is for sale that would sit idle: an autodialer level needs a line to call on, and there is one hand,
+	// so a line past the second needs a level that will use it
+	bool ShopLocked(uint8_t item) const; // the next level needs a promotion, and so does a line only it could use
+	bool ShopNeedsLine(uint8_t item) const;
+	bool ShopNeedsLevel(uint8_t item) const;
 	bool Buy(uint8_t item);
 
 	// books
@@ -257,6 +260,7 @@ class BookSim final {
 	// promotion: the next floor, and nothing else
 	// one is offered when every book is called, the desk has earned the floor's target and nothing is owed
 	bool PromotionReady(void) const;
+	uint8_t NumbersLeft(void) const; // still to call on this floor before a promotion, bought or not
 	bool FloorCalled(void) const; // the books' half of it, and the note's on the ground floor
 	Amount Target(void) const;
 	void Promote(void);

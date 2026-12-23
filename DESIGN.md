@@ -171,7 +171,9 @@ the building again faster, or differently.
 - **The desk shows it if it can.** The number you dial is on the phone's display, busy lines are lamps on
   the line board, the autodialer has its own readout, and what has been called is crossed out in the book.
   Nothing on the desk is repeated as text over it.
-- **What is left:** your cash, the quota while there is one, and one line at the foot of the screen. That
+- **What is left:** your cash, a bar with what the desk has made of what the floor wants, the quota while there
+  is one, and one line at the foot of the screen. The bar is always there, on the open book, supplies and the
+  office too, and never shows cash. Full with something still missing, it says what. The foot of the screen
   line is your phone ringing, then who you are talking to, then news, then the supervisor for seven seconds,
   then the keys.
 - **Nothing is spent unseen.** News only counts its seconds while it is on screen: behind the open book or
@@ -182,7 +184,7 @@ the building again faster, or differently.
 - **No panels and no bands.** Text sits straight on the scene with a black outline, baked into the font. If
   it does not read somewhere, move it; do not put a box under it. A page of text (the office, supplies, a
   promotion, a phone scene) turns the office lights down instead.
-- **The book is an object**, so it is the one thing with a background: paper, ink, a highlighter on the
+- **The book is an object**, so it has a background, the one thing besides the bar that does: paper, ink, a highlighter on the
   number you are at, a line through the ones you called.
 - **Buttons are drawn, not named.** Icons are characters in the font (`src/ui.hh`).
 - Text stays within x 16-304 and y 10-228. One text size and one for the cash.
