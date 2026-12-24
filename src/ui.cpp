@@ -19,7 +19,7 @@ struct Place {
 // 16 free lines between the two framebuffers (y 240..255), at x 0
 static constexpr Place c_tex[] = {{"UI/PAGE.TIM", 320, 0, 240}};
 static constexpr Place c_fonts[] = {{"FONTS/TEXT.FNT", 832, 0, 241},
-									{"FONTS/CASH.FNT", 832, 16, 243},
+									{"FONTS/CASH.FNT", 832, 18, 243},
 									{"FONTS/LABEL.FNT", 832, 40, 244},
 									{"FONTS/TITLE.FNT", 768, 0, 250},
 									{"FONTS/ICON.FNT", 832, 84, 245}};

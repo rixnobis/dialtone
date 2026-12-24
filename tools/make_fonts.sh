@@ -24,3 +24,5 @@ for i in cross circle square triangle l1 r1 l2 r2 select start ring sold nosale 
 	ICONS="$ICONS --icon $CODE=build/icons/$i.png" CODE=$((CODE + 1))
 done
 $BAKE "$L" 13 --bpp 4 --chars 0x20 $ICONS -o assets/FONTS/ICON.FNT
+# a new bake can be taller: none may run into the next one in VRAM
+python3 -I tools/check_fonts.py
