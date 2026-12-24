@@ -12,6 +12,9 @@ static constexpr psyqo::Color c_amber = {.r = 255, .g = 176, .b = 32};
 void TitleScene::start(StartReason reason) {
 	Renderer::Instance().SetFogColour({.r = 12, .g = 10, .b = 18});
 	Renderer::Instance().StartScene();
+	// the title draws no objects. The engine never sets the camera itself, and a console's memory is not zeroed at boot:
+	// without this `Render` follows whatever was left there, and crashes
+	Renderer::Instance().SetActiveCamera(nullptr);
 	g_madnightEngine.m_input.setOnEvent([this](auto event) {
 		if (event.type != psyqo::AdvancedPad::Event::ButtonPressed || event.pad != psyqo::AdvancedPad::Pad::Pad1a) {
 			return;
