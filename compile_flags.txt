@@ -1,0 +1,10 @@
+-std=c++20
+-march=mips1
+-mabi=32
+-ffreestanding
+-fno-builtin
+-I.
+-Imadnight_engine/third_party/nugget
+-Imadnight_engine/third_party/nugget/third_party/EASTL/include
+-Imadnight_engine/third_party/nugget/third_party/EABase/include/Common
+-Imadnight_engine/src

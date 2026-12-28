@@ -76,6 +76,10 @@ the last N of the last book, to reach the note quickly. `tools/run.sh`
 runs a headless session with `tools/autoplay.lua` driving the pad (`CARD=` keeps the memory card
 between runs, `SEQ=` presses buttons at given frames).
 
+clangd works without setting anything up: `compile_flags.txt` and `.clangd` have the flags. It needs the submodules,
+`mipsel-none-elf-g++` on `PATH` (a link to `mipsel-linux-gnu-g++` with that name will do),
+and an editor that passes `--query-driver=**/mipsel-*-g*` to clangd, as `.vscode/` does.
+
 ## Where things are
 
 - `src/title_scene.cpp`: the title screen. Pressing START switches to the desk, and `BookScene::start` seeds a

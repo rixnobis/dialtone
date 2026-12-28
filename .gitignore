@@ -10,3 +10,4 @@
 /assets/VOICE/
 tools/__pycache__/
 /toc-full.json
+.cache/
