@@ -1,0 +1,19 @@
+# compile_flags.txt has the flags for the PlayStation. clangd asks this compiler for its headers
+# only when started with --query-driver, see .vscode/settings.json.
+If:
+  PathExclude: tools/host_sim/.*
+CompileFlags:
+  Compiler: mipsel-none-elf-g++
+---
+# These run on the PC.
+If:
+  PathMatch: tools/host_sim/.*
+CompileFlags:
+  Remove: [-march=*, -mabi=*, -ffreestanding, -fno-builtin]
+  Add: [-DEA_COMPILER_HAS_INTTYPES, -Itools/host_sim/shim, -Isrc]
+---
+# clangd would take a .h for C.
+If:
+  PathMatch: tools/host_sim/.*\.h
+CompileFlags:
+  Add: [-xc++-header]
